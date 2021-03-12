@@ -1,7 +1,8 @@
 1. [App Transport Security](#app-transport-security)
 2. [URL Schemes](#url-schemes)
 3. [Optional permissions](#optional-permissions)
-4. [Add own settings file](#add-own-settings-file)
+4. [Wireless accessory](#wireless-accessory)
+5. [Add own settings file](#add-own-settings-file)
 ***
 
 ## App Transport Security
@@ -48,6 +49,11 @@ In iOS 10, Apple has extended the scope of its privacy controls by restricting a
 <string>Some ad content may require access to accelerometer for interactive ad experience.</string>
 ```
 
+## Wireless accessory
+Apple has introduced privacy settings to access WiFi details from iOS 12 onwards. To boost monetization and relevant user experience, we encourage sharing WiFi details for targeted advertising.
+1. Log into you Apple developer account at https://developer.apple.com, and enable Wireless Accessory Configuration for the App ID
+2. Go to `Project Settings > Select Your App Target > Signing & Capabilities` tab. 
+3. Add capabilities bt clicking the "+" button and select Wireless Accessory Configuration.
 
 ## Add own settings file
 1. Follow the [link](http://psvpromo.psvgamestudio.com/cas-settings.php) to download a **cas_settings[own_id].json** file.
