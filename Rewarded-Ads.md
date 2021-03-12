@@ -1,0 +1,76 @@
+> :zap: Before you start  
+> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+
+- [Load an ad](#load-an-ad)
+- [Check the ad availability](#check-the-ad-availability)
+- [Show the ad](#show-the-ad)
+- [Allow Interstitial ads](#allow-interstitial-ads)
+***
+
+This guide explains how to integrate rewarded video ads into an iOS app.  
+
+## Load an ad
+Manual load Rewarded ads.  
+By default, the **auto-load ads mode is used** and a load method does not need to be called.  
+If you use `CASLoadingManagerMode.manual` then please call load before each show ad.  
+```swift
+manager.loadRewardedAd()
+```
+
+You can get a callback for the successful loading of the ads:  
+```swift
+manager.adLoadDelegate = delegate;
+```
+
+## Check the ad availability
+You can ask for the ad availability directly by calling the following function:
+```swift
+let adLoaded = manager.isAdReady(type: CASType.rewarded)
+```
+<details><summary>Objective-C</summary>
+ 
+ ```objc
+[self.manager isAdReadyWithType:CASTypeRewarded];
+```
+</details>
+
+## Show the ad
+Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience. 
+
+The `presentRewardedAd()` method requires `UIViewController` and [CASCallback](Ad-Content-Callback) instances as arguments. 
+- `controller` The controller from which the Rewarded ad should be shown.  
+- `callback` The callback for Rewarded ad events.  
+When presenting your ad, you must provide a `CASCallback` object to handle the reward for the user `didCompletedAd`.
+```swift
+manager.presentRewardedAd(fromRootViewController: self, delegate)
+```
+<details><summary>Objective-C</summary>
+
+```objc
+[manager presentRewardedAdFromRootViewController:self
+                                        callback:delegate];
+```
+</details>
+
+## Allow Interstitial ads
+Redirect rewarded video ad impressions to interstitial ads at higher cost per impression.  
+Disabled by default.  
+This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
+Interstitial Ads does not require to watch the video to the end, but the `AdCallback.onComplete()` callback will be triggered in any case.  
+```swift
+CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
+```
+<details><summary>Objective-C</summary>
+
+```objc
+[[CAS settings] setInterstitialAdsWhenVideoCostAreLowerWithAllow:YES];
+```
+</details>
+
+***
+> **What’s Next?**  
+> 
+> - Try another ad format:
+>   - [Banner Ads](Banner-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [App Open Ads](App-Open-Ads)
