@@ -35,7 +35,6 @@ let adLoaded = manager.isAdReady(type: CASType.interstitial)
  ```objc
 [self.manager isAdReadyWithType:CASTypeInterstitial];
 ```
-***
 </details>
 
 ## Show the ad
