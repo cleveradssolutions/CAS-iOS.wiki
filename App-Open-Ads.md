@@ -94,10 +94,6 @@ App open ads help you monetize your app's loading screen, when the app first lau
 - If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `didClosedAd()` method.
 
 ## Sample use case
-- [Kotlin sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/kotlin/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.kt#L30)
-- [Java sample app](https://github.com/cleveradssolutions/CAS-Android/blob/master/java/app/src/main/java/com/cleversolutions/ads/android/sampleapp/SampleAppOpenAd.java#L44)
-
-## Sample use case
 - [Swift sample app](https://github.com/cleveradssolutions/CAS-iOS/blob/master/Swift/CASSample/AppDelegate.swift#L58)
 
 ***
