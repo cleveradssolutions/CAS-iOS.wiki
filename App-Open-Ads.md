@@ -71,6 +71,12 @@ func applicationDidBecomeActive(_ application: UIApplication) {
   appOpenAd.present(fromRootViewController: controller)
 }
 ```
+If you use Scenes, call `present` in the `sceneDidBecomeActive:` method of your `UISceneDelegate` instead.
+```swift
+func sceneDidBecomeActive(_ scene: UIScene) {
+  appOpenAd.present(fromRootViewController: controller)
+}
+```
 
 ## Cold starts and loading screens
 The documentation thus far assumes that you only show app open ads when users foreground your app when it is suspended in memory. "Cold starts" occur when your app is launched but was not previously suspended in memory.  
