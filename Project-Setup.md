@@ -8,11 +8,24 @@
 ## App Transport Security
 With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, CAS highly recommends **disabling ATS** in your application. Please note that, while CAS fully supports HTTPS, some of our advertisers and 3rd party ad tracking providers do not. Therefore enabling ATS may result in a reduction in fill rate.  
 
+#### Option 1: Disable ATS
 In order to prevent your ads (and your revenue) from being impacted by ATS, please disable it by adding the following to your info.plist:
 ```xml
 <key>NSAppTransportSecurity</key>
 <dict>
     <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>
+```
+#### Option 2: Keep ATS Enabled & Add ATS Keys
+If you still wish to keep ATS enabled with the integration, please add the following keys to your info.plist file:
+
+```xml
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+    <key>NSAllowsLocalNetworking</key>
     <true/>
     <key>NSAllowsArbitraryLoadsForMedia</key>
     <true/>
