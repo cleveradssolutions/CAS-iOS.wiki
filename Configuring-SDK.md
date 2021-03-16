@@ -94,6 +94,7 @@ CAS.settings.setLoading(mode: CASLoadingManagerMode.optimal)
 ## Analytics collection
 Sets CAS analytics collection is enabled for this app on this device.    
 By default it is disabled. This setting is persisted across app sessions. 
+> The Analytics collection has no effect on ad revenue.  
 ```swift
 CAS.settings.setAnalyticsCollection(enabled: true)
 ```
