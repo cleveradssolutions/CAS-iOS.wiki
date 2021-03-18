@@ -7,12 +7,14 @@ Start your cross promotion campaign with CAS [here](https://cleveradssolutions.c
 
 Open your project's Podfile and add this line to your app's target:
 ```ruby
-pod 'CleverAdsSolutions-Promo', '~> 1.9.9'
+pod 'CleverAdsSolutions-Promo', '~> 2.0.1'
 ```
 Then from the command line run:
 ```ruby
 pod install --repo-update
 ```
+
+> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-Android/subscription).
 
 ***
 > **What’s Next?**  
