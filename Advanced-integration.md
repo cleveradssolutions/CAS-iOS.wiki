@@ -45,7 +45,7 @@ pod 'CleverAdsSolutions-SDK/Core'
 pod install --repo-update
 ```
 
-> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-Android/subscription).
+> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-iOS/subscription).
 
 ### Google Ads
 ```ruby
