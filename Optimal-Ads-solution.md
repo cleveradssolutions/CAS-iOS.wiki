@@ -13,7 +13,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 pod 'CleverAdsSolutions-SDK', '~> 2.0.1'
 ```
 
-> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-iOS/subscription).
+> ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)
 
 The solution of mediation networks that are always recommended to be used:  
 |      Network     |       Banner       |    Interstitial    |      Rewarded      | [COPPA](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) | Privacy Policy |       Home       |
