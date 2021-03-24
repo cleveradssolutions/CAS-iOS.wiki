@@ -5,145 +5,351 @@ Clever Ads Solutions support partial integration of the third party mediation sd
 To do this, use any combination of third-party SDK partial dependencies.
 No additional code is required for each partner network.  
 
-|      Network     |       Banner       |    Interstitial    |      Rewarded      | [COPPA](https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule) | Privacy Policy |       Home       |
-|:----------------:|:------------------:|:------------------:|:------------------:|:------------------:|:------------------:|:----------------:|
-|    [CAS Core](#cas-core)    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://cleveradssolutions.com/privacy-policy) | [cleveradssolutions.com](https://cleveradssolutions.com) |
-|    [Google Ads](#google-ads)    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://policies.google.com/technologies/ads) | [admob.google.com](https://admob.google.com/home) |
-|     [Unity Ads](#unity-ads)    | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://unity3d.com/legal/privacy-policy) |     [unity.com](https://unity.com/solutions/unity-ads)    |
-|    [IronSource](#ironsource)    | :heavy_minus_sign: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/) |    [ironsrc.com](https://www.ironsrc.com)   |
-|     [AdColony](#adcolony)     | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.adcolony.com/privacy-policy/) |   [adcolony.com](https://www.adcolony.com)   |
-|       [Kidoz](#kidoz)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://kidoz.net/privacy-policy/) |     [kidoz.net](https://kidoz.net)    |
-|       [SuperAwesome](#superawesome)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.superawesome.com/privacy-hub/privacy-policy/) |     [superawesome.com](https://www.superawesome.com)    |
-|      [Vungle](#vungle)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://vungle.com/privacy/) |    [vungle.com](https://vungle.com)    |
-|     [AppLovin](#applovin)     | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.applovin.com/privacy/) |   [applovin.com](https://www.applovin.com)   |
-|     [Start.io](#start-io)     | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.start.io/policy/privacy-policy/) |   [star.io](https://www.start.io)   |
-|      [InMobi](#inmobi)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.inmobi.com/privacy-policy/) |    [inmobi.com](https://www.inmobi.com)    |
-| [Audience Network](#facebook-audience-network) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://developers.facebook.com/docs/audience-network/policy/) |   [facebook.com](https://www.facebook.com/business/marketing/audience-network)   |
-|    [Yandex Ads](#yandex-ads)    | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | :white_check_mark: | [Privacy Policy](https://yandex.com/legal/mobileads_sdk_agreement/) |    [yandex.com](https://yandex.com/dev/mobile-ads/)    |
-|       [MoPub](#mopub)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [Privacy Policy](https://www.mopub.com/en/legal/privacy) |     [mopub.com](https://www.mopub.com/)    |
-|       [MyTarget](#mytarget)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://legal.my.com/us/mytarget/privacy/) |     [target.my.com](https://target.my.com/)    |
-|       [Chartboost](#chartboost)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://answers.chartboost.com/en-us/articles/200780269) |     [chartboost.com](https://www.chartboost.com)    |
-|       [Tapjoy](#tapjoy)(beta)      | :heavy_minus_sign: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://www.tapjoy.com/legal/players/privacy-policy/) |     [tapjoy.com](https://www.tapjoy.com)    |
-|       [Amazon Ads](#amazon-ads)(beta)      | :white_check_mark: | :heavy_minus_sign: | :heavy_minus_sign: | :heavy_minus_sign: | [Privacy Policy](https://advertising.amazon.com/legal/privacy-notice) |     [advertising.amazon.com](https://advertising.amazon.com)    |
-|       [Verizon Media](#verizon-media)(beta)      | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [Privacy Policy](https://www.verizonmedia.com/policies/us/en/verizonmedia/privacy/) |     [verizonmedia.com](https://www.verizonmedia.com/advertising/solutions#/mobile)    |
-
-
-### CAS Core
 Any of the dependencies of the partner frameworks have an implicit CAS Core dependency.
 1. Open your project's Podfile. 
 2. Add the following lines to the beginning of podfile:
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
+$casVersion = '~> 2.1.2'
 ```
-3. Add this line to your app's target:
+> ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
+
+3. Add mediation a pod lines from a table below to your app's target:
 ```ruby
-pod 'CleverAdsSolutions-SDK/Core'
+pod 'CleverAdsSolutions-SDK/[First network]', $casVersion
+pod 'CleverAdsSolutions-SDK/[Second network]', $casVersion
+pod ...
 ```
 4. Then from the command line run:
 ```ruby
 pod install --repo-update
 ```
 
-> ⭐ To receive release updates, subscribe to [this repo](https://github.com/cleveradssolutions/CAS-iOS/subscription).
+<table>
+    <thead>
+        <tr>
+            <th>Mediation</th>
+            <th>Banner</th>
+            <th>Interstitial</th>
+            <th>Rewarded</th>
+            <th><a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule" target="_blank" rel="noopener noreferrer">COPPA</a></th>
+            <th>Privacy Policy</th>
+            <th>Changelog</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://cleveradssolutions.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/cleveradssolutions/CAS-Specs/master/CAS.json" alt="CAS childrens-online-privacy-protection-rule"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://cleveradssolutions.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/cleveradssolutions/CAS-iOS/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Core', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://admob.google.com/home" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/Google-Mobile-Ads-SDK?label=Google%20Ads" alt="Google Ads"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developers.google.com/admob/ios/rel-notes" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://unity.com/solutions/unity-ads" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/UnityAds?label=Unity%20Ads" alt="Unity Ads"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://unity3d.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/Unity-Technologies/unity-ads-ios/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/UnityAds', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.ironsrc.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/IronSourceSDK?label=IronSource" alt="IronSource"></a>
+            </td>
+            <td>:heavy_minus_sign:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/IronSource', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.adcolony.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/AdColony?label=AdColony" alt="AdColony"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.adcolony.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/AdColony', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://kidoz.net/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/badge/Kidoz-8.9.0-blue" alt="Kidoz"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://kidoz.net/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/Kidoz-SDK/KIDOZ_iOS_SDK_New_Example/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.superawesome.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/badge/SupweAwesome-7.2.19-blue" alt="SuperAwesome"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/SuperAwesomeLTD/sa-mobile-sdk-ios/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://vungle.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/VungleSDK-iOS?label=Vungle" alt="Vungle"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://vungle.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Vungle', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.applovin.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/AppLovinSDK?label=AppLovin" alt="AppLovin"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.applovin.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.start.io/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/StartAppSDK?label=Start.Io" alt="Start.Io"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.start.io/policy/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td>:heavy_minus_sign:</td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/StartApp', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.inmobi.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/InMobiSDK?label=InMobi" alt="InMobi"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.inmobi.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://support.inmobi.com/monetize/download-sdk/ios-changelogs" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/InMobi', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.facebook.com/business/marketing/audience-network" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/FBAudienceNetwork?label=Audience%20Network" alt="Audience Network"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://developers.facebook.com/docs/audience-network/policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developers.facebook.com/docs/audience-network/changelog-ios" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/FBAudienceNetwork', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://yandex.com/dev/mobile-ads/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/YandexMobileAds?label=Yandex%20Ads" alt="Yandex Ads"></a><br>
+                <a href="#yandex-ads-proxy">Yandex Ads Proxy</a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:heavy_minus_sign:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://yandex.com/legal/mobileads_sdk_agreement/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://github.com/yandexmobile/yandex-ads-sdk-ios/blob/master/changelog/mobileads/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6">Official <code>pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion</code><br>
+                Proxy <code>pod 'CleverAdsSolutions-SDK/YandexAdsProxy', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.mopub.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/mopub-ios-sdk?label=MoPub" alt="MoPub"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:heavy_minus_sign:</td>
+            <td><a href="https://www.mopub.com/en/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developers.mopub.com/publishers/ios/changelog/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/MoPub', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://target.my.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/myTargetSDK?label=MyTarget" alt="MyTarget"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://legal.my.com/us/mytarget/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://target.my.com/help/partners/ioshistory/en" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.chartboost.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/ChartboostSDK?label=Chartboost" alt="Chartboost"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://answers.chartboost.com/en-us/articles/200780269" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://answers.chartboost.com/en-us/child_article/ios-ios-swift" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.tapjoy.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/TapjoySDK?color=yellow&label=Tapjoy" alt="Tapjoy"></a>
+            </td>
+            <td>:heavy_minus_sign:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://dev.tapjoy.com/en/ios-sdk/Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/badge/Fyber-7.8.2-yellow" alt="Fyber"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.fyber.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Fyber', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://advertising.amazon.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/AmazonAd?color=orange&label=AmazonAd" alt="Amazon Ad"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:heavy_minus_sign:</td>
+            <td>:heavy_minus_sign:</td>
+            <td>:heavy_minus_sign:</td>
+            <td><a href="https://advertising.amazon.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developer.amazon.com/docs/mobile-ads/mb-ios-release-notes.html" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/AmazonAd', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
+                <a href="https://www.verizonmedia.com/advertising/solutions#/mobile" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/Verizon-Ads-StandardEdition?color=orange&label=Verizon" alt="Verizon Media"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:heavy_minus_sign:</td>
+            <td><a href="https://www.verizonmedia.com/policies/us/en/verizonmedia/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://sdk.verizonmedia.com/standard-edition/releasenotes-ios.html" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Verizon', $casVersion</code></td>
+        </tr>
+    </tbody>
+</table>
 
-### Google Ads
-```ruby
-pod 'CleverAdsSolutions-SDK/GoogleAds'
-```
+Tags: ![stable](https://img.shields.io/badge/stable-version-blue) ![beta](https://img.shields.io/badge/beta-version-yellowgreen) ![obsolete](https://img.shields.io/badge/obsolete-version-orange)
 
-### Unity Ads
-```ruby
-pod 'CleverAdsSolutions-SDK/UnityAds'
-```
-
-### Iron Source
-```ruby
-pod 'CleverAdsSolutions-SDK/IronSource'
-```
-
-### AdColony
-```ruby
-pod 'CleverAdsSolutions-SDK/AdColony'
-```
-
-### Vungle
-```ruby
-pod 'CleverAdsSolutions-SDK/Vungle'
-```
-
-### AppLovin
-```ruby
-pod 'CleverAdsSolutions-SDK/AppLovin'
-```
-
-### InMobi
-```ruby
-pod 'CleverAdsSolutions-SDK/InMobi'
-```
-
-### Kidoz
-```ruby
-pod 'CleverAdsSolutions-SDK/Kidoz'
-```
-
-### Chartboost
-```ruby
-pod 'CleverAdsSolutions-SDK/Chartboost'
-```
-
-### SuperAwesome
-**Works to children audience only**.
-```ruby
-pod 'CleverAdsSolutions-SDK/SuperAwesome'
-```
-
-### Facebook Audience Network
-```ruby
-pod 'CleverAdsSolutions-SDK/FBAudienceNetwork'
-```
-
-### MoPub
-```ruby
-pod 'CleverAdsSolutions-SDK/MoPub'
-```
-
-### Yandex Ads
-```ruby
-pod 'CleverAdsSolutions-SDK/YandexAds'
-```
+## Yandex Ads Proxy
 If you have problems on download Yandex Ads SDK then you can use the following proxy dependency instead.
 ```ruby
 pod 'CleverAdsSolutions-SDK/YandexAdsProxy'
-```
-
-### Start Io
-```ruby
-pod 'CleverAdsSolutions-SDK/StartApp'
-```
-
-### MyTarget  
-**Works to CIS countries only**.
-```ruby
-pod 'CleverAdsSolutions-SDK/MyTarget'
-```
-
-# Third party mediation SDK in Beta
-:warning: Next third party mediation SDK in closed beta and available upon invite only. If you would like to be considered for the beta, please contact to Support.  
-
-### Tapjoy
-```ruby
-pod 'CleverAdsSolutions-SDK/Tapjoy'
-```
-
-### Verizon Media
-```ruby
-pod 'CleverAdsSolutions-SDK/Verizon'
-```
-
-### Amazon Ads
-```ruby
-pod 'CleverAdsSolutions-SDK/AmazonAd'
 ```
 
 ***
