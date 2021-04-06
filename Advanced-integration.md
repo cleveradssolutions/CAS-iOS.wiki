@@ -360,7 +360,7 @@ pod install --repo-update
     </tbody>
 </table>
 
-Tags: ![stable](https://img.shields.io/badge/stable-version-blue) ![beta](https://img.shields.io/badge/beta-version-yellowgreen) ![obsolete](https://img.shields.io/badge/obsolete-version-orange)
+Tags: ![stable](https://img.shields.io/badge/stable-version-blue) ![beta](https://img.shields.io/badge/beta-version-yellow) ![obsolete](https://img.shields.io/badge/obsolete-version-orange)
 
 ## Audience Network Bidding
 Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
