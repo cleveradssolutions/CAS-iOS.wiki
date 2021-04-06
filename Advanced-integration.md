@@ -277,7 +277,7 @@ pod install --repo-update
             <td>:white_check_mark:</td>
             <td>:white_check_mark:</td>
             <td><a href="https://www.fyber.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+            <td><a href="https://developer.fyber.com/hc/en-us/articles/360010021878-FairBid-iOS-SDK-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
         </tr>
         <tr>
             <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/FairBid', $casVersion</code></td>
