@@ -280,7 +280,7 @@ pod install --repo-update
             <td><a href="https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
         </tr>
         <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Fyber', $casVersion</code></td>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/FairBid', $casVersion</code></td>
         </tr>
         <tr align="center">
             <td rowspan="2">
