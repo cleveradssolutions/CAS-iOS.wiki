@@ -208,7 +208,8 @@ pod install --repo-update
             <td rowspan="2">
                 <a href="https://www.facebook.com/business/marketing/audience-network" target="_blank" rel="noopener noreferrer">
                     <img src="https://img.shields.io/cocoapods/v/FBAudienceNetwork?label=Audience%20Network" alt="Audience Network"></a>
-            </td>
+            <br><a href="#audience-network-bidding">FAN Bidding</a>
+                </td>
             <td>:white_check_mark:</td>
             <td>:white_check_mark:</td>
             <td>:white_check_mark:</td>
@@ -268,6 +269,21 @@ pod install --repo-update
         </tr>
         <tr align="center">
             <td rowspan="2">
+                <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://img.shields.io/cocoapods/v/FairBidSDK?label=FairBid" alt="Fyber"></a>
+            </td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td>:white_check_mark:</td>
+            <td><a href="https://www.fyber.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
+            <td><a href="https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
+        </tr>
+        <tr>
+            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Fyber', $casVersion</code></td>
+        </tr>
+        <tr align="center">
+            <td rowspan="2">
                 <a href="https://www.chartboost.com/" target="_blank" rel="noopener noreferrer">
                     <img src="https://img.shields.io/cocoapods/v/ChartboostSDK?label=Chartboost" alt="Chartboost"></a>
             </td>
@@ -299,7 +315,7 @@ pod install --repo-update
         <tr align="center">
             <td rowspan="2">
                 <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/badge/Fyber-7.8.2-yellow" alt="Fyber"></a>
+                    <img src="https://img.shields.io/badge/Fyber-7.8.2-orange" alt="Fyber"></a>
             </td>
             <td>:white_check_mark:</td>
             <td>:white_check_mark:</td>
@@ -345,6 +361,10 @@ pod install --repo-update
 </table>
 
 Tags: ![stable](https://img.shields.io/badge/stable-version-blue) ![beta](https://img.shields.io/badge/beta-version-yellowgreen) ![obsolete](https://img.shields.io/badge/obsolete-version-orange)
+
+## Audience Network Bidding
+Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
+To use the FAN Bidding, you need to add the FairBid dependency to your build gradle.
 
 ## Yandex Ads Proxy
 If you have problems on download Yandex Ads SDK then you can use the following proxy dependency instead.
