@@ -53,8 +53,6 @@ For more information, see [Apple's developer documentation](https://developer.ap
 ***
 > **What’s Next?**  
 > 
-> - Prepare for iOS 14+
->   - [Enable SKAdNetwork](Enable-SKAdNetwork)
 > - Integrate mediation frameworks:
 >   - [Optimal Ads solution](Optimal-Ads-solution)
 >   - [Cross promotion](Cross-promotion)
