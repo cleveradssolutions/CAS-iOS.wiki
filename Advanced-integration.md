@@ -219,7 +219,7 @@ pod install --repo-update
 <tr align="center">
     <td rowspan="2">
         <a href="https://yandex.com/dev/mobile-ads/">Yandex Ads</a><br>
-        <a href="#yandex-ads-proxy">Yandex Ads Proxy</a>
+        <a href="#yandex-ads-proxy">#Proxy</a>
     </td>
     <td>:white_check_mark:</td>
     <td>:heavy_minus_sign:</td>
