@@ -27,337 +27,325 @@ pod install --repo-update
 ```
 
 <table>
-    <thead>
-        <tr>
-            <th>Mediation</th>
-            <th>Banner</th>
-            <th>Interstitial</th>
-            <th>Rewarded</th>
-            <th><a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule" target="_blank" rel="noopener noreferrer">COPPA</a></th>
-            <th>Privacy Policy</th>
-            <th>Changelog</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://cleveradssolutions.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/cleveradssolutions/CAS-Specs/master/CAS.json" alt="CAS childrens-online-privacy-protection-rule"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://cleveradssolutions.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/cleveradssolutions/CAS-iOS/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Core', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://admob.google.com/home" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/Google-Mobile-Ads-SDK?label=Google%20Ads" alt="Google Ads"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developers.google.com/admob/ios/rel-notes" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://unity.com/solutions/unity-ads" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/UnityAds?label=Unity%20Ads" alt="Unity Ads"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://unity3d.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/Unity-Technologies/unity-ads-ios/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/UnityAds', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.ironsrc.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/IronSourceSDK?label=IronSource" alt="IronSource"></a>
-            </td>
-            <td>:heavy_minus_sign:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/IronSource', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.adcolony.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/AdColony?label=AdColony" alt="AdColony"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.adcolony.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/AdColony', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://kidoz.net/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/badge/Kidoz-8.9.0-blue" alt="Kidoz"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://kidoz.net/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/Kidoz-SDK/KIDOZ_iOS_SDK_New_Example/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.superawesome.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/badge/SupweAwesome-7.2.19-blue" alt="SuperAwesome"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/SuperAwesomeLTD/sa-mobile-sdk-ios/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://vungle.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/VungleSDK-iOS?label=Vungle" alt="Vungle"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://vungle.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Vungle', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.applovin.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/AppLovinSDK?label=AppLovin" alt="AppLovin"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.applovin.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.start.io/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/StartAppSDK?label=Start.Io" alt="Start.Io"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.start.io/policy/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td>:heavy_minus_sign:</td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/StartApp', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.inmobi.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/InMobiSDK?label=InMobi" alt="InMobi"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.inmobi.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://support.inmobi.com/monetize/download-sdk/ios-changelogs" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/InMobi', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.facebook.com/business/marketing/audience-network" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/FBAudienceNetwork?label=Audience%20Network" alt="Audience Network"></a>
-            <br><a href="#audience-network-bidding">FAN Bidding</a>
-                </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://developers.facebook.com/docs/audience-network/policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developers.facebook.com/docs/audience-network/changelog-ios" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/FBAudienceNetwork', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://yandex.com/dev/mobile-ads/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/YandexMobileAds?label=Yandex%20Ads" alt="Yandex Ads"></a><br>
-                <a href="#yandex-ads-proxy">Yandex Ads Proxy</a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:heavy_minus_sign:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://yandex.com/legal/mobileads_sdk_agreement/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://github.com/yandexmobile/yandex-ads-sdk-ios/blob/master/changelog/mobileads/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6">Official <code>pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion</code><br>
-                Proxy <code>pod 'CleverAdsSolutions-SDK/YandexAdsProxy', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.mopub.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/mopub-ios-sdk?label=MoPub" alt="MoPub"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:heavy_minus_sign:</td>
-            <td><a href="https://www.mopub.com/en/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developers.mopub.com/publishers/ios/changelog/" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/MoPub', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://target.my.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/myTargetSDK?label=MyTarget" alt="MyTarget"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://legal.my.com/us/mytarget/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://target.my.com/help/partners/ioshistory/en" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/FairBidSDK?label=FairBid" alt="Fyber"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.fyber.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developer.fyber.com/hc/en-us/articles/360010021878-FairBid-iOS-SDK-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/FairBid', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.chartboost.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/ChartboostSDK?label=Chartboost" alt="Chartboost"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://answers.chartboost.com/en-us/articles/200780269" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://answers.chartboost.com/en-us/child_article/ios-ios-swift" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.tapjoy.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/TapjoySDK?color=yellow&label=Tapjoy" alt="Tapjoy"></a>
-            </td>
-            <td>:heavy_minus_sign:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://dev.tapjoy.com/en/ios-sdk/Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.fyber.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/badge/Fyber-7.8.2-orange" alt="Fyber"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td><a href="https://www.fyber.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Fyber', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://advertising.amazon.com/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/AmazonAd?color=orange&label=AmazonAd" alt="Amazon Ad"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:heavy_minus_sign:</td>
-            <td>:heavy_minus_sign:</td>
-            <td>:heavy_minus_sign:</td>
-            <td><a href="https://advertising.amazon.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://developer.amazon.com/docs/mobile-ads/mb-ios-release-notes.html" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/AmazonAd', $casVersion</code></td>
-        </tr>
-        <tr align="center">
-            <td rowspan="2">
-                <a href="https://www.verizonmedia.com/advertising/solutions#/mobile" target="_blank" rel="noopener noreferrer">
-                    <img src="https://img.shields.io/cocoapods/v/Verizon-Ads-StandardEdition?color=orange&label=Verizon" alt="Verizon Media"></a>
-            </td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:white_check_mark:</td>
-            <td>:heavy_minus_sign:</td>
-            <td><a href="https://www.verizonmedia.com/policies/us/en/verizonmedia/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></td>
-            <td><a href="https://sdk.verizonmedia.com/standard-edition/releasenotes-ios.html" target="_blank" rel="noopener noreferrer">Changelog</a></td>
-        </tr>
-        <tr>
-            <td colspan="6"><code>pod 'CleverAdsSolutions-SDK/Verizon', $casVersion</code></td>
-        </tr>
-    </tbody>
+<thead>
+<tr>
+    <th>Ad Source</th>
+    <th>Banner</th>
+    <th>Interstitial</th>
+    <th>Rewarded</th>
+    <th><a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule">COPPA</a></th>
+    <th>Privacy Policy</th>
+    <th>Changelog</th>
+</tr>
+</thead>
+<tbody>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://cleveradssolutions.com/">CAS Core</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://cleveradssolutions.com/privacy-policy">Privacy Policy</a></td>
+    <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/Core', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://admob.google.com/home">Google Ads</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://policies.google.com/technologies/ads">Privacy Policy</a></td>
+    <td><a href="https://developers.google.com/admob/android/rel-notes">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://unity.com/solutions/unity-ads">Unity Ads</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://unity3d.com/legal/privacy-policy">Privacy Policy</a></td>
+    <td><a href="https://github.com/Unity-Technologies/unity-ads-android/releases">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/UnityAds'</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.ironsrc.com/">IronSource</a>
+    </td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log/">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/IronSource', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.adcolony.com/">AdColony</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.adcolony.com/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://github.com/AdColony/AdColony-Android-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/AdColony', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://kidoz.net/">Kidoz</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://kidoz.net/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://github.com/Kidoz-SDK/KIDOZ_Android_SDK_Example-Android-Studio/blob/master/CHANGELOG.md">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.superawesome.com/">SuperAwesome</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://sa-mobile-sdk-android.superawesome.tv">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://vungle.com/">Vungle</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://vungle.com/privacy/">Privacy Policy</a></td>
+    <td><a href="https://github.com/Vungle/Android-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/Vungle', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.applovin.com/">AppLovin</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.applovin.com/privacy/">Privacy Policy</a></td>
+    <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.inmobi.com/">InMobi</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.inmobi.com/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://support.inmobi.com/monetize/download-sdk/android-changelogs">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/InMobi', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.facebook.com/business/marketing/audience-network">Facebook AN</a>
+        <br><a href="#audience-network-bidding">#Bidding</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://developers.facebook.com/docs/audience-network/policy/">Privacy Policy</a></td>
+    <td><a href="https://developers.facebook.com/docs/audience-network/changelog-android">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/FBAudienceNetwork', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://yandex.com/dev/mobile-ads/">Yandex Ads</a><br>
+        <a href="#yandex-ads-proxy">Yandex Ads Proxy</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:heavy_minus_sign:</td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://yandex.com/legal/mobileads_sdk_agreement/">Privacy Policy</a></td>
+    <td><a href="https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.mopub.com/">MoPub</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:heavy_minus_sign:</td>
+    <td><a href="https://www.mopub.com/en/legal/privacy">Privacy Policy</a></td>
+    <td><a href="https://developers.mopub.com/publishers/android/changelog/">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/MoPub', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://target.my.com/">MyTarget</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://legal.my.com/us/mytarget/privacy/">Privacy Policy</a></td>
+    <td><a href="https://target.my.com/help/partners/androidhistory/en">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.start.io/">Start.Io</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.start.io/policy/privacy-policy/">Privacy Policy</a></td>
+    <td>:heavy_minus_sign:</td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/StartApp', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.chartboost.com/">Chartboost</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://answers.chartboost.com/en-us/articles/200780269">Privacy Policy</a></td>
+    <td><a href="https://answers.chartboost.com/en-us/child_article/android-amazon">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.fyber.com/">Fyber FairBid</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.fyber.com/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/FairBid', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.mintegral.com/">Mintegral</a>
+    </td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.mintegral.com/en/privacy/">Privacy Policy</a></td>
+    <td><a href="http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.tapjoy.com/">Tapjoy(beta)</a>
+    </td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://dev.tapjoy.com/en/android-sdk/Changelog/">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="6">
+        <code>pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion</code>
+    </td>
+</tr>
+</tbody>
 </table>
 
 Tags: ![stable](https://img.shields.io/badge/stable-version-blue) ![beta](https://img.shields.io/badge/beta-version-yellow) ![obsolete](https://img.shields.io/badge/obsolete-version-orange)
