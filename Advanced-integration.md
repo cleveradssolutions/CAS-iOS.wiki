@@ -41,22 +41,6 @@ pod install --repo-update
 <tbody>
 <tr align="center">
     <td rowspan="2">
-        <a href="https://cleveradssolutions.com/">CAS Core</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://cleveradssolutions.com/privacy-policy">Privacy Policy</a></td>
-    <td><a href="https://github.com/cleveradssolutions/CAS-Android/releases">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/Core', $casVersion</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
         <a href="https://admob.google.com/home">Google Ads</a>
     </td>
     <td>:white_check_mark:</td>
@@ -84,7 +68,7 @@ pod install --repo-update
 </tr>
 <tr>
     <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/UnityAds'</code>
+        <code>pod 'CleverAdsSolutions-SDK/UnityAds', $casVersion</code>
     </td>
 </tr>
 <tr align="center">
@@ -317,7 +301,7 @@ pod install --repo-update
     <td rowspan="2">
         <a href="https://www.mintegral.com/">Mintegral</a>
     </td>
-    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
