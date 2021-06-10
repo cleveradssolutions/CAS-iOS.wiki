@@ -21,10 +21,11 @@ pod 'CleverAdsSolutions-SDK/[First network]', $casVersion
 pod 'CleverAdsSolutions-SDK/[Second network]', $casVersion
 pod ...
 ```
-4. Then from the command line run:
+4. From the command line run in directory with Podfile:
 ```ruby
 pod install --repo-update
 ```
+5. Open XCode `.xcworkspace` to use cocoa pods in your project.
 
 <table>
 <thead>
