@@ -313,22 +313,6 @@ pod install --repo-update
         <code>pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion</code>
     </td>
 </tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.tapjoy.com/">Tapjoy(beta)</a>
-    </td>
-    <td>:heavy_minus_sign:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://dev.tapjoy.com/en/android-sdk/Changelog/">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion</code>
-    </td>
-</tr>
 </tbody>
 </table>
 
