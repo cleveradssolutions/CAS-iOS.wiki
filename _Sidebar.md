@@ -12,6 +12,7 @@
   - [Banner](Banner-Ads)
   - [Interstitial](Interstitial-Ads)
   - [Rewarded](Rewarded-Ads)
+  - [App Return](App-Return-Ads)
   - [App Open](App-Open-Ads)
 - [Ad Content Callback](Ad-Content-Callback)
 - [Enable Last Page Ad](Enable-Last-Page-Ad)
