@@ -1,12 +1,14 @@
-[**Project Setup**](Project-Setup)  
+**Integration**
+- [Project Setup](Project-Setup)  
 - [Enable SKAdNetwork](Enable-SKAdNetwork)
 - [Optimal Ads solution](Optimal-Ads-solution)
 - [Cross Promotion](Cross-promotion) 
 - [Advanced integration](Advanced-integration)
+- [Verify Integration](Verify-Integration)
 
-[**Implementation**](Implementation)  
+**Implementation**
+- [Import SDK](Implementation)  
 - [Configuring SDK](Configuring-SDK)
-- [Privacy Laws](Privacy-Laws)
 - [Initialize SDK](Initialize-SDK)
 - Ad Units
   - [Banner](Banner-Ads)
@@ -15,6 +17,9 @@
   - [App Return](App-Return-Ads)
   - [App Open](App-Open-Ads)
 - [Ad Content Callback](Ad-Content-Callback)
-- [Enable Last Page Ad](Enable-Last-Page-Ad)
 - [Verify Integration](Verify-Integration)
+
+**Advanced Settings**
+- [Privacy Laws](Privacy-Laws)
+- [Configuring Last Page Ad](Enable-Last-Page-Ad)
 - [Mediation Extras](Mediation-Extras)
