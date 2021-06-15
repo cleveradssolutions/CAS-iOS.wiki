@@ -8,7 +8,6 @@
 - [Verify Integration](Verify-Integration)
 
 ## Implementation
-- [Import SDK](Implementation)  
 - [Initialize Manager](Initialize-SDK)
 - Ad Units
   - [Banner](Banner-Ads)
