@@ -6,7 +6,6 @@
 - [Detect app foregrounding events](#detect-app-foregrounding-events)
 - [Cold starts and loading screens](#cold-starts-and-loading-screens)
 - [Best practices](#best-practices)
-- [Sample use case](#sample-use-case)
 ***
 
 
@@ -92,9 +91,6 @@ App open ads help you monetize your app's loading screen, when the app first lau
 - Show your first app open ad after your users have used your app a few times.
 - Show app open ads during times when your users would otherwise be waiting for your app to load.
 - If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `didClosedAd()` method.
-
-## Sample use case
-- [Swift sample app](https://github.com/cleveradssolutions/CAS-iOS/blob/master/Swift/CASSample/AppDelegate.swift#L58)
 
 ***
 > **What’s Next?**  
