@@ -1,10 +1,22 @@
 > :zap: Before you start  
-> Make sure you have correctly [configure SDK](Configuring-SDK).
+> Make sure you have correctly [setup project settings](Project-Setup).
 
+- [Import framework to scripts](#import-framework-to-scripts)
 - [Create MediationManager](#create-mediationmanager)
 - [Always test with test ads](#always-test-with-test-ads)
 - [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
+- [CAS class description](#cas-class-description)
 ***
+
+## Import framework to scripts
+Swift:
+```swift
+import CleverAdsSolutions
+```
+Objective-C:
+```objc
+#import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
+```
 
 ## Create MediationManager
 - An `managerID` is a unique ID number assigned to each of your ad placements when they're created in CAS.  
@@ -12,7 +24,6 @@ The manager ID is added to your app's code and used to identify ad requests.
 If you haven't created an CAS account and registered an app yet, now's a great time to do so.  
 In a real app, it is important that you use your actual CAS manager ID.  
 - An `enableTypes` is option to increase application performance by initializing only those ad types that will be used.  
-For example: `[CASTypeFlags.banner, CASTypeFlags.interstitial]`.  
 Ad types processing can be enabled manually after initialize with use `manager.setEnabled`.  
 - An `demoAdMode` is optional to enable Test ad mode that will always request test ads.  
 If you're just looking to experiment with the SDK in a Hello World app, though, you can use the `demoAdMode = true` and any manager ID string.  
@@ -34,7 +45,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Configure CAS.targetingOptions before initialize
         manager = CAS.create(
           managerID: ownIdentifier,
-          enableTypes: CASTypeFlags.everything, 
+          enableTypes: [CASTypeFlags.banner, CASTypeFlags.interstitial, CASTypeFlags.rewarded], 
           demoAdMode: isTestBuild, 
           onInit: { success, error in  
               // CAS manager initialization done  
@@ -110,6 +121,25 @@ class AdLoadDelegate: CASLoadDelegate{
 ```
 ***
 </details>
+
+## CAS class description
+The `CAS` class gives access to all the possibilities of the SDK.
+Singleton instance of `CASSettings` to configure all mediation managers.
+```swift
+let sdkSettings = CAS.settings
+```
+Singleton instance of `CASTargetingOptions` to inform SDK of the users details.
+```swift
+let targetingOptions = CAS.targetingOptions
+```
+Last initialized instance of `CASMediationManager` stored with strong pointer. May be **nil** before calling the `CAS.create` function.
+```swift
+let lastManager = CAS.manager
+```
+The CAS SDK version string
+```swift
+let sdkVersion = CAS.getSDKVersion()
+```
 
 ***
 > **What’s Next?**  
