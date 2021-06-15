@@ -43,5 +43,5 @@ The solution of mediation networks that are always recommended to be used:
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
 > - Some partners are not included and you can combine general solution with partners dependencies from [Advanced integration](Advanced-integration).
 > - Follow our integration guides and configure our sdk:
->   - [Configuring SDK](Configuring-SDK)
+>   - [Initialize Manager](Initialize-SDK)
 > - [Verify your integration](Verify-Integration)
