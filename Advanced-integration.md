@@ -338,5 +338,5 @@ Learn more about [COPPA and EEA Compliance](Privacy-Laws#coppa-and-eea-complianc
 > 
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
 > - Follow our integration guides and configure our sdk:
->   - [Configuring SDK](Configuring-SDK)
+>   - [Initialize Manager](Initialize-SDK)
 > - [Verify your integration](Verify-Integration)
