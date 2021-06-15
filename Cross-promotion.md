@@ -20,5 +20,5 @@ pod install --repo-update
 > **What’s Next?**  
 > 
 > - Follow our integration guides and configure our sdk:
->   - [Configuring SDK](Configuring-SDK)
+>   - [Initialize Manager](Initialize-SDK)
 > - [Verify your integration](Verify-Integration)
