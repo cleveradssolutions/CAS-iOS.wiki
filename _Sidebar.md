@@ -9,14 +9,13 @@
 
 ## Implementation
 - [Initialize Manager](Initialize-SDK)
+- [Ad Content Callback](Ad-Content-Callback)
 - Ad Units
   - [Banner](Banner-Ads)
   - [Interstitial](Interstitial-Ads)
   - [Rewarded](Rewarded-Ads)
   - [App Return](App-Return-Ads)
   - [App Open](App-Open-Ads)
-- [Ad Content Callback](Ad-Content-Callback)
-- [Verify Integration](Verify-Integration)
 
 ## Advanced Settings
 - [Runtime settings](Configuring-SDK)
