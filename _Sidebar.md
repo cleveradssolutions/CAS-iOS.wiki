@@ -24,5 +24,6 @@
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 - [Privacy Laws](Privacy-Laws)  
   GDPR | CCPA | COPPA
+- [Targeting Options](Targeting-Options)
 - [Configuring Last Page Ad](Enable-Last-Page-Ad)
 - [Mediation Extras](Mediation-Extras)
