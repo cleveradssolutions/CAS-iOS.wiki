@@ -1,4 +1,4 @@
-**Integration**
+## Integration
 - [Project Setup](Project-Setup)  
 - [Enable SKAdNetwork](Enable-SKAdNetwork)
 - Dependencies
@@ -7,7 +7,7 @@
   - [Advanced integration](Advanced-integration)
 - [Verify Integration](Verify-Integration)
 
-**Implementation**
+## Implementation
 - [Import SDK](Implementation)  
 - [Configuring SDK](Configuring-SDK)
 - [Initialize SDK](Initialize-SDK)
@@ -20,7 +20,7 @@
 - [Ad Content Callback](Ad-Content-Callback)
 - [Verify Integration](Verify-Integration)
 
-**Advanced Settings**
+## Advanced Settings
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 - [Privacy Laws](Privacy-Laws)  
   GDPR | CCPA | COPPA
