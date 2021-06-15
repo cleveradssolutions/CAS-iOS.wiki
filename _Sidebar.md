@@ -1,9 +1,10 @@
 **Integration**
 - [Project Setup](Project-Setup)  
 - [Enable SKAdNetwork](Enable-SKAdNetwork)
-- [Optimal Ads solution](Optimal-Ads-solution)
-- [Cross Promotion](Cross-promotion) 
-- [Advanced integration](Advanced-integration)
+- Dependencies
+  - [Optimal Ads solution](Optimal-Ads-solution)
+  - [Cross Promotion](Cross-promotion) 
+  - [Advanced integration](Advanced-integration)
 - [Verify Integration](Verify-Integration)
 
 **Implementation**
