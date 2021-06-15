@@ -1,7 +1,6 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 - [Track Location](#track-location)
-- [Debug log mode](#debug-log-mode)
 - [Test Device IDs](#test-device-ids)
 - [Muted Ad sounds](#muted-ad-sounds)
 - [Waterfall Loading Mode](#waterfall-loading-mode)
@@ -20,21 +19,6 @@ CAS.settings.setTrackLocation(enabled:true)
 
 ```objc
 [[CAS settings] setTrackLocationWithEnabled:YES];
-```
-</details>
-
-## Debug mode
-The enabled Debug Mode will display a lot of useful information for debugging about the states of the sdk with tag CAS.   
-Disabling Debug Mode may improve application performance.  
-Disabled by default.  
-
-```swift
-CAS.settings.setDebugMode(true)
-```
-<details><summary>Objective-C</summary>
-
-```objc
-[[CAS settings] setDebugMode:YES];
 ```
 </details>
 
