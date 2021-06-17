@@ -97,7 +97,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://www.adcolony.com/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://github.com/AdColony/AdColony-iOS-SDK/releases">Changelog</a></td>
+    <td><a href="https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
