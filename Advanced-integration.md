@@ -65,7 +65,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://unity3d.com/legal/privacy-policy">Privacy Policy</a></td>
-    <td><a href="https://github.com/Unity-Technologies/unity-ads-android/releases">Changelog</a></td>
+    <td><a href="https://github.com/Unity-Technologies/unity-ads-ios/releases">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
