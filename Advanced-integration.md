@@ -145,7 +145,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://vungle.com/privacy/">Privacy Policy</a></td>
-    <td><a href="https://github.com/Vungle/Android-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
+    <td><a href="https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
@@ -161,7 +161,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://www.applovin.com/privacy/">Privacy Policy</a></td>
-    <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases">Changelog</a></td>
+    <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
@@ -177,7 +177,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://www.inmobi.com/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://support.inmobi.com/monetize/download-sdk/android-changelogs">Changelog</a></td>
+    <td><a href="https://support.inmobi.com/monetize/download-sdk/ios-changelogs">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
@@ -194,7 +194,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://developers.facebook.com/docs/audience-network/policy/">Privacy Policy</a></td>
-    <td><a href="https://developers.facebook.com/docs/audience-network/changelog-android">Changelog</a></td>
+    <td><a href="https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
@@ -227,7 +227,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:heavy_minus_sign:</td>
     <td><a href="https://www.mopub.com/en/legal/privacy">Privacy Policy</a></td>
-    <td><a href="https://developers.mopub.com/publishers/android/changelog/">Changelog</a></td>
+    <td><a href="https://github.com/mopub/mopub-ios-sdk/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
@@ -243,7 +243,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://legal.my.com/us/mytarget/privacy/">Privacy Policy</a></td>
-    <td><a href="https://target.my.com/help/partners/androidhistory/en">Changelog</a></td>
+    <td><a href="https://target.my.com/help/partners/ioshistory/en">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
