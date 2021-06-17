@@ -81,7 +81,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://developers.ironsrc.com/ironsource-mobile/android/sdk-change-log/">Changelog</a></td>
+    <td><a href="https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
