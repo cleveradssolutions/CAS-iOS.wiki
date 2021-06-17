@@ -49,7 +49,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://policies.google.com/technologies/ads">Privacy Policy</a></td>
-    <td><a href="https://developers.google.com/admob/android/rel-notes">Changelog</a></td>
+    <td><a href="https://developers.google.com/admob/ios/rel-notes">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
