@@ -129,7 +129,7 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://sa-mobile-sdk-android.superawesome.tv">Changelog</a></td>
+    <td><a href="https://superawesome-ios-sdk.readthedocs.io/en/latest/CHANGELOG.html">Changelog</a></td>
 </tr>
 <tr>
     <td colspan="6">
