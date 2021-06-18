@@ -319,7 +319,7 @@ pod install --repo-update
 
 ## Audience Network Bidding
 Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
-To use the FAN Bidding, you need to add the FairBid dependency to your build gradle.
+To use the FAN Bidding, you need to add the FairBid dependency to your pods file.
 
 ## Yandex Ads Proxy
 If you have problems on download Yandex Ads SDK then you can use the following proxy dependency instead.
