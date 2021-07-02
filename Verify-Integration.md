@@ -11,6 +11,10 @@ Once you’ve successfully verified your integration, please remember to **remov
 
 The Integration Helper tool reviews everything, including ad networks you may have intentionally chosen NOT to include in your application. These will appear as MISSING and there is no reason for concern. In the case the ad network’s integration has not been completed successfully, it will be marked as NOT VERIFIED.
 
+## Don’t forget to implement app-ads.txt
+For both iOS and Android integrations, we encourage our partners to adopt this file and help us combat ad fraud.  
+Read detailed instructions on [how to create and upload your app-ads.txt file](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt).
+
 ## Debug log mode
 The enabled Debug Mode will display a lot of useful information for debugging about the states of the sdk with tag CAS.   
 Disabled by default. Disabling Debug Mode may improve application performance.  
