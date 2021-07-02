@@ -4,11 +4,17 @@ Each of the methods in `CASCallback` is marked as optional, so you only need to 
 ```swift
 /// Executed when the ad is displayed.
 /// - Parameter ad: Information of displayed ad
-optional func willShown(ad adStatus: CASStatusHandler)
+optional func willShown(ad adStatus: CASStatusHandler){
+    if adStatus.priceAccuracy == CASPriceAccuracy.undisclosed {
+        NSLog("Begin impression %@ ads with undisclosed cost from %@", adStatus.adType.description, adStatus.network)
+    } else {
+        let accuracy = adStatus.priceAccuracy == CASPriceAccuracy.floor ? "a floor" : "an average"
+        NSLog("Begin impression %@ ads with %@ cost of %.4f CPM from %@.",
+              adStatus.adType.description, accuracy, adStatus.cpm, adStatus.network)
+    }
+}
 
 /// Executed when the ad is failed to display.
-/// The Banner may automatically appear when the Ad is ready again.
-/// This will trigger the [willShown] callback again.
 /// - Parameter  message: Error message
 optional func didShowAdFailed(error: String)
 
@@ -24,3 +30,15 @@ optional func didCompletedAd()
 /// If you decide to show the Banner Ad on this view then you need refresh view visibility.
 optional func didClosedAd()
 ```
+
+⚠️ Warning. When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
+`didClosedAd()` in this case will not be executed, since the impression is not considered successful.
+
+***
+> **What’s Next?**  
+> 
+> - Follow our integration guides and implement our Ad Units:
+>   - [Banner Ads](Banner-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+>   - [App Open Ads](App-Open-Ads)
