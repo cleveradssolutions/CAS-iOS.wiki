@@ -11,7 +11,7 @@ Any of the dependencies of the partner frameworks have an implicit CAS Core depe
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.4.0'
+$casVersion = '~> 2.4.2'
 ```
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
 
@@ -264,22 +264,6 @@ pod install --repo-update
 <tr>
     <td colspan="6">
         <code>pod 'CleverAdsSolutions-SDK/StartApp', $casVersion</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.chartboost.com/">Chartboost</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://answers.chartboost.com/en-us/articles/200780269">Privacy Policy</a></td>
-    <td><a href="https://answers.chartboost.com/en-us/child_article/android-amazon">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion</code>
     </td>
 </tr>
 <tr align="center">
