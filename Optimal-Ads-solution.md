@@ -10,7 +10,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 ```
 3. Add this line to your app's target:
 ```ruby
-pod 'CleverAdsSolutions-SDK', '~> 2.4.2'
+pod 'CleverAdsSolutions-SDK', '~> 2.4.3'
 ```
 4. From the command line run in directory with Podfile:
 ```ruby
