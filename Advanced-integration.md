@@ -11,7 +11,7 @@ Any of the dependencies of the partner frameworks have an implicit CAS Core depe
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.4.2'
+$casVersion = '~> 2.4.3'
 ```
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
 
