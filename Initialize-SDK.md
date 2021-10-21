@@ -31,8 +31,10 @@ If you're just looking to experiment with the SDK in a Hello World app, though, 
 
 `CAS.create` can be called for different identifiers to create different managers. 
 
-> :warning: Some third party networks require a `window: UIWindow?` property in the **AppDelegate**, even when **SceneDelegate** is used. Missing the property will cause Fatal Error.
-
+> :warning: Some third party networks require a `window: UIWindow?` property in the **AppDelegate**, even when **SceneDelegate** is used.  
+> Missing the property will cause Fatal Error:  
+>Terminating app due to uncaught exception 'NSInvalidArgumentException',  
+>reason: '-[MyApp.AppDelegate window]: unrecognized selector sent to instance 0x282efc980'
 ```swift
 class AppDelegate: UIResponder, UIApplicationDelegate {
 /* Class body ... */
@@ -53,6 +55,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         )  
         return true
     }
+}
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
+  ...
 }
 ```
 <details><summary>Objective-C</summary>
