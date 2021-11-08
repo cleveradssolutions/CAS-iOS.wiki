@@ -67,6 +67,9 @@ CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 ```
 </details>
 
+## Some best practices
+- All the rootViewController parameters in Ad APIs must be provided to process ad redirects. In the SDK, all redirects use the present method. Therefore, make sure that the passed `rootViewController` parameters are not null and do not have other present controllers. Otherwise the present will fail because `presentedViewController` already exists.
+
 ***
 > **What’s Next?**  
 > 
