@@ -80,6 +80,7 @@ CAS.settings.restartInterstitialInterval()
 </details>
 
 ## Some best practices
+- All the rootViewController parameters in Ad APIs must be provided to process ad redirects. In the SDK, all redirects use the present method. Therefore, make sure that the passed `rootViewController` parameters are not null and do not have other present controllers. Otherwise the present will fail because `presentedViewController` already exists.
 - Consider whether interstitial ads are the right type of ad for your app.  
 Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, like sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.
 - Remember to pause the action when displaying an interstitial ad.  
