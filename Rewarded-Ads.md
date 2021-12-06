@@ -53,6 +53,7 @@ manager.presentRewardedAd(fromRootViewController: self, delegate)
 </details>
 
 ## Allow Interstitial ads
+Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case.  
 Redirect rewarded video ad impressions to interstitial ads at higher cost per impression.  
 Disabled by default.  
 This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
