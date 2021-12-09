@@ -18,7 +18,7 @@ An up-to-date list of SKAdNetwork partners can be found in the repository: [SKAd
 ## Request App Tracking Transparency authorization
 iOS 14 and above requires publishers to obtain permission to track the user's device across applications.  
 
-To display the App Tracking Transparency authorization request for accessing the IDFA, update your Info.plist to add the NSUserTrackingUsageDescription key with a custom message describing your usage. Below is an example description text:
+To display the [App Tracking Transparency authorization request](https://developer.apple.com/app-store/user-privacy-and-data-use/) for accessing the IDFA, update your Info.plist to add the NSUserTrackingUsageDescription key with a custom message describing your usage. Below is an example description text:
 ```xml
 <key>NSUserTrackingUsageDescription</key>
 <string>This identifier will be used to deliver personalized ads to you.</string>
