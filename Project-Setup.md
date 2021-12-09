@@ -3,6 +3,7 @@
 3. [Optional permissions](#optional-permissions)
 4. [Wireless accessory](#wireless-accessory)
 5. [Add own settings file](#add-own-settings-file)
+6. [App-Bound Domains](#app-bound-domains)
 ***
 
 ## App Transport Security
@@ -83,6 +84,14 @@ Apple has introduced privacy settings to access WiFi details from iOS 12 onwards
 ```
   
 **Note:** If you haven't created an CAS account and registered an app yet, now's a great time to do so. In a real app, it is important that you use your actual AdMob app ID, not the one listed above. If you're just looking to experiment with the SDK in a Hello World app, though, you can use the sample App ID shown above.  
+
+## App-Bound Domains
+In June 2020, Apple introduced [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/) as an opt-in feature for developers to limit the domains for all `WKWebView` in an app to 10 or fewer, through the `WKAppBoundDomains` **Info.plist** key.  
+
+⚠️ Currently, the CAS SDK doesn't support this feature.  
+
+If you add the `WKAppBoundDomains` key to your **Info.plist** file, the CAS SDK may fail to load ads.  
+
 
 ***
 > **What’s Next?**  
