@@ -90,6 +90,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 ***
 </details>
 
+> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
+Not following this step will result in noticeable integration issues.
+
 ## Always test with test ads
 When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
 
