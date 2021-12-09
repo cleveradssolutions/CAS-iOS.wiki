@@ -2,7 +2,7 @@
 - [Request App Tracking Transparency authorization](#request-app-tracking-transparency-authorization)
 ***
 
-This guide outlines the changes needed to prepare your app for iOS 14.  
+In iOS 14, Apple introduced global privacy changes that you need to comply with. This section explains how to comply with these changes and thereby avoid a material drop in revenue.
 
 [SKAdNetwork](https://developer.apple.com/documentation/storekit/skadnetwork) is a privacy safe method provided by Apple for ad networks to track installs. Up until iOS 14, most ad network campaign attribution has been based on a user's IDFA, but on iOS 14 and beyond, IDFAs will be less usable as a way to attribute which users have installed based on which ads they have interacted with.  
 
