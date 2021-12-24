@@ -5,6 +5,7 @@
 - Facebook AN bidding no longer requires Fyber FairBid SDK.
 - Improved Admob priority detection. 
 - Improved calculation of the Adaptive banner size.
+## Changes
 - The CAS no longer affects to Facebook Audience network [Data processing options for Users in California](https://developers.facebook.com/docs/marketing-apis/data-processing-options/) and [Advertising Tracking Enabled](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/advertising-tracking-enabled).  
 ⚠️ You will need to implement the flags irrespective of the use of mediation. 
 ```
