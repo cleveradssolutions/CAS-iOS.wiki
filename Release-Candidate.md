@@ -3,7 +3,7 @@
 - Filtration of ineffective floors from the waterfall.
 - Added bidding for AdColony, Vungle, AppLovin.
 - Facebook AN bidding no longer requires Fyber FairBid SDK.
-- Improved Admob priority detection. 
+- Improved AdMob priority detection.
 - Improved calculation of the Adaptive banner size.
 ## Changes
 - The CAS no longer affects to Facebook Audience network [Data processing options for Users in California](https://developers.facebook.com/docs/marketing-apis/data-processing-options/) and [Advertising Tracking Enabled](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/advertising-tracking-enabled).  
@@ -46,8 +46,8 @@ FBAdSettings.setAdvertiserTrackingEnabled()
 |:-------:|:-------:|-------|:-------:|:-------:|
 | Google Ads | [8.13.0](https://developers.google.com/admob/ios/rel-notes)  | `pod 'CleverAdsSolutions-SDK/GoogleAds'` | :white_check_mark: | :white_check_mark: |
 | AdColony | [4.7.2](https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md)  | `pod 'CleverAdsSolutions-SDK/AdColony'` | :white_check_mark: | :white_check_mark: |
-| AppLovin | [10.3.7](https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases)  | `pod 'CleverAdsSolutions-SDK/AppLovin'` | :white_check_mark: | :white_check_mark: |
-| IronSource | [7.1.13](https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/)  | `pod 'CleverAdsSolutions-SDK/IronSource'` | :white_check_mark: | :white_check_mark: |
+| AppLovin | [11.0.0](https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases)  | `pod 'CleverAdsSolutions-SDK/AppLovin'` | :white_check_mark: | :white_check_mark: |
+| IronSource | [7.1.14](https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/)  | `pod 'CleverAdsSolutions-SDK/IronSource'` | :white_check_mark: | :white_check_mark: |
 | InMobi | [10.0.1](https://support.inmobi.com/monetize/download-sdk/ios-changelogs)  | `pod 'CleverAdsSolutions-SDK/InMobi'` | :white_check_mark: | :white_check_mark: |
 | Vungle | [6.10.5](https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md)  | `pod 'CleverAdsSolutions-SDK/Vungle'` | :white_check_mark: | :white_check_mark: |
 | Unity Ads | [4.0.0](https://github.com/Unity-Technologies/unity-ads-ios/releases)  | `pod 'CleverAdsSolutions-SDK/UnityAds'` | :white_check_mark: | :white_check_mark: |
