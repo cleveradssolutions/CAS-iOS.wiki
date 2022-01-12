@@ -22,7 +22,7 @@ pod install --repo-update
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)
 
-The solution of mediation networks that are always recommended to be used:  
+### The Families Solution includes the following partner networks: 
 |      Network     |       Banner       |    Interstitial    |      Rewarded      | Privacy Policy |       Home       |
 |:----------------:|:------------------:|:------------------:|:------------------:|:------------------:|:----------------:|
 |    Kidoz    | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://kidoz.net/privacy-policy/) |    [kidoz.net](https://kidoz.net/)    |
