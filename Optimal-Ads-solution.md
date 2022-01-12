@@ -1,6 +1,9 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
+> :zap:If your application is designed for a children's audience, then we advise you to pay attention to the [Families Solution](Families-Ads-solution).
+***
+
 The simplest way to import the SDK into an iOS project is to use [CocoaPods](https://guides.cocoapods.org/using/getting-started). 
 1. Open your project's Podfile. 
 2. Add the following lines to the beginning of podfile:
@@ -20,7 +23,7 @@ pod install --repo-update
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)
 
-The solution of mediation networks that are always recommended to be used:  
+### The Optimal Solution includes the following partner networks: 
 |      Network     |       Banner       |    Interstitial    |      Rewarded      | Privacy Policy |       Home       |
 |:----------------:|:------------------:|:------------------:|:------------------:|:------------------:|:----------------:|
 |    Google Ads    | :white_check_mark: | :white_check_mark: | :white_check_mark: | [Privacy Policy](https://policies.google.com/technologies/ads) | [admob.google.com](https://admob.google.com/home) |
