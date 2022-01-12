@@ -11,7 +11,7 @@ Any of the dependencies of the partner frameworks have an implicit CAS Core depe
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.4.4'
+$casVersion = '~> 2.6.1'
 ```
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
 
@@ -34,7 +34,6 @@ pod install --repo-update
     <th>Banner</th>
     <th>Interstitial</th>
     <th>Rewarded</th>
-    <th><a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/childrens-online-privacy-protection-rule">COPPA</a></th>
     <th>Privacy Policy</th>
     <th>Changelog</th>
 </tr>
@@ -47,12 +46,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://policies.google.com/technologies/ads">Privacy Policy</a></td>
     <td><a href="https://developers.google.com/admob/ios/rel-notes">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion</code>
     </td>
 </tr>
@@ -63,12 +61,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://unity3d.com/legal/privacy-policy">Privacy Policy</a></td>
     <td><a href="https://github.com/Unity-Technologies/unity-ads-ios/releases">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/UnityAds', $casVersion</code>
     </td>
 </tr>
@@ -79,12 +76,11 @@ pod install --repo-update
     <td>:heavy_minus_sign:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://developers.ironsrc.com/ironsource-mobile/air/ironsource-mobile-privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/IronSource', $casVersion</code>
     </td>
 </tr>
@@ -95,12 +91,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.adcolony.com/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/AdColony', $casVersion</code>
     </td>
 </tr>
@@ -111,12 +106,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://kidoz.net/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://github.com/Kidoz-SDK/KIDOZ_iOS_SDK_New_Example/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion</code>
     </td>
 </tr>
@@ -127,12 +121,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.superawesome.com/privacy-hub/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://superawesome-ios-sdk.readthedocs.io/en/latest/CHANGELOG.html">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion</code>
     </td>
 </tr>
@@ -143,12 +136,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://vungle.com/privacy/">Privacy Policy</a></td>
     <td><a href="https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/Vungle', $casVersion</code>
     </td>
 </tr>
@@ -159,12 +151,11 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.applovin.com/privacy/">Privacy Policy</a></td>
     <td><a href="https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion</code>
     </td>
 </tr>
@@ -175,21 +166,18 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.inmobi.com/privacy-policy/">Privacy Policy</a></td>
     <td><a href="https://support.inmobi.com/monetize/download-sdk/ios-changelogs">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/InMobi', $casVersion</code>
     </td>
 </tr>
 <tr align="center">
     <td rowspan="2">
         <a href="https://www.facebook.com/business/marketing/audience-network">Facebook AN</a>
-        <br><a href="#audience-network-bidding">#Bidding</a>
     </td>
-    <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
@@ -197,7 +185,7 @@ pod install --repo-update
     <td><a href="https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/FBAudienceNetwork', $casVersion</code>
     </td>
 </tr>
@@ -209,29 +197,12 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:heavy_minus_sign:</td>
     <td>:heavy_minus_sign:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://yandex.com/legal/mobileads_sdk_agreement/">Privacy Policy</a></td>
     <td><a href="https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.mopub.com/">MoPub</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:heavy_minus_sign:</td>
-    <td><a href="https://www.mopub.com/en/legal/privacy">Privacy Policy</a></td>
-    <td><a href="https://github.com/mopub/mopub-ios-sdk/blob/master/CHANGELOG.md">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/MoPub', $casVersion</code>
     </td>
 </tr>
 <tr align="center">
@@ -241,45 +212,12 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://legal.my.com/us/mytarget/privacy/">Privacy Policy</a></td>
     <td><a href="https://target.my.com/help/partners/ioshistory/en">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.start.io/">Start.Io</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.start.io/policy/privacy-policy/">Privacy Policy</a></td>
-    <td>:heavy_minus_sign:</td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/StartApp', $casVersion</code>
-    </td>
-</tr>
-<tr align="center">
-    <td rowspan="2">
-        <a href="https://www.fyber.com/">Fyber FairBid</a>
-    </td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
-    <td><a href="https://www.fyber.com/privacy-policy/">Privacy Policy</a></td>
-    <td><a href="https://developer.fyber.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog">Changelog</a></td>
-</tr>
-<tr>
-    <td colspan="6">
-        <code>pod 'CleverAdsSolutions-SDK/FairBid', $casVersion</code>
     </td>
 </tr>
 <tr align="center">
@@ -289,33 +227,52 @@ pod install --repo-update
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
     <td>:white_check_mark:</td>
-    <td>:white_check_mark:</td>
     <td><a href="https://www.mintegral.com/en/privacy/">Privacy Policy</a></td>
     <td><a href="http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en">Changelog</a></td>
 </tr>
 <tr>
-    <td colspan="6">
+    <td colspan="5">
         <code>pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.pangleglobal.com/">Pangle</a>
+    </td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.pangleglobal.com/privacy/enduser-en">Privacy Policy</a></td>
+    <td>:heavy_minus_sign:</td>
+</tr>
+<tr>
+    <td colspan="5">
+        <code>pod 'CleverAdsSolutions-SDK/Pangle', $casVersion</code>
+    </td>
+</tr>
+<tr align="center">
+    <td rowspan="2">
+        <a href="https://www.tapjoy.com/">Tapjoy</a>
+    </td>
+    <td>:heavy_minus_sign:</td>
+    <td>:white_check_mark:</td>
+    <td>:white_check_mark:</td>
+    <td><a href="https://www.tapjoy.com/legal/players/privacy-policy/">Privacy Policy</a></td>
+    <td><a href="https://dev.tapjoy.com/en/ios-sdk/Changelog">Changelog</a></td>
+</tr>
+<tr>
+    <td colspan="5">
+        <code>pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion</code>
     </td>
 </tr>
 </tbody>
 </table>
-
-## Audience Network Bidding
-Audience Network to become bidding only in 2021. Read more on [Audience Network blog post](https://www.facebook.com/audiencenetwork/news-and-insights/audience-network-to-become-bidding-only-beginning-with-ios-in-2021/).  
-To use the FAN Bidding, you need to add the FairBid dependency to your pods file.
 
 ## Yandex Ads Proxy
 If you have problems on download Yandex Ads SDK then you can use the following proxy dependency instead.
 ```ruby
 pod 'CleverAdsSolutions-SDK/YandexAdsProxy'
 ```
-
-## MoPub do not comply with COPPA
-Publisher may not provide MoPub with data from end users under age 13. Publisher Partners must not register for MoPub’s services using this website if any of their apps are either: (1) directed to children under age 13 (even if children are not the app’s primary audience), or (2) collect information from children that Publisher Partners know are under age 13. Learn more about [MoPub and COPPA](https://developers.mopub.com/publishers/get-started/).
-
-CAS SDK will limit the use of MoPub if it is clearly not specified like `NotChildren` audience.  
-Learn more about [COPPA and EEA Compliance](Privacy-Laws#coppa-and-eea-compliance).
 
 ***
 > **What’s Next?**  
