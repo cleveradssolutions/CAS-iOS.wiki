@@ -3,6 +3,7 @@
 - [Enable SKAdNetwork](Enable-SKAdNetwork)
 - Dependencies
   - [Optimal Ads solution](Optimal-Ads-solution)
+  - [Families Ads solution](Families-Ads-solution)
   - [Cross Promotion](Cross-promotion) 
   - [Advanced integration](Advanced-integration)
 - [Verify Integration](Verify-Integration)
