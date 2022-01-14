@@ -10,7 +10,6 @@
 ## App Transport Security
 With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, CAS highly recommends **disabling ATS** in your application. Please note that, while CAS fully supports HTTPS, some of our advertisers and 3rd party ad tracking providers do not. Therefore enabling ATS may result in a reduction in fill rate.  
 
-#### Option 1: Disable ATS
 In order to prevent your ads (and your revenue) from being impacted by ATS, please disable it by adding the following to your info.plist:
 ```xml
 <key>NSAppTransportSecurity</key>
@@ -19,23 +18,6 @@ In order to prevent your ads (and your revenue) from being impacted by ATS, plea
     <true/>
 </dict>
 ```
-#### Option 2: Keep ATS Enabled & Add ATS Keys
-If you still wish to keep ATS enabled with the integration, please add the following keys to your info.plist file:
-
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSAllowsArbitraryLoads</key>
-    <true/>
-    <key>NSAllowsLocalNetworking</key>
-    <true/>
-    <key>NSAllowsArbitraryLoadsForMedia</key>
-    <true/>
-    <key>NSAllowsArbitraryLoadsInWebContent</key>
-    <true/>
-</dict>
-```
-The `NSAllowsArbitraryLoads` exception is required to make sure your ads are not impacted by ATS on iOS 9 devices, while `NSAllowsArbitraryLoadsForMedia` and `NSAllowsArbitraryLoadsInWebContent` are required to make sure your ads are not impacted by ATS on iOS 10 and later devices.
 
 ## URL Schemes
 With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, which CAS mediation networks uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs).  
