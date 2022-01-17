@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [setup project settings](Project-Setup).
+> Make sure you have correctly [Preparing Mediated Networks](Preparing-Mediated-Networks).
 
 - [Import framework to scripts](#import-framework-to-scripts)
 - [Create MediationManager](#create-mediationmanager)
