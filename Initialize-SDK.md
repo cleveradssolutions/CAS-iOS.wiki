@@ -160,7 +160,7 @@ class AdLoadDelegate: CASLoadDelegate{
 ```
 </details>
 
-> ⚠️ Please for AdType.Banner use new [CASBannerDelegate](Banner-Ads#ad-events) instead.
+> ⚠️ Please for `CASType.Banner` use new [CASBannerDelegate](Banner-Ads#ad-events) instead.
 
 ## Ads processing
 CAS have functionality to limit the processing of specific `CASType`.  
