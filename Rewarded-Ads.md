@@ -42,22 +42,19 @@ The `presentRewardedAd()` method requires `UIViewController` and [CASCallback](A
 - `callback` The callback for Rewarded ad events.  
 When presenting your ad, you must provide a `CASCallback` object to handle the reward for the user `didCompletedAd`.
 ```swift
-manager.presentRewardedAd(fromRootViewController: self, delegate)
+manager.presentRewardedAd(fromRootViewController: self, callback: delegate)
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[manager presentRewardedAdFromRootViewController:self
-                                        callback:delegate];
+[manager presentRewardedAdFromRootViewController:self callback:delegate];
 ```
 </details>
 
 ## Allow Interstitial ads
-Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case.  
-Redirect rewarded video ad impressions to interstitial ads at higher cost per impression.  
-Disabled by default.  
-This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
-Interstitial Ads does not require to watch the video to the end, but the `AdCallback.onComplete()` callback will be triggered in any case.  
+Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
+Interstitial Ads does not require to watch the video to the end, but the `CASCallback.didCompletedAd()` event will be invoked in any case.  
+Disabled by default.
 ```swift
 CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 ```
