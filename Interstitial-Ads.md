@@ -40,7 +40,7 @@ let adLoaded = manager.isAdReady(type: CASType.interstitial)
 ## Show the ad
 The `presentInterstitial()` method requires `UIViewController` and [CASCallback](Ad-Content-Callback) instances as arguments. 
 - `controller` The controller from which the Interstitial ad should be shown.
-- `callback` The callback for Interstitial ad events.
+- `callback` The callback for Interstitial ad events. The reference to the `callback` is weak and may be removed from memory.
 ```swift
 manager.presentInterstitial(fromRootViewController: self, callback: delegate)
 ```
