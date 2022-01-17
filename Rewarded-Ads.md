@@ -39,7 +39,8 @@ Before displaying a rewarded ad to users, you must present the user with an expl
 
 The `presentRewardedAd()` method requires `UIViewController` and [CASCallback](Ad-Content-Callback) instances as arguments. 
 - `controller` The controller from which the Rewarded ad should be shown.  
-- `callback` The callback for Rewarded ad events.  
+- `callback` The callback for Rewarded ad events. The reference to the `callback` is weak and may be removed from memory.  
+
 When presenting your ad, you must provide a `CASCallback` object to handle the reward for the user `didCompletedAd`.
 ```swift
 manager.presentRewardedAd(fromRootViewController: self, callback: delegate)
