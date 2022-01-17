@@ -4,7 +4,7 @@
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)
 - [Show the ad](#show-the-ad)
-- [Minimum interval between Interstitial ads](#minimum-interval-between-interstitial-ads)
+- [Minimum interval between impressions](#minimum-interval-between-impressions)
 - [Some best practices](#some-best-practices)
 ***
 
@@ -52,10 +52,9 @@ manager.presentInterstitial(fromRootViewController: self, delegate)
 ```
 </details>
 
-## Minimum interval between Interstitial ads 
-You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail.  
-This setting is available for change through the web application settings.  
-Unlimited by default (0 seconds).  
+## Minimum interval between impressions
+You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
+That the interval starts only after the Interstitial Ad closes `CASCallback.didClosedAd()`. During interval after ad closed, display attempts will fire event `CASCallback.didShowAdFailed(error:)` with `CASError.intervalNotYetPassed`.  
 
 You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
 ```swift
@@ -68,7 +67,7 @@ CAS.settings.setInterstitial(interval: interval)
 ```
 </details>
 
-You can also restart the countdown interval until the next successful ad shown. For example, after closing Rewarded Video Ad.
+If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until next Interstitial Ad impression then call the following method:
 ```swift
 CAS.settings.restartInterstitialInterval()
 ``` 
