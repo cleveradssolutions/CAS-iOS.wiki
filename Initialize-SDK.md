@@ -195,3 +195,4 @@ String sdkVersion = CAS.getSDKVersion();
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
