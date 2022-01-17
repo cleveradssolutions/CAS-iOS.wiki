@@ -19,7 +19,4 @@ An up-to-date list of SKAdNetwork partners can be found in the repository: [SKAd
 > **What’s Next?**  
 > 
 > - Implement [App Tracking Transparency](App-Tracking-Transparency) authorization request.
-> - Integrate mediation frameworks:
->   - [Optimal Ads solution](Optimal-Ads-solution)
->   - [Cross promotion](Cross-promotion)
->   - [Advanced integration](Advanced-integration)
+> - [Preparing Mediated Networks](Preparing-Mediated-Networks)
