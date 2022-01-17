@@ -163,6 +163,7 @@ func bannerAdViewDidRecordClick(_ adView: CASBannerView){
   // Invokes this callback when a user clicks the ad.
 }
 ```
+⚠️ Keep in mind that the reference to the `adDelegate` will be weak and may be removed from memory.
 
 > ⭐ Read more about event `onAdViewPresented` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
 
