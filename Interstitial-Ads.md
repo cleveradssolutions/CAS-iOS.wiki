@@ -47,8 +47,7 @@ manager.presentInterstitial(fromRootViewController: self, callback: delegate)
 <details><summary>Objective-C</summary>
 
 ```objc
-[manager presentInterstitialFromRootViewController:self
-                                          callback:delegate];
+[manager presentInterstitialFromRootViewController:self callback:delegate];
 ```
 </details>
 
