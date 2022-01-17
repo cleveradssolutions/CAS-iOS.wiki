@@ -48,7 +48,4 @@ When submitting for review, please include one of the following information in t
 ***
 > **What’s Next?**  
 > 
-> - Integrate mediation frameworks:
->   - [Optimal Ads solution](Optimal-Ads-solution)
->   - [Cross promotion](Cross-promotion)
->   - [Advanced integration](Advanced-integration)
+> - [Preparing Mediated Networks](Preparing-Mediated-Networks)
