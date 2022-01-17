@@ -101,32 +101,37 @@ After any change to a `Podfile`, you need to call the `pod install --repo-update
 ## Additional instructions
 Some networks require additional steps to comply with policies or to correct known issues.
 ### Facebook Data Processing Options
-For information about how to implement Facebook’s Limited Data Use flag in California, visit [Facebook’s developer documentation](https://developers.facebook.com/docs/marketing-apis/data-processing-options).  
-
-If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
-```objc
-[FBSDKSettings setDataProcessingOptions:@[]];  
-```
-To enable LDU for users and specify user geography, call `setDataProcessingOptions` in a form like this:
-```objc
-[FBSDKSettings setDataProcessingOptions:@[@"LDU"] country:1 state:1000];
-```
-
 #### iOS Advertising Tracking Enabled for Audience Network
 Implement the [setAdvertiserTrackingEnabled](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/advertising-tracking-enabled) flag, irrespective of the use of mediation, to inform Facebook whether to use the data to deliver personalized ads.  
 Set flag to inform Audience Network to use the data to deliver personalized ads in line with your own legal obligations, platform terms, and commitments you’ve made to your users.
-```objc
-[FBAdSettings setAdvertiserTrackingEnabled:YES];
+```swift
+import CleverAdsSolutions
+import FBAudienceNetwork
+
+func requestATT(){
+  ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
+    FBAdSettings.setAdvertiserTrackingEnabled(enabled)
+    CAS.create(...)
+  })
+}
 ```
-Set flag to inform Audience Network to not be able to deliver personalized ads.
-```objc
-[FBAdSettings setAdvertiserTrackingEnabled:NO];
+#### Facebook’s Limited Data Use flag in California
+For information about how to implement Facebook’s Limited Data Use flag in California, visit [Facebook’s developer documentation](https://developers.facebook.com/docs/marketing-apis/data-processing-options).  
+
+If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
+```swift
+FBAdSettings.setDataProcessingOptions(modes: [])  
+```
+To enable LDU for users and specify user geography, call `setDataProcessingOptions` in a form like this:
+```swift
+FBAdSettings.setDataProcessingOptions(modes: ["LDU"], country: 1, state: 1000)  
 ```
 
 ***
 > **What’s Next?**  
 > 
 > - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.
+> - [Verify your integration](Verify-Integration)
+> - Please see the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
 > - Follow our integration guides and configure our sdk:
 >   - [Initialize Manager](Initialize-SDK)
-> - [Verify your integration](Verify-Integration)
