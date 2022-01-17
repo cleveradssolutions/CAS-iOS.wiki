@@ -1,5 +1,5 @@
-- [Enable SKAdNetwork to track conversions](#enable-skadnetwork-to-track-conversions)
-- [Request App Tracking Transparency authorization](#request-app-tracking-transparency-authorization)
+> :zap: Before you start  
+> Make sure you have correctly [setup project settings](Project-Setup).
 ***
 
 In iOS 14, Apple introduced global privacy changes that you need to comply with. This section explains how to comply with these changes and thereby avoid a material drop in revenue.
@@ -15,41 +15,10 @@ An up-to-date list of SKAdNetwork partners can be found in the repository: [SKAd
 
 > ⭐ **Note:** Additional `SKAdNetworkIdentifier` values may be added in the future. We recommend checking back on this page for updates.
 
-## Request App Tracking Transparency authorization
-iOS 14 and above requires publishers to obtain permission to track the user's device across applications.  
-
-To display the [App Tracking Transparency authorization request](https://developer.apple.com/app-store/user-privacy-and-data-use/) for accessing the IDFA, update your Info.plist to add the NSUserTrackingUsageDescription key with a custom message describing your usage. Below is an example description text:
-```xml
-<key>NSUserTrackingUsageDescription</key>
-<string>This identifier will be used to deliver personalized ads to you.</string>
-```
-Some examples include:
-- Your data will be used to provide you a better and personalized ad experience.
-- We try to show ads for apps and products that will be most interesting to you based on the apps you use.
-- We try to show ads for apps and products that will be most interesting to you based on the apps you use, the device you are on, and the country you are in.  
-
-To present the authorization request, call `requestTrackingAuthorizationWithCompletionHandler:`. We recommend waiting for the completion callback prior to [initialzie ads](#step-10-initialize-the-sdk), so that if the user grants the App Tracking Transparency permission, the CAS mediation can use the IDFA in ad requests.
-```swift
-import AppTrackingTransparency
-import AdSupport
-...
-func requestIDFA() {
-  ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
-    // Tracking authorization completed. Start initialize CAS here.
-    CAS.create(...)
-  })
-}
-```
-
-For more information, see [Apple's developer documentation](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription) or [Google Ads documentation](https://developers.google.com/admob/ios/ios14#request).
-
-> If your app does not include AppTrackingTransparency functionality, please indicate this information in the Review Notes section for each version of your app in App Store Connect when submitting for review.  
-
-> ⭐ **Important:** CAS does not provide legal advice. Therefore, the information on this page is not a substitute for seeking your own legal counsel to determine the legal requirements of your business and processes, and how to address them.  
-
 ***
 > **What’s Next?**  
 > 
+> - Implement [App Tracking Transparency](App-Tracking-Transparency) authorization request.
 > - Integrate mediation frameworks:
 >   - [Optimal Ads solution](Optimal-Ads-solution)
 >   - [Cross promotion](Cross-promotion)
