@@ -25,4 +25,3 @@
   GDPR | CCPA | COPPA
 - [Targeting Options](Targeting-Options)
 - [Configuring Last Page Ad](Enable-Last-Page-Ad)
-- [Mediation Extras](Mediation-Extras)
