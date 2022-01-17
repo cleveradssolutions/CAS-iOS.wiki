@@ -42,7 +42,7 @@ The `presentInterstitial()` method requires `UIViewController` and [CASCallback]
 - `controller` The controller from which the Interstitial ad should be shown.
 - `callback` The callback for Interstitial ad events.
 ```swift
-manager.presentInterstitial(fromRootViewController: self, delegate)
+manager.presentInterstitial(fromRootViewController: self, callback: delegate)
 ```
 <details><summary>Objective-C</summary>
 
