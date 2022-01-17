@@ -104,7 +104,5 @@ If you add the `WKAppBoundDomains` key to your **Info.plist** file, the CAS SDK 
 > 
 > - Prepare for iOS 14+
 >   - [Enable SKAdNetwork](Enable-SKAdNetwork)
-> - Integrate mediation frameworks:
->   - [Optimal Ads solution](Optimal-Ads-solution)
->   - [Cross promotion](Cross-promotion)
->   - [Advanced integration](Advanced-integration)
+>   - Implement [App Tracking Transparency](App-Tracking-Transparency) authorization request.
+> - [Preparing Mediated Networks](Preparing-Mediated-Networks)
