@@ -5,6 +5,7 @@
 - [Preparing Mediated Networks](Preparing-Mediated-Networks)
 - [Cross Promotion](Cross-promotion) 
 - [Verify Integration](Verify-Integration)
+- [AppStore data disclosure](AppStore-data-disclosure )
 
 ## Implementation
 - [Initialize Manager](Initialize-SDK)
