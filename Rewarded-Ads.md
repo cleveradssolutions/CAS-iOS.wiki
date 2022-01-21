@@ -76,3 +76,4 @@ CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
