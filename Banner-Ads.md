@@ -13,6 +13,7 @@
 - [Check Ad Availability](#check-ad-availability)
 - [Banner Ad visibility](#banner-ad-visibility)
 - [Free Ad memory](#free-ad-memory)
+- [Safe Area](#safe-area)
 ***
 
 Banner ads occupy a spot within an app's layout, either at the top or bottom of the device screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start. 
@@ -217,6 +218,110 @@ override func viewDidDisappear(){
   bannerView.destroy()
 }
 ```
+
+## Safe Area
+Banner ads must be placed in the "[Safe Area](https://developer.apple.com/ios/human-interface-guidelines/visual-design/adaptivity-and-layout/#layout-guides-and-safe-area)" to avoid being obscured by rounded corners, sensor housing, and the Home indicator.
+### Storyboard/Interface Builder
+If your app uses Interface Builder, first, ensure you have enabled Safe Area layout guides. To do this you need:  
+- Open your Interface Builder file.
+- Click on your view controller scene .
+- You will see the Interface Builder Document options on the right.
+- Check **Use Safe Area Layout Guides**.  
+If you wish to have a left- or right-aligned banner, constrain the left/right edge of the banner to the left/right edge of the safe area and not the left/right edge of the superview.  
+If you have **Use Safe Area Layout Guides** enabled, interface builder will default to using the safe area edges when adding constraints to the view.  
+
+### Programmatic
+If your app creates banner ads programmatically, you can define constraints and position the banner ad in code. This example shows how to constrain a banner to be centered horizontally at the bottom of the Safe Area:
+
+<details><summary>Swift</summary>
+
+```swift
+func addBannerViewToView(_ bannerView: UIView) {
+    bannerView.translatesAutoresizingMaskIntoConstraints = false
+    view.addSubview(bannerView)
+    if #available(iOS 11.0, *) {
+      positionBannerAtBottomOfSafeArea(bannerView)
+    }
+    else {
+      positionBannerAtBottomOfView(bannerView)
+    }
+}
+
+@available (iOS 11, *)
+func positionBannerAtBottomOfSafeArea(_ bannerView: UIView) {
+    // Position the banner. Stick it to the bottom of the Safe Area.
+    // Centered horizontally.
+    let guide: UILayoutGuide = view.safeAreaLayoutGuide
+
+    NSLayoutConstraint.activate(
+      [bannerView.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+       bannerView.bottomAnchor.constraint(equalTo: guide.bottomAnchor)]
+    )
+}
+
+func positionBannerAtBottomOfView(_ bannerView: UIView) {
+    // Center the banner horizontally.
+    view.addConstraint(NSLayoutConstraint(item: bannerView,
+                                          attribute: .centerX,
+                                          relatedBy: .equal,
+                                          toItem: view,
+                                          attribute: .centerX,
+                                          multiplier: 1,
+                                          constant: 0))
+    // Lock the banner to the top of the bottom layout guide.
+    view.addConstraint(NSLayoutConstraint(item: bannerView,
+                                          attribute: .bottom,
+                                          relatedBy: .equal,
+                                          toItem: self.bottomLayoutGuide,
+                                          attribute: .top,
+                                          multiplier: 1,
+                                          constant: 0))
+}
+```
+</details>
+<details><summary>Objective-C</summary>
+
+```objc
+-(void)addBannerViewToView:(UIView *_Nonnull)bannerView {
+  self.bannerView.translatesAutoresizingMaskIntoConstraints = NO;
+  [self.view addSubview:self.bannerView];
+  if (@available(ios 11.0, *)) {
+    [self positionBannerViewAtBottomOfSafeArea:bannerView];
+  } else {
+    [self positionBannerViewAtBottomOfView:bannerView];
+  }
+}
+
+- (void)positionBannerViewAtBottomOfSafeArea:(UIView *_Nonnull)bannerView NS_AVAILABLE_IOS(11.0) {
+  // Position the banner. Stick it to the bottom of the Safe Area.
+  // Centered horizontally.
+  UILayoutGuide *guide = self.view.safeAreaLayoutGuide;
+  [NSLayoutConstraint activateConstraints:@[
+    [bannerView.centerXAnchor constraintEqualToAnchor:guide.centerXAnchor],
+    [bannerView.bottomAnchor constraintEqualToAnchor:guide.bottomAnchor]
+  ]];
+}
+
+- (void)positionBannerViewAtBottomOfView:(UIView *_Nonnull)bannerView {
+  [self.view addConstraint:[NSLayoutConstraint constraintWithItem:bannerView
+                                                        attribute:NSLayoutAttributeCenterX
+                                                        relatedBy:NSLayoutRelationEqual
+                                                           toItem:self.view
+                                                        attribute:NSLayoutAttributeCenterX
+                                                       multiplier:1
+                                                         constant:0]];
+  [self.view addConstraint:[NSLayoutConstraint constraintWithItem:bannerView
+                                                        attribute:NSLayoutAttributeBottom
+                                                        relatedBy:NSLayoutRelationEqual
+                                                           toItem:self.bottomLayoutGuide
+                                                        attribute:NSLayoutAttributeTop
+                                                       multiplier:1
+                                                         constant:0]];
+}
+```
+</details>
+
+The techniques above can easily be used for constraining to the top of the safe area by modifying the attributes and anchors used.
 
 ***
 > **What’s Next?**  
