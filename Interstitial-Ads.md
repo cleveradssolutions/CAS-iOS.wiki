@@ -95,3 +95,4 @@ While increasing the frequency of interstitial ads in your app might seem like a
 >   - [Banner Ads](Banner-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
