@@ -16,6 +16,13 @@ App open ads are a special ad format intended for publishers wishing to monetize
 App open ads automatically show a small branding area so users know they're in your app.  
 More details are described in the [Google Mobile Ads manual](https://developers.google.com/admob/ios/app-open-ads).
 
+Pros compared to Interstitial ads:
+- Much faster ad loading.
+- End user-friendly interface.  
+
+Cons:
+- Only Google Ads (Admob) is supported.
+
 ## Create the App Open Ad
 You can use one of the following static methods to create App Open Ads:
 - A `managerId` is a unique ID number assigned to each of your ad placements when they're created in CAS. If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.
