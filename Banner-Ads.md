@@ -227,7 +227,9 @@ If your app uses Interface Builder, first, ensure you have enabled Safe Area lay
 - Click on your view controller scene .
 - You will see the Interface Builder Document options on the right.
 - Check **Use Safe Area Layout Guides**.  
+
 If you wish to have a left- or right-aligned banner, constrain the left/right edge of the banner to the left/right edge of the safe area and not the left/right edge of the superview.  
+
 If you have **Use Safe Area Layout Guides** enabled, interface builder will default to using the safe area edges when adding constraints to the view.  
 
 ### Programmatic
