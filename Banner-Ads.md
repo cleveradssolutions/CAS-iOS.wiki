@@ -332,3 +332,4 @@ The techniques above can easily be used for constraining to the top of the safe 
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
