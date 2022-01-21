@@ -2,8 +2,50 @@ Apple requires that developers publishing apps on the [App Store disclose certai
 
 The following table specifies the data that is collected by the CAS mediation SDK, and can be used to correctly and accurately answer Apple’s privacy questionnaire.  
 
-| Contact info | Collected? | Used for tracking? | Purpose |
+| **Contact info** | Collected? | Used for tracking? | Purpose |
 |--------------|:----------:|:------------------:|---------|
-|              |            |                    |         |
-|              |            |                    |         |
-|              |            |                    |         |
+| Name | No | - | - |
+| Email Address | No | - | - |
+| Phone Number | No | - | - |
+| Physical Address | No | - | - |
+| Other User Contact Info | No | - | - |
+| **Health and Fitness** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Health | No | - | - |
+| Fitness | No | - | - |
+| **Financial Info** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Payment Info | No | - | - |
+| Credit Info | No | - | - |
+| Other Financial Info | No | - | - |
+| **Location** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Precise Location | Yes | Yes | Third-party advertising |
+| Coarse Location | Yes | Yes | Third-party advertising, <Br>Developer’s advertising or marketing, <br>Analytics |
+| **Sensitive Info** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Sensitive Info | No | - | - |
+| **Contacts** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Contacts | No | - | - |
+| **User Content** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Emails or Text Messages | No | - | - |
+| Photos or Videos | No | - | - |
+| Audio Data | No | - | - |
+| Gameplay Content | No | - | - |
+| Customer Support | No | - | - |
+| Other User Content | No | - | - |
+| **Browsing History** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Browsing History | No | - | - |
+| **Search History** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Search History | No | - | - |
+| **Identifiers** | **Collected?** | **Used for tracking?** | **Purpose** |
+| User ID | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing |
+| Device ID | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing |
+| **Purchases** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Purchase History | Yes | Yes | Third-Party Advertising |
+| **Usage Data** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Product Interaction | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
+| Advertising Data | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
+| Other Usage Data | No | - | - |
+| **Diagnostics** | **Collected?** | **Used for tracking?** | **Purpose** |
+| Crash Data | Yes | No | App functionality, <br>Third-party advertising, Analytics |
+| Performance Data | Yes | Yes | App functionality, <br>Third-party advertising, Analytics |
+| Other Diagnostic Data | Yes | Yes | Analytics |
+| **Other Data** | **Collected?**  | **Used for tracking?** | **Purpose** |
+| Other Data Types | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
