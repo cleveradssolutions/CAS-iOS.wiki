@@ -4,48 +4,48 @@ The following table specifies the data that is collected by the CAS mediation SD
 
 | **Contact info** | Collected? | Used for tracking? | Purpose |
 |--------------|:----------:|:------------------:|---------|
-| Name | No | - | - |
-| Email Address | No | - | - |
-| Phone Number | No | - | - |
-| Physical Address | No | - | - |
-| Other User Contact Info | No | - | - |
+| Name |:heavy_minus_sign:| - | - |
+| Email Address |:heavy_minus_sign:| - | - |
+| Phone Number |:heavy_minus_sign:| - | - |
+| Physical Address |:heavy_minus_sign:| - | - |
+| Other User Contact Info |:heavy_minus_sign:| - | - |
 | **Health and Fitness** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Health | No | - | - |
-| Fitness | No | - | - |
+| Health |:heavy_minus_sign:| - | - |
+| Fitness |:heavy_minus_sign:| - | - |
 | **Financial Info** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Payment Info | No | - | - |
-| Credit Info | No | - | - |
-| Other Financial Info | No | - | - |
+| Payment Info |:heavy_minus_sign:| - | - |
+| Credit Info |:heavy_minus_sign:| - | - |
+| Other Financial Info |:heavy_minus_sign:| - | - |
 | **Location** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Precise Location | Yes | Yes | Third-party advertising |
-| Coarse Location | Yes | Yes | Third-party advertising, <Br>Developer’s advertising or marketing, <br>Analytics |
+| Precise Location |:white_check_mark:|:white_check_mark:| Third-party advertising |
+| Coarse Location |:white_check_mark:|:white_check_mark:| Third-party advertising, <Br>Developer’s advertising or marketing, <br>Analytics |
 | **Sensitive Info** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Sensitive Info | No | - | - |
+| Sensitive Info |:heavy_minus_sign:| - | - |
 | **Contacts** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Contacts | No | - | - |
+| Contacts |:heavy_minus_sign:| - | - |
 | **User Content** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Emails or Text Messages | No | - | - |
-| Photos or Videos | No | - | - |
-| Audio Data | No | - | - |
-| Gameplay Content | No | - | - |
-| Customer Support | No | - | - |
-| Other User Content | No | - | - |
+| Emails or Text Messages |:heavy_minus_sign:| - | - |
+| Photos or Videos |:heavy_minus_sign:| - | - |
+| Audio Data |:heavy_minus_sign:| - | - |
+| Gameplay Content |:heavy_minus_sign:| - | - |
+| Customer Support |:heavy_minus_sign:| - | - |
+| Other User Content |:heavy_minus_sign:| - | - |
 | **Browsing History** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Browsing History | No | - | - |
+| Browsing History |:heavy_minus_sign:| - | - |
 | **Search History** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Search History | No | - | - |
+| Search History |:heavy_minus_sign:| - | - |
 | **Identifiers** | **Collected?** | **Used for tracking?** | **Purpose** |
-| User ID | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing |
-| Device ID | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing |
+| User ID |:white_check_mark:|:white_check_mark:| Third-Party Advertising, <br>Developer’s Advertising or Marketing |
+| Device ID |:white_check_mark:|:white_check_mark:| Third-Party Advertising, <br>Developer’s Advertising or Marketing |
 | **Purchases** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Purchase History | Yes | Yes | Third-Party Advertising |
+| Purchase History |:white_check_mark:|:white_check_mark:| Third-Party Advertising |
 | **Usage Data** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Product Interaction | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
-| Advertising Data | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
-| Other Usage Data | No | - | - |
+| Product Interaction |:white_check_mark:|:white_check_mark:| Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
+| Advertising Data |:white_check_mark:|:white_check_mark:| Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
+| Other Usage Data |:heavy_minus_sign:| - | - |
 | **Diagnostics** | **Collected?** | **Used for tracking?** | **Purpose** |
-| Crash Data | Yes | No | App functionality, <br>Third-party advertising, Analytics |
-| Performance Data | Yes | Yes | App functionality, <br>Third-party advertising, Analytics |
-| Other Diagnostic Data | Yes | Yes | Analytics |
+| Crash Data |:white_check_mark:|:heavy_minus_sign:| App functionality, <br>Third-party advertising, Analytics |
+| Performance Data |:white_check_mark:|:white_check_mark:| App functionality, <br>Third-party advertising, Analytics |
+| Other Diagnostic Data |:white_check_mark:|:white_check_mark:| Analytics |
 | **Other Data** | **Collected?**  | **Used for tracking?** | **Purpose** |
-| Other Data Types | Yes | Yes | Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
+| Other Data Types |:white_check_mark:|:white_check_mark:| Third-Party Advertising, <br>Developer’s Advertising or Marketing, <br>Analytics |
