@@ -165,7 +165,7 @@ func bannerAdViewDidRecordClick(_ adView: CASBannerView){
 ```
 ⚠️ Keep in mind that the reference to the `adDelegate` will be weak and may be removed from memory.
 
-> ⭐ Read more about event `onAdViewPresented` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
+> ⭐ Read more about event `bannerAdView(_,willPresent:)` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
 
 ## Autoload Banner Ad
 A `isAutoloadEnabled` value that determines whether autoloading of ads in the receiver is enabled.  
