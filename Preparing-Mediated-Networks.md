@@ -107,6 +107,7 @@ Set flag to inform Audience Network to use the data to deliver personalized ads 
 ```swift
 import CleverAdsSolutions
 import FBAudienceNetwork
+import AppTrackingTransparency
 
 func requestATT(){
   ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
