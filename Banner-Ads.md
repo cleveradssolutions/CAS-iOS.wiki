@@ -29,7 +29,6 @@ Banner ads are displayed in `CASBannerView` objects, so the first step toward in
 |      728x90      |    IAB Leaderboard   |       Tablets      |    leaderboard   |
 |      300x250     | IAB Medium Rectangle | Phones and Tablets | mediumRectangle |
 
-We recommended set banner size once immediately after create `CASMediationManager`.
 ```swift
 adSize = CASSize.banner
 ```
