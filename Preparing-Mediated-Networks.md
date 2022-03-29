@@ -6,7 +6,7 @@
 - [Apple Kids Category](#apple-kids-category)
 - [Advanced Integration](#advanced-integration)
 - [Additional instructions](#additional-instructions)
-  - [Facebook Audience Network](#facebook-audience-network)
+  - [Meta Audience Network Data processing options](#meta-audience-network-data-processing-options)
 ***
 This page shows you how to integrate CAS mediation network adapters in your app.
 
@@ -18,7 +18,7 @@ The Podfile is a specification that describes the dependencies of the targets of
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.6.6'
+$casVersion = '~> 2.6.7'
 ```
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
@@ -100,7 +100,7 @@ After any change to a `Podfile`, you need to call the `pod install --repo-update
 
 ## Additional instructions
 Some networks require additional steps to comply with policies or to correct known issues.
-### Facebook Data Processing Options
+### Meta Audience Network Data processing options
 #### iOS Advertising Tracking Enabled for Audience Network
 Implement the [setAdvertiserTrackingEnabled](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/advertising-tracking-enabled) flag, irrespective of the use of mediation, to inform Facebook whether to use the data to deliver personalized ads.  
 Set flag to inform Audience Network to use the data to deliver personalized ads in line with your own legal obligations, platform terms, and commitments you’ve made to your users.
