@@ -18,7 +18,7 @@ The Podfile is a specification that describes the dependencies of the targets of
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.6.7'
+$casVersion = '~> 2.7.0'
 ```
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
@@ -66,7 +66,7 @@ In the table you can see which partners are included in the solutions.
 | [Pangle](https://www.pangleglobal.com/) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [link](https://www.pangleglobal.com/privacy/enduser-en) | [Notes]() |
 | [Tapjoy](https://www.tapjoy.com/) | :heavy_minus_sign: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | [link](https://www.tapjoy.com/legal/players/privacy-policy/) | :heavy_minus_sign: |
 | [Facebook AN](https://www.facebook.com/business/marketing/audience-network) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | [link](https://developers.facebook.com/docs/audience-network/policy/) | [Notes]() |
-| [Yandex Ads](https://yandex.com/dev/mobile-ads/) | :white_check_mark: | :heavy_minus_sign: | :heavy_minus_sign: | :heavy_minus_sign: | :heavy_minus_sign: | [link](https://yandex.com/legal/mobileads_sdk_agreement/) | [Notes](https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/link.md) |
+| [Yandex Ads](https://yandex.com/dev/mobile-ads/) | :white_check_mark: | :white_check_mark: | :white_check_mark: | :heavy_minus_sign: | :heavy_minus_sign: | [link](https://yandex.com/legal/mobileads_sdk_agreement/) | [Notes](https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/link.md) |
 
 ## Apple Kids Category
 [The Kids category](https://developer.apple.com/app-store/kids-apps/) on the App Store is a great way for people to easily find apps specifically designed for children ages 11 and under on iPhone, iPod touch, and iPad.  
@@ -84,7 +84,6 @@ target 'MyApp' do
   pod 'CleverAdsSolutions-SDK/InMobi', $casVersion
   pod 'CleverAdsSolutions-SDK/AdColony', $casVersion
   pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion
-  pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion
   pod 'CleverAdsSolutions-SDK/Vungle', $casVersion
   pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
   pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion
@@ -93,6 +92,9 @@ target 'MyApp' do
   pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
   pod 'CleverAdsSolutions-SDK/FBAudienceNetwork', $casVersion
   pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
+
+  # Children Audience only
+  pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion
 end
 ```
 After any change to a `Podfile`, you need to call the `pod install --repo-update` command to apply the changes.
