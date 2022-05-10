@@ -87,7 +87,7 @@ CAS.settings.setAnalyticsCollection(enabled: true)
 
 ### Implement a analytics event handler
 ```swift
-class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsHandler {
+class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsDelegate {
 /* Class body ... */
 
     var window: UIWindow?
@@ -95,14 +95,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsHandler {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Set weak reference to analytics handler
-        CASAnalytics.handler = self
+        CASAnalytics.delegate = self
         CAS.settings.setAnalyticsCollection(enabled: true)
     
         // TODO: Initialize CAS manager
         return true
     }
     
-    override func log(_ eventName: String, _ map: [String: Any]){
+    override func analyticsEvent(_ eventName: String, map: [String: Any]){
       // For example Firebase Analytics implementation
       Analytics.logEvent(eventName, parameters: map)
     }
@@ -111,7 +111,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsHandler {
 <details><summary>Objective-C</summary>
 
 ```objc
-@interface AppDelegate : UIResponder <UIApplicationDelegate, CASAnalyticsHandler>
+@interface AppDelegate : UIResponder <UIApplicationDelegate, CASAnalyticsDelegate>
 @property (strong, nonatomic) UIWindow *window;
 @property (strong, nonatomic) CASMediationManager *manager;
 @end
@@ -121,7 +121,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsHandler {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Set weak reference to analytics handler
-    [CASAnalytics setHandler:self];
+    [CASAnalytics setDelegate:self];
     [[CAS settings] setAnalyticsCollectionWithEnabled:YES];
     
     // TODO: Initialize CAS manager
@@ -129,7 +129,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsHandler {
 }
 @end
 
-- (void)log:(NSString *)eventName:(NSDictionary<NSString *, id> *)map {
+- (void)analyticsEvent:(NSString *)eventName map:(NSDictionary<NSString *, id> *)map {
     // For example Firebase Analytics implementation
     [FIRAnalytics logEventWithName:eventName parameters:map];
 }
