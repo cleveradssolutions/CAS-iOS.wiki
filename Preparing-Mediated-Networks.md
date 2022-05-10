@@ -38,7 +38,7 @@ pod install --repo-update
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
 Such solutions do not require you to add each network adapter separately in dependencies. One dependency per solution is enough.
 - **An Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
-⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Facebook Data Processing Options](#facebook-data-processing-options).
+⚠️ The Optimal ads solution includes Facebook Audience Network and you should to implement [Data Processing Options](#meta-audience-network-data-processing-options).
 ```ruby
 pod 'CleverAdsSolutions-SDK/Optimal', $casVersion
 ```
