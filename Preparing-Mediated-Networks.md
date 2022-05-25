@@ -79,6 +79,7 @@ CAS do not support a ready solution for Kids Category, but feel free to add Kido
 Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `Podfile`: 
 ```ruby
 target 'MyApp' do
+  pod 'CleverAdsSolutions-Base', $casVersion
   pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion
   pod 'CleverAdsSolutions-SDK/UnityAds', $casVersion
   pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion
@@ -91,7 +92,7 @@ target 'MyApp' do
   pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion
   pod 'CleverAdsSolutions-SDK/IronSource', $casVersion
   pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
-  pod 'CleverAdsSolutions-SDK/FBAudienceNetwork', $casVersion
+  pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
   pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
 
   # Children Audience only
