@@ -137,8 +137,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsDelegate {
 </details>
 
 ### Measure ad revenue
-Measuring your revenue sources helps you understand the lifetime value of your users and grow your app business. This guide shows you how to set up ad revenue measurement for your platform.  
-
+Measuring your revenue sources helps you understand the lifetime value of your users and grow your app business.  
 Started from CAS 2.8.0 SDK have feature to automatic measurement of ad revenue. 
 You can contact support to link your CAS app to Google Analytics.  
 The Firebase SDK for Google Analytics automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. The alternative event name can be `CAS_Impression`.
