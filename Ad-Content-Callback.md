@@ -43,6 +43,7 @@ func didClosedAd(){
 |priceAccuracy|CASPriceAccuracy|Accuracy of the CPM value. May return one of the following: <br>- Floor as minimum eCPMs;<br>- Bid is the exact and committed value per 1000 impressions;<br>- Undisclosed - When the demand source does not agree to disclose the payout of every impression.|CASPriceAccuracy.floor|
 |versionInfo|String|Version of the mediation network SDK rendering the ad.|"1.2.3"|
 |identifier|String|Internal demand source name in CAS database.|"Vungle33"|
+|creativeIdentifier|string|The creative id tied to the ad, if any. May be null.<br>You can report creative issues to our Ad review team using this id.|Any identifier string|
 
 ***
 > **What’s Next?**  
