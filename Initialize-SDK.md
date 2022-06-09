@@ -2,7 +2,7 @@
 > Make sure you have correctly [Preparing Mediated Networks](Preparing-Mediated-Networks).
 
 - [Import framework to scripts](#import-framework-to-scripts)
-- [Create MediationManager](#create-mediationmanager)
+- [Create MediationManager](#initialize-mediationmanager)
 - [Get the manager](#get-the-manager)
 - [Always test with test ads](#always-test-with-test-ads)
 - [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
@@ -22,19 +22,11 @@ Objective-C:
 #import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
 ```
 
-## Create MediationManager
-- An `managerID` is a unique ID number assigned to each of your ad placements when they're created in CAS.  
-The manager ID is added to your app's code and used to identify ad requests.  
-If you haven't created an CAS account and registered an app yet, now's a great time to do so.  
-In a real app, it is important that you use your actual CAS manager ID.  
-- An `enableTypes` is option to increase application performance by initializing only those ad types that will be used.  
-Ad types processing can be enabled manually after initialize with use `manager.setEnabled`.  
-- An `demoAdMode` is optional to enable Test ad mode that will always request test ads.  
-If you're just looking to experiment with the SDK in a Hello World app, though, you can use the `demoAdMode = true` and any manager ID string.  
-- `onInit` is optional subscribe to initialization finish.    
+## Initialize MediationManager
+A `CAS ID` is a unique ID number assigned to each of your ad placements when they're created in CAS. The manager ID is added to your app's code and used to identify ad requests.  
 
-`CAS.create` can be called for different identifiers to create different managers. 
-
+If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID. 
+   
 <details><summary>Swift</summary>
 
 ```swift
@@ -48,14 +40,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Configure CAS.settings before initialize
         // Configure CAS.targetingOptions before initialize
-        manager = CAS.create(
-          managerID: ownIdentifier,
-          enableTypes: [CASTypeFlags.banner, CASTypeFlags.interstitial, CASTypeFlags.rewarded], 
-          demoAdMode: isTestBuild, 
-          onInit: { success, error in  
-              // CAS manager initialization done  
-          }  
-        )  
+        manager = CAS.buildManager()
+            // Set Ad formats used in app
+            .withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
+            // Set Test ads or live ads
+            .withTestAdMode(isTestBuild) 
+            // Set User Id (optional)
+            .withUserID(userID)
+            .withCompletionHandler({ initialConfig in
+                if let error = initialConfig.error {
+                   print("CAS Initialization failed: \(error)")
+                } else {
+                   print("CAS Initialization completed")
+                }
+            })
+            // Set CAS ID
+            .create(withCasId: casID)
         return true
     }
 }
@@ -80,13 +80,25 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Configure [CAS settings] before initialize
     // Configure [CAS targetingOptions] before initialize
-    self.manager =
-        [CAS createWithManagerID:ownIdentifier
-                     enableTypes:CASTypeInt.everything
-                      demoAdMode:YES
-                          onInit:^(BOOL complete, NSString *_Nullable error) {
-             // CAS manager initialization done  
-         }];
+
+    // Create Manager Builder
+    CASManagerBuilder *builder = [CAS buildManager];
+    // Set Ad formats used in app
+    [builder withAdFlags:CASTypeFlags.banner | CASTypeFlags.interstitial | CASTypeFlags.rewarded];
+    // Set Test ads or live ads
+    [builder withTestAdMode:isTestBuild];
+    // Set User Id (optional)
+    [builder withUserID:userId];
+    [builder withCompletionHandler:^(id<CASInitialConfig> _Nonnull config) {
+        if (config.error) {
+            NSLog(@"CAS Initialization failed:" + error");
+        } else {
+            NSLog(@"CAS Initialization completed");
+        } 
+    }];
+ 
+    // Set CAS ID and create a manager
+    self.manager = [builder createWithCasId:casID];
     return YES;
 }
 @end
@@ -105,7 +117,7 @@ reason: '-[MyApp.AppDelegate window]: unrecognized selector sent to instance 0x2
 ## Get the manager
 Feel free to call create again to get the manager when you've lost it:
 ```swift
-manager = CAS.create(managerID: ownIdentifier)  
+manager = CAS.buildManager().create(withCasId: casID) 
 ```
 Create will only occur if it is needed.
 
@@ -114,11 +126,7 @@ When building and testing your apps, make sure you use test ads rather than live
 
 ⚠️ Warning: If you test with live traffic, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
 
-The easiest way to load test ads is to use:
-```swift
-CAS.create( /* other params */
-     demoAdMode:true)
-```
+The easiest way to load test ads is to use `.withTestAdMode(true)`
 
 ⚠️ Key Point: Make sure you replace these test ad mode to `false` before publishing your app.
 
@@ -166,11 +174,11 @@ class AdLoadDelegate: CASLoadDelegate{
 CAS have functionality to limit the processing of specific `CASType`.  
 This can be useful when you need to improve application performance by turning off unused formats.  
 Or if you have determined that the user will no longer need to be shown ads, for example after purchase.  
-List the `CASTypeFlags` that will be used in your application:
+List the `CASType` that will be used in your application:
 ```swift
-CAS.create( /* other params */
-     enableTypes: [CASTypeFlags.banner, CASTypeFlags.interstitial, CASTypeFlags.rewarded])
+.withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
 ```
+
 🌟 Your choice helps us configuring mediation in the most effective way for you, depending on the chosen ad formats.  
 
 Also, the state can be changed after initialization using the following methods:
