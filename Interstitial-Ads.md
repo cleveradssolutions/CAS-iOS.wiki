@@ -28,12 +28,12 @@ manager.adLoadDelegate = delegate;
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
 ```swift
-let adLoaded = manager.isAdReady(type: CASType.interstitial)
+let adLoaded = manager.isInterstitialReady
 ```
 <details><summary>Objective-C</summary>
  
  ```objc
-[self.manager isAdReadyWithType:CASTypeInterstitial];
+[self.manager isInterstitialReady];
 ```
 </details>
 
