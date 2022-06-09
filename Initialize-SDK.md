@@ -27,8 +27,6 @@ A `CAS ID` is a unique ID number assigned to each of your ad placements when the
 
 If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID. 
    
-<details><summary>Swift</summary>
-
 ```swift
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -66,7 +64,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   ...
 }
 ```
-</details><details><summary>Objective-C</summary>
+<details><summary>Objective-C</summary>
 
 ```objc
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
@@ -84,17 +82,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // Create Manager Builder
     CASManagerBuilder *builder = [CAS buildManager];
     // Set Ad formats used in app
-    [builder withAdFlags:CASTypeFlags.banner | CASTypeFlags.interstitial | CASTypeFlags.rewarded];
+    [builder withAdFlags:CASTypeFlagsBanner | CASTypeFlagsInterstitial | CASTypeFlagsRewarded];
     // Set Test ads or live ads
     [builder withTestAdMode:isTestBuild];
     // Set User Id (optional)
     [builder withUserID:userId];
     [builder withCompletionHandler:^(id<CASInitialConfig> _Nonnull config) {
         if (config.error) {
-            NSLog(@"CAS Initialization failed:" + error");
+            NSLog(@"CAS Initialization failed: %@", config.error);
         } else {
             NSLog(@"CAS Initialization completed");
-        } 
+        }
     }];
  
     // Set CAS ID and create a manager
@@ -131,8 +129,6 @@ The easiest way to load test ads is to use `.withTestAdMode(true)`
 ⚠️ Key Point: Make sure you replace these test ad mode to `false` before publishing your app.
 
 ## Subscribe listener to Ad Loading response
-<details><summary>Swift</summary>
-
 ```swift
 class AdLoadDelegate: CASLoadDelegate{
     init(manager:CASMediationManager){
@@ -146,7 +142,7 @@ class AdLoadDelegate: CASLoadDelegate{
     }
 }
 ```
-</details><details><summary>Objective-C</summary>
+<details><summary>Objective-C</summary>
  
 ```objc
 @interface ViewController : UIViewController<CASLoadDelegate>
