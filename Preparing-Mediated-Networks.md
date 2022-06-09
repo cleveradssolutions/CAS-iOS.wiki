@@ -25,7 +25,7 @@ $casVersion = '~> 2.8.1'
 3. Add/update your app's target.  
 Look for the CAS pods below in **Solutions** and **Advanced Integrations** scope.
 ```ruby
-target 'MyApp' do
+target 'SampleApp' do
   # There should be `pod` on ready-made solutions and/or separate adapters.
   # pod 'CleverAdsSolutions-SDK/[Solution|Adapter]', $casVersion
 end
