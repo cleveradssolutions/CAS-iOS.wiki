@@ -22,10 +22,12 @@ $casVersion = '~> 2.8.1'
 ```
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
-3. Add/update your app's target
+3. Add/update your app's target.  
+Look for the CAS pods below in **Solutions** and **Advanced Integrations** scope.
 ```ruby
 target 'MyApp' do
-  pod 'CleverAdsSolutions-SDK/[Solution|Adapter]', $casVersion
+  # There should be `pod` on ready-made solutions and/or separate adapters.
+  # pod 'CleverAdsSolutions-SDK/[Solution|Adapter]', $casVersion
 end
 ```
 4. After add all the dependencies into a podfile, open the command line and run in directory with Podfile:
