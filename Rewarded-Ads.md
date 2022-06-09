@@ -30,7 +30,7 @@ let adLoaded = manager.isRewardedAdReady
 <details><summary>Objective-C</summary>
  
  ```objc
-[self.manager isRewardedAdReady];
+BOOL adLoaded = manager.isRewardedAdReady;
 ```
 </details>
 
