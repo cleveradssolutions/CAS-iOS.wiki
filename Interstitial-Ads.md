@@ -33,7 +33,7 @@ let adLoaded = manager.isInterstitialReady
 <details><summary>Objective-C</summary>
  
  ```objc
-[self.manager isInterstitialReady];
+BOOL adLoaded = self.manager.isInterstitialReady;
 ```
 </details>
 
