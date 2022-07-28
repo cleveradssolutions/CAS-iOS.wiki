@@ -18,7 +18,7 @@ The Podfile is a specification that describes the dependencies of the targets of
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.8.3'
+$casVersion = '~> 2.8.4'
 ```
 
 > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
