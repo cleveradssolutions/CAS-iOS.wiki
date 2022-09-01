@@ -67,7 +67,11 @@ In order to prevent your ads (and your revenue) from being impacted by ATS, plea
 ```
 
 ## Swift Build Settings
-To support Swift for iOS versions under 12.2, in the main target of your Xcode project select `File > Build Settings` and set `Always Embed Swift Standard Libraries` to `Yes`.
+Clever Ads Solutions uses Swift 5.  
+Swift 5 introduced ABI stability, which allowed iOS to start bundling the standard libraries in the OS starting with iOS 12.2.  
+For iOS versions 12.2.0 or earlier, in the main target of your Xcode project select `Build Settings` and follow steps:
+1. Set `Yes` to `Always Embed Swift Standard Libraries` property.
+2. Add `/usr/lib/swift` to `Runpath Search Paths` property to prevent any issues with `libswiftCore.dylib`.
 
 ## Wireless accessory
 Apple has introduced privacy settings to access WiFi details from iOS 12 onwards. To boost monetization and relevant user experience, we encourage sharing WiFi details for targeted advertising.
