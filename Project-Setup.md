@@ -70,7 +70,8 @@ In order to prevent your ads (and your revenue) from being impacted by ATS, plea
 Clever Ads Solutions uses Swift 5.  
 Swift 5 introduced ABI stability, which allowed iOS to start bundling the standard libraries in the OS starting with iOS 12.2.  
 For iOS versions 12.2.0 or earlier, in the main target of your Xcode project select `Build Settings` and follow steps:
-1. Set `Yes` to `Always Embed Swift Standard Libraries` property.
+1. Set `Yes` to `Always Embed Swift Standard Libraries` property to avoid the application crashes after start with the error:  
+  `dyld: Library not loaded: @rpath/libswiftCore.dylib`
 2. Add `/usr/lib/swift` to `Runpath Search Paths` property to prevent any issues with `libswiftCore.dylib`.
 
 ## Wireless accessory
