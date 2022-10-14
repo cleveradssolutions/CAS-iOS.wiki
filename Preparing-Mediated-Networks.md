@@ -102,6 +102,7 @@ target 'MyApp' do
 
   # In closed beta
   pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
+  pod 'CleverAdsSolutions-SDK/Fyber', $casVersion
 end
 ```
 After any change to a `Podfile`, you need to call the `pod install --repo-update` command to apply the changes.
