@@ -1,58 +1,124 @@
-1. [Link the project with CAS mediation settings](#link-the-project-with-cas-mediation-settings)
-2. [Add CAS settings resources](#add-cas-settings-resources)
-3. [Add Google Ads App ID](#add-google-ads-app-iD)
-4. [App Transport Security](#app-transport-security)
-5. [Swift Build Settings](#swift-build-settings)
-6. [Wireless accessory](#wireless-accessory)
-7. [URL Schemes](#url-schemes)
-8. [Optional permissions](#optional-permissions)
-9. [App-Bound Domains](#app-bound-domains)
+[Advanced integration]: Advanced-integration
+
+[CAS Base]: https://cleveradssolutions.com
+[casNotes]: https://github.com/cleveradssolutions/CAS-iOS/releases
+[Google Ads]: https://admob.google.com/home
+[amNotes]: https://developers.google.com/admob/ios/rel-notes
+[Unity Ads]: https://unity.com/solutions/unity-ads
+[unNotes]: https://github.com/Unity-Technologies/unity-ads-ios/releases
+[IronSource]: https://www.ironsrc.com
+[isNotes]: https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/
+[AdColony]: https://www.adcolony.com
+[acNotes]: https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md
+[Kidoz]: https://kidoz.net
+[kzNotes]: https://github.com/Kidoz-SDK/KIDOZ_iOS_SDK_New_Example
+[SuperAwesome]: https://www.superawesome.com
+[saNotes]: https://github.com/SuperAwesomeLTD/sa-mobile-sdk-ios
+[Vungle]: https://vungle.com
+[vunNotes]: https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md
+[AppLovin]: https://www.applovin.com
+[alNotes]: https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases
+[InMobi]: https://www.inmobi.com
+[imNotes]: https://github.com/InMobi/sdk-sample-code-ios/blob/master/CHANGELOG.md
+[Meta AN]: https://www.facebook.com/business/marketing/audience-network
+[metaNotes]: https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog
+[MyTarget]: https://target.my.com
+[mtNotes]: https://target.my.com/help/partners/mob/ioshistory/en
+[Mintegral]: https://www.mintegral.com
+[minNotes]: http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-ios&lang=en
+[Pangle]: https://www.pangleglobal.com
+[Tapjoy]: https://www.tapjoy.com
+[tjNotes]: https://dev.tapjoy.com/en/ios-sdk/Changelog
+[Yandex Ads]: https://yandex.com/dev/mobile-ads
+[yaNotes]: https://github.com/yandexmobile/yandex-ads-sdk-ios/blob/master/changelog/mobileads/CHANGELOG.md
+[Chartboost]: https://www.chartboost.com
+[cbNotes]: https://answers.chartboost.com/en-us/child_article/ios-ios-swift
+[DigitalTurbine]: https://www.digitalturbine.com
+[dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
+
+- [Integration](#integration)
+- [App Transport Security](#app-transport-security)
+- [Swift Build Settings](#swift-build-settings)
+- [Add Queries Schemes](#add-queries-schemes)
+- [Optional permissions](#optional-permissions)
+- [App-Bound Domains](#app-bound-domains)
 ***
+## Integration
+Follow these steps to integrate CleverAdsSolutions with Сocoapods.  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. See the CocoaPods Guide on [Getting Started](http://guides.cocoapods.org/using/getting-started.html) and [Using CocoaPods](http://guides.cocoapods.org/using/using-cocoapods.html) for more information.
 
-## Link the project with CAS mediation settings
-To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
-
-🌟 **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.  
-In a real app, it is important that you use your actual settings file and AdMob app ID.  
-If you just want to experiment or test the SDK, you can skip adding settings resources and use the sample app ID shown below.  
-
-1. Sign In https://cleveradssolutions.com.
-2. Select the Applications section on the right panel.
-3. Click the plus(**+**) button and follow the instructions on the form. It may take up to 30 minutes to register the app in the CAS system.
-4. After the registration completed, click the **Action** button in the row of your application
-
-![image](https://user-images.githubusercontent.com/22005013/151503585-130afafa-b02c-47d4-ae72-ee9bce7855ce.png)  
-
-## Add CAS settings resources
-###### Add own settings file
-CAS uses a mediation configuration caching system to handle unexpected situations. We recommend that you regularly update this file to improve the stability of the mediation.
-1. Click the **Download CAS settings** button.
-2. A `cas_settings[settings_id].json` file will be downloaded. Please do not change the name of the file.  
-The `[settings_id]` is the internal unique identifier of the resource.  
-3. Drop settings to your project.
-4. Link the file to **main resources bundle** `Project Settings > Build Phases > Copy Bundle Resources`.
-
-> There can be several such settings files in one application if you use several Manager(Placement) IDs.
-
-## Add Google Ads App ID 
-**⭐ If you don't want to use Google Ads (AdMob) then skip the step.**  
-CAS assigns a new AdMob App ID for your application to the correct operation of all features.    
-> ⚠️ You cannot use your own identifier and must replace it with a new one generated by CAS system.  
-
-You can find your Admob App ID in the CAS UI:
-1. Click the **Show AdMob App ID** button.
-2. Copy the id from the form.
-3. Add a `GADApplicationIdentifier` key to your app's `Info.plist` file.  
-5. Insert AdMob app ID to `<string>`, as shown below.
-```xml
-<!-- Sample AdMob App ID: ca-app-pub-3940256099942544~1458002511 -->
-<key>GADApplicationIdentifier</key>
-<string>ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy</string>
+#### 1. Open Podfile
+The Podfile is a specification that describes the dependencies of the targets of one or more Xcode projects. The file should simply be named `Podfile`.
+#### 2. Add podfile header
+Add the following lines to the beginning of podfile: 
+```ruby
+source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/cleveradssolutions/CAS-Specs.git'
+$casVersion = '~> 2.9.4'
 ```
-**Note** that failure to add the `GADApplicationIdentifier` key as shown above results in a crash with the message:
+  > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
+### 3. Add pods to your app's target
+```ruby
+target 'YourProjectName' do
+  # There should be `pod` on ready-made solutions and/or separate adapters.
+  # pod 'CleverAdsSolutions-SDK/[Solution|Adapter]', $casVersion
+end
 ```
-The Google Mobile Ads SDK was initialized incorrectly.
+### 4.  Add Ads Solution
+Clever Ads Solutions provide ready-made solutions for you to choose from.  
+Such solutions do not require you to add each network adapter separately in dependencies. One dependency per solution is enough.
+- An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
+```ruby
+pod 'CleverAdsSolutions-SDK/Optimal', $casVersion
 ```
+- A **Families Ads Solutions** designed for applications tagged at a children's audience.  
+The solution is NOT intended for apps in [Apple Kids Category](Apple-Kids-Category), read more below.
+```ruby
+pod 'CleverAdsSolutions-SDK/Families', $casVersion
+```
+- A **Base SDK** of CleverAdsSolutions only without dependencies on third party adapters. Using only the base SDK, you can add any adapters separately.
+```ruby
+pod 'CleverAdsSolutions-Base', $casVersion
+```
+
+In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
+
+> ⭐ Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration].  
+
+> ⚠️ Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)  
+
+| Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
+|:-------:|:------:|:------------:|:--------:|:-------:|:---------:|:-----:|
+| [CAS Base] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][casNotes] |
+| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
+| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
+| [IronSource] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
+| [AdColony] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][acNotes] |
+| [Vungle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
+| [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][alNotes] |
+| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
+| [MyTarget] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][mtNotes] |
+| [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][minNotes] |
+| [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check:  | :ballot_box_with_check: | :heavy_minus_sign: |
+| [Tapjoy] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][tjNotes] |
+| [Meta AN] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][metaNotes] |
+| [Kidoz] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
+| [SuperAwesome] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
+| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][yaNotes] |
+| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][cbNotes] |
+| [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][dtNotes] |
+
+
+### 5. Install pods to project
+Open the terminal window and run:
+```
+cd into/your/project/folder
+```
+Run pod install with repo update:
+```
+pod install --repo-update
+```
+### 6. Open Xcode Workspace
+Open XCode `.xcworkspace` to use cocoapods in your project.
 
 ## App Transport Security
 With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, CAS highly recommends **disabling ATS** in your application. Please note that, while CAS fully supports HTTPS, some of our advertisers and 3rd party ad tracking providers do not. Therefore enabling ATS may result in a reduction in fill rate.  
@@ -74,13 +140,7 @@ For iOS versions 12.2.0 or earlier, in the main target of your Xcode project sel
   `dyld: Library not loaded: @rpath/libswiftCore.dylib`
 2. Add `/usr/lib/swift` to `Runpath Search Paths` property to prevent any issues with `libswiftCore.dylib`.
 
-## Wireless accessory
-Apple has introduced privacy settings to access WiFi details from iOS 12 onwards. To boost monetization and relevant user experience, we encourage sharing WiFi details for targeted advertising.
-1. Log into you Apple developer account at https://developer.apple.com, and enable Wireless Accessory Configuration for the App ID
-2. Go to `Project Settings > Select Your App Target > Signing & Capabilities` tab. 
-3. Add capabilities bt clicking the "+" button and select Wireless Accessory Configuration.
-
-## URL Schemes
+## Add Queries Schemes
 With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, which CAS mediation networks uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs).  
  
 For example, one of our ad units could be for a new movie, and the associated DEC may present functionality to the user that allows them to send a tweet about it using the Twitter app.  

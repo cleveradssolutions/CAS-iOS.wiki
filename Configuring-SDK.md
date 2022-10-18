@@ -1,24 +1,9 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
-- [Test Device IDs](#test-device-ids)
 - [Muted Ad sounds](#muted-ad-sounds)
 - [Waterfall Loading Mode](#waterfall-loading-mode)
 - [Analytics collection](#analytics-collection)
 ***
-
-## Test Device IDs
-Identifiers corresponding to test devices which will always request test ads.  
-The test device identifier for the current device is logged to the console when the first ad request is made.
-
-```swift
-CAS.settings.setTestDevice(["test-device-id"])
-```
-<details><summary>Objective-C</summary>
-
-```objc
-[[CAS settings] setTestDeviceWithIds:testDeviceIDsArray];
-```
-</details>
 
 ## Muted Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
@@ -74,7 +59,6 @@ CAS.settings.setLoading(mode: CASLoadingManagerMode.optimal)
 ## Analytics collection
 Sets CAS analytics collection is enabled for this app on this device.    
 By default it is disabled. This setting is persisted across app sessions. 
-> The Analytics collection has no effect on ad revenue.  
 ```swift
 CAS.settings.setAnalyticsCollection(enabled: true)
 ```
@@ -85,56 +69,7 @@ CAS.settings.setAnalyticsCollection(enabled: true)
 ```
 </details>
 
-### Implement a analytics event handler
-```swift
-class AppDelegate: UIResponder, UIApplicationDelegate, CASAnalyticsDelegate {
-/* Class body ... */
-
-    var window: UIWindow?
-    var manager: CASMediationManager?
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Set weak reference to analytics handler
-        CASAnalytics.delegate = self
-        CAS.settings.setAnalyticsCollection(enabled: true)
-    
-        // TODO: Initialize CAS manager
-        return true
-    }
-    
-    override func analyticsEvent(_ eventName: String, map: [String: Any]){
-      // For example Firebase Analytics implementation
-      Analytics.logEvent(eventName, parameters: map)
-    }
-}
-```
-<details><summary>Objective-C</summary>
-
-```objc
-@interface AppDelegate : UIResponder <UIApplicationDelegate, CASAnalyticsDelegate>
-@property (strong, nonatomic) UIWindow *window;
-@property (strong, nonatomic) CASMediationManager *manager;
-@end
-
-@implementation AppDelegate
-/* Class body ... */
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Set weak reference to analytics handler
-    [CASAnalytics setDelegate:self];
-    [[CAS settings] setAnalyticsCollectionWithEnabled:YES];
-    
-    // TODO: Initialize CAS manager
-    return YES;
-}
-@end
-
-- (void)analyticsEvent:(NSString *)eventName map:(NSDictionary<NSString *, id> *)map {
-    // For example Firebase Analytics implementation
-    [FIRAnalytics logEventWithName:eventName parameters:map];
-}
-```
-</details>
+> ❕The Analytics collection has no effect on ad revenue.  
 
 ### Measure ad revenue
 Measuring your revenue sources helps you understand the lifetime value of your users and grow your app business.  
@@ -147,7 +82,7 @@ CAS provide [Impression-level revenue data](Ad-Content-Callback#impression-metad
 ***
 > **What’s Next?**  
 >
-> - Please see the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - Please see the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
 > - [Initialize SDK](Initialize-SDK)
 > - Follow our integration guides and implement our Ad Units:
 >   - [Banner Ads](Banner-Ads)

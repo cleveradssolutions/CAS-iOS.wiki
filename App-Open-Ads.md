@@ -106,4 +106,4 @@ App open ads help you monetize your app's loading screen, when the app first lau
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

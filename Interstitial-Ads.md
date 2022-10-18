@@ -13,9 +13,10 @@ Interstitial ads are full-screen ads that cover the interface of their host app.
 This guide explains how to integrate interstitial ads into an Android app.  
 
 ## Load an ad
+> ⭐ By default, the **auto-load ads mode is used** and a load method does not need to be called.
+> Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
+
 Manual load Interstitial ads.  
-By default, the **auto-load ads mode is used** and a load method does not need to be called.  
-If you use `CASLoadingManagerMode.manual` then please call load before each show ad.  
 ```swift
 manager.loadInterstitial()
 ```
@@ -95,4 +96,4 @@ While increasing the frequency of interstitial ads in your app might seem like a
 >   - [Banner Ads](Banner-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

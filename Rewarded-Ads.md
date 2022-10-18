@@ -10,9 +10,10 @@
 This guide explains how to integrate rewarded video ads into an iOS app.  
 
 ## Load an ad
+> ⭐ By default, the **auto-load ads mode is used** and a load method does not need to be called.
+> Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
+
 Manual load Rewarded ads.  
-By default, the **auto-load ads mode is used** and a load method does not need to be called.  
-If you use `CASLoadingManagerMode.manual` then please call load before each show ad.  
 ```swift
 manager.loadRewardedAd()
 ```
@@ -76,4 +77,4 @@ CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Privacy-laws) for ensuring your application is compliant with privacy regulations.
+> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
