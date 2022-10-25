@@ -29,7 +29,7 @@ You can use one of the following static methods to create App Open Ads:
 ```java
 appOpenAd = CASAppOpen.create(managerId:managerId)
 ```
-- A `manager` is an initialized [CASMediationManager](Initialize-SDK) instance.
+- A `manager` is an initialized [CASMediationManager](Initialize-CAS) instance.
 ```java
 appOpenAd = CASAppOpen.create(manager:manager)
 ```  
@@ -49,7 +49,7 @@ appOpenAd.loadAd(orientation: .portrait) { ad, error in
 ```
 
 ## Handle fullscreen callback events
-A `contentCallback` method passing in a [CASCallback](Ad-Content-Callback) anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
+A `contentCallback` method passing in a `CASCallback` anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
 
 ```java
 appOpenAd.contentCallback = delegate
@@ -106,4 +106,4 @@ App open ads help you monetize your app's loading screen, when the app first lau
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
+> - See the [User Privacy Settings](User-Privacy) for ensuring your application is compliant with privacy regulations.

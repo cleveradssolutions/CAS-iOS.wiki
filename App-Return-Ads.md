@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
 
 - [Enable the ad](#enable-the-ad)
 - [Disable the ad](#disable-the-ad)

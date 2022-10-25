@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
 
 - [Ad Size](#ad-size)
   - [Adaptive Banners](#adaptive-banners)
@@ -86,7 +86,7 @@ class ViewController: UIViewController, CASBannerDelegate {
         [self.bannerView setTranslatesAutoresizingMaskIntoConstraints:NO];
         // This view controller is used to present an overlay when the ad is clicked. 
         self.bannerView.rootViewController = self; // Weak reference
-		[self.addBannerViewToView:self.bannerView]; // Read below
+        [self.addBannerViewToView:self.bannerView]; // Read below
     }
 }
 ```

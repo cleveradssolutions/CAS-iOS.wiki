@@ -17,3 +17,22 @@ You can find your Admob App ID in the CAS UI:
 ```
 The Google Mobile Ads SDK was initialized incorrectly.
 ```
+
+## Delay app measurement
+
+By default, the Google Mobile Ads SDK initializes app measurement and begins sending user-level event data to Google immediately when the app starts. This initialization behavior ensures you can enable AdMob user metrics without making additional code changes.
+
+However, if your app requires user consent before these events can be sent, you can delay app measurement until CAS explicitly initialize the Google Mobile Ads SDK.
+
+To delay app measurement, add the `GADDelayAppMeasurementInit` key with a boolean value of `YES` to your app’s `Info.plist`. You can make this change programmatically:
+
+```xml
+<key>GADDelayAppMeasurementInit</key>
+<true/>
+```
+Or, edit it in the property list editor:
+
+| Key | Type | Value |
+|---|:---:|---|
+| Information Property List | Dictionary | |
+| > GADDelayAppMeasurementInit | Boolean | YES |

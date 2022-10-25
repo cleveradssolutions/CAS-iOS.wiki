@@ -1,8 +1,9 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
 
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)
+- [Ad Callback](#ad-callback)
 - [Show the ad](#show-the-ad)
 - [Minimum interval between impressions](#minimum-interval-between-impressions)
 - [Some best practices](#some-best-practices)
@@ -20,11 +21,60 @@ Manual load Interstitial ads.
 ```swift
 manager.loadInterstitial()
 ```
+<details><summary>Objective-C</summary>
+
+```objc
+[manager loadInterstitial];
+```
+</details>
 
 You can get a callback for the successful loading of the ads:  
 ```swift
-manager.adLoadDelegate = delegate;
+class AnyViewController: UIViewController, CASLoadDelegate{
+    
+    override func viewDidLoad() {    
+        super.viewDidLoad()
+        manager.adLoadDelegate = self
+    }
+    
+    func onAdLoaded(_ adType: CASType){
+        if (adType == .interstitial){
+            // Interstitial loaded
+        }
+    }
+    
+    func onAdFailedToLoad(_ adType: CASType, withError error: String?){
+        if (adType == .interstitial){
+            // Interstitial failed to load with error 
+        }
+    }
+}
 ```
+ <details><summary>Objective-C</summary>
+ 
+```objc
+@interface ViewController : UIViewController>CASLoadDelegate>
+@end
+
+@implementation ViewController
+- (void)viewDidLoad {  
+  [super viewDidLoad];
+  manager.adLoadDelegate = self; // Weak reference
+}
+
+- (void)onAdLoaded:(enum CASType)adType {
+    if (adType == CASTypeInterstitial) {
+        // Interstitial loaded
+    }
+}
+- (void)onAdFailedToLoad:(enum CASType) adType withError:(NSString *)error {
+   if (adType == CASTypeInterstitial) {
+        // Interstitial failed to load with error
+    }
+}
+@end
+```
+</details>
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
@@ -38,17 +88,74 @@ BOOL adLoaded = self.manager.isInterstitialReady;
 ```
 </details>
 
+## Ad Callback
+The `CASCallback` handles events related to displaying your Interstitial ad.
+```swift
+class AnyViewController: UIViewController, CASCallback {
+
+    func willShown(ad adStatus: CASStatusHandler){
+        // Ad will present content
+    }
+
+    func didShowAdFailed(error: String){
+      // Ad did fail to present content.
+    }
+ 
+    func didClickedAd(){
+      // Ad did click content
+    }
+
+    func didCompletedAd(){
+      // Ad did complete content
+    }
+
+    func didClosedAd(){
+      // Ad did dismiss content.
+    }
+}
+```
+
+<details><summary>Objective-C</summary>
+
+```objc
+- (void)willShownWithAd:(id>CASStatusHandler>)adStatus {
+    // Ad will present content
+}
+
+- (void)didShowAdFailedWithError:(_NSString_ *)error {
+    // Ad did fail to present content.
+}
+
+- (void)didClickedAd {
+    // Ad did click content
+}
+
+- (void)didCompletedAd {
+    // Ad did complete content
+}
+
+- (void)didClosedAd {
+    // Ad did dismiss content.
+}
+```
+</details>
+
+> ⚠️ When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
+`didClosedAd()` in this case will not be executed, since the impression is not considered successful.
+
+> ⭐ Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
+
 ## Show the ad
-The `presentInterstitial()` method requires `UIViewController` and [CASCallback](Ad-Content-Callback) instances as arguments. 
+The `presentInterstitial()` method requires `UIViewController` and `CASCallback` instances as arguments. 
 - `controller` The controller from which the Interstitial ad should be shown.
 - `callback` The callback for Interstitial ad events. The reference to the `callback` is weak and may be removed from memory.
 ```swift
-manager.presentInterstitial(fromRootViewController: self, callback: delegate)
+manager.presentInterstitial(fromRootViewController: self, callback: self)
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[manager presentInterstitialFromRootViewController:self callback:delegate];
+[manager presentInterstitialFromRootViewController:self callback:self];
 ```
 </details>
 

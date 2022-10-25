@@ -126,7 +126,7 @@ To learn how to implement Meta Audience Network’s “Limited Data Use” flag,
 ***
 > **What’s Next?**  
 > 
-> - [Initialize SDK](Initialize-SDK)
+> - [Initialize SDK](Initialize-CAS)
 > - Follow our integration guides and implement our Ad Units:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)

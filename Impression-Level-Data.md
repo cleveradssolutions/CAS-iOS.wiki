@@ -1,0 +1,111 @@
+- [Ad Impression](#ad-impression)
+  - [Ad revenue](#ad-revenue)
+  - [Ad creative](#ad-creative)
+  - [User ad summary](#user-ad-summary)
+- [Automatic collect ad revenue](#automatic-collect-ad-revenue)
+- [Custom collect ad revenue](#custom-collect-ad-revenue)
+***
+
+CleverAdsSolutions enables you to access detailed information for each impression through the impressions callback APIs. The information includes, for example, which demand source served the ad, the expected or exact revenue associated with it. In addition, it contains granular details to allow you to analyze and, ultimately, optimize user acquisition strategies. 
+
+## Ad Impression
+`CASImpression` (`CASStatusHandler` for Objective-C) is an interface for getting detailed information about the current ad impression, such as revenue and ad creative details.  
+
+Each ad format has a callback to receive an `AdImpression` about the current impression.  
+The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
+```swift
+class AnyController: UIViewController, CASCallback, CASBannerDelegate {
+    var manager: CASMediationManager
+    var bannerView: CASBannerView {
+        didSet{
+            bannerView.adDelegate = self
+        }
+    }
+
+    func presentInterstitial() {
+        manager.presentInterstitial(fromRootViewController: self, callback: self)
+    }
+
+    // MARK: CASCallback implementation
+    
+    func willShown(ad adStatus: CASImpression) {
+        // Get ad details using adStatus parameter
+    }
+
+    // MARK: CASBannerDelegate implementation
+    
+    func bannerAdView(_ adView: CASBannerView, willPresent impression: CASImpression) {
+        // Get ad details using impression parameter
+    }
+}
+```
+
+### Ad revenue
+Use the `cpm` property to get a revenue estimate for the current impression.  
+The value of the `cpm` property is Cost Per Mille estimated impressions. To earn per impression revenue, follow these steps: 
+```swift
+let cpm: Double = impression.cpm
+```
+You can also check the precision estimate for the `cpm` value, as shown in the following example:
+```swift
+let precision: CASPriceAccuracy = impression.priceAccuracy
+if (precision == CASPriceAccuracy.floor) {
+    // The value is minimum eCPM, obtained from the ad network waterfall configuration.
+} else if (precision == CASPriceAccuracy.bid) {
+    // The value is exact and committed per 1000 impressions
+} else{
+    // The value is not disclosed by the demand source. cpm will return 0. 
+}
+```
+
+### Ad creative
+You can also retrieve information about the current ad (such as its mediated network and creative ID), and you will be able to report creative issues for that ad to our Ad review team.
+```swift
+let placementType: CASType = impression.adType
+let creativeId: String? = impression.creativeIdentifier
+let networkName: String = impression.network
+let networkSDKVersion: String = impression.versionInfo
+let casUnitId: String = impression.identifier
+```
+
+> ⚠  `impression.creativeIdentifier` may return nil.
+
+A list of all supported networks can be found in `AdNetwork` class. For example:
+```swift
+if (networkName == CASNetwork.vungle) {
+    // Impression from Vungle network.
+}
+```
+
+### User ad summary 
+CAS count the number of ad impressions and the total revenue of all formats at the time of a new impression. 
+```swift
+let totalImpressions: Int = impression.impressionDepth
+let totalRevenue: Double = impression.lifetimeRevenue
+```
+> ⭐ Progress is saved between sessions until the user clears your app's data.
+
+## Automatic collect ad revenue
+The CleverAdsSolution SDK have feature to automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. Optionally, the alternative event name can be `CAS_Impression`.  
+
+⭐ Contact support for details of enabling automatic logs the events to Google Analytics from your CAS application.
+
+## Custom collect ad revenue
+The following code shows an implementation example for log `AD_IMPRESSION` event to Google Analytics.
+```swift
+if impression.priceAccuracy == .undisclosed { return }
+        
+let revenue: Double = impression.cpm / 1000.0
+
+Analytics.logEvent(
+   AnalyticsEventAdImpression,
+   parameters: [
+       AnalyticsParameterAdPlatform: "CAS",
+       AnalyticsParameterAdSource: impression.network,
+       AnalyticsParameterAdFormat: impression.adType.description,
+       AnalyticsParameterAdUnitName: impression.identifier,
+       AnalyticsParameterValue: revenue,
+       // All CAS revenue is sent in USD 
+       AnalyticsParameterCurrency: "USD",
+   ])
+```

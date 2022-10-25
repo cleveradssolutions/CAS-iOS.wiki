@@ -3,11 +3,9 @@
 
 - [Import framework to scripts](#import-framework-to-scripts)
 - [Create MediationManager](#initialize-mediationmanager)
-- [Get the manager](#get-the-manager)
-- [Always test with test ads](#always-test-with-test-ads)
-- [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
 - [Ads processing](#ads-processing)
 - [Retrieve the Version Number](#retrieve-the-version-number)
+- [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
 ***
 
 ## Import framework to scripts
@@ -33,18 +31,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /* Class body ... */
 
     var window: UIWindow?
-    var manager: CASMediationManager?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Configure CAS.settings before initialize
         // Configure CAS.targetingOptions before initialize
-        manager = CAS.buildManager()
-            // Set Ad formats used in app
+        let manager = getAdManager()
+        return true
+    }
+    
+    func getAdManager() -> CASMediationManager {
+        return CAS.buildManager()
+            // List Ad formats used in app
             .withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
             // Set Test ads or live ads
             .withTestAdMode(isTestBuild) 
-            // Set User Id (optional)
-            .withUserID(userID)
             .withCompletionHandler({ initialConfig in
                 if let error = initialConfig.error {
                    print("CAS Initialization failed: \(error)")
@@ -52,9 +52,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                    print("CAS Initialization completed")
                 }
             })
-            // Set CAS ID
+            // Set your CAS ID
             .create(withCasId: casID)
-        return true
     }
 }
 
@@ -69,7 +68,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 ```objc
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 @property (strong, nonatomic) UIWindow *window;
-@property (strong, nonatomic) CASMediationManager *manager;
 @end
 
 @implementation AppDelegate
@@ -78,15 +76,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Configure [CAS settings] before initialize
     // Configure [CAS targetingOptions] before initialize
+    CASMediationManager* manager = [self getAdManager];
+    return YES;
+}
 
-    // Create Manager Builder
-    CASManagerBuilder *builder = [CAS buildManager];
-    // Set Ad formats used in app
+- (CASMediationManager *)getAdManager{
+    CASManagerBuilder* builder = [CAS buildManager];
+    // List Ad formats used in app
     [builder withAdFlags:CASTypeFlagsBanner | CASTypeFlagsInterstitial | CASTypeFlagsRewarded];
-    // Set Test ads or live ads
     [builder withTestAdMode:isTestBuild];
-    // Set User Id (optional)
-    [builder withUserID:userId];
     [builder withCompletionHandler:^(id<CASInitialConfig> _Nonnull config) {
         if (config.error) {
             NSLog(@"CAS Initialization failed: %@", config.error);
@@ -94,16 +92,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             NSLog(@"CAS Initialization completed");
         }
     }];
- 
-    // Set CAS ID and create a manager
-    self.manager = [builder createWithCasId:casID];
-    return YES;
+    return [builder createWithCasId:casID];
 }
 @end
 ```
 </details>
 
-⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
+> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
 Not following this step will result in noticeable integration issues.
 
 :warning: Some third party networks require a `window: UIWindow?` property in the **AppDelegate**, even when **SceneDelegate** is used.  Missing the property will cause Fatal Error:  
@@ -112,21 +107,30 @@ Terminating app due to uncaught exception 'NSInvalidArgumentException',
 reason: '-[MyApp.AppDelegate window]: unrecognized selector sent to instance 0x282efc980'
 ```
 
-## Get the manager
-Feel free to call create again to get the manager when you've lost it:
+## Ads processing
+CAS have functionality to limit the processing of specific `CASType`.  
+This can be useful when you need to improve application performance by turning off unused formats.  
+Or if you have determined that the user will no longer need to be shown ads, for example after purchase.  
+List the `CASType` that will be used in your application:
 ```swift
-manager = CAS.buildManager().create(withCasId: casID) 
+.withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
 ```
-Create will only occur if it is needed.
 
-## Always test with test ads
-When building and testing your apps, make sure you use test ads rather than live, production ads. 
+🌟 Your choice helps us configuring mediation in the most effective way for you, depending on the chosen ad formats.  
 
-⚠️ Warning: If you test with live traffic, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
+Also, the state can be changed after initialization using the following methods:
+```swift
+manager.setEnabled(true, type: CASType.Interstitial)
+```
+- If processing is inactive then all calls to the selected ad type will fail with error `CASError.managerIsDisabled`.
+- The state will not be saved between sessions.
+- ⚠️ Turning off the processing leads to the complete destruction of the ready ads from memory. And reactivation after destruction requires a new load of ads to memory.
 
-The easiest way to load test ads is to use `.withTestAdMode(true)`
-
-⚠️ Key Point: Make sure you replace these test ad mode to `false` before publishing your app.
+## Retrieve the Version Number
+To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
+```swift
+String sdkVersion = CAS.getSDKVersion();
+```
 
 ## Subscribe listener to Ad Loading response
 ```swift
@@ -166,30 +170,6 @@ class AdLoadDelegate: CASLoadDelegate{
 
 > ⚠️ Please for `CASType.Banner` use new [CASBannerDelegate](Banner-Ads#ad-events) instead.
 
-## Ads processing
-CAS have functionality to limit the processing of specific `CASType`.  
-This can be useful when you need to improve application performance by turning off unused formats.  
-Or if you have determined that the user will no longer need to be shown ads, for example after purchase.  
-List the `CASType` that will be used in your application:
-```swift
-.withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
-```
-
-🌟 Your choice helps us configuring mediation in the most effective way for you, depending on the chosen ad formats.  
-
-Also, the state can be changed after initialization using the following methods:
-```swift
-manager.setEnabled(true, type: CASType.Interstitial)
-```
-- If processing is inactive then all calls to the selected ad type will fail with error `CASError.managerIsDisabled`.
-- ⚠️ Turning off the processing leads to the complete destruction of the ready ads from memory. And reactivation after destruction requires a new load of ads to memory.
-- The state will not be saved between sessions.
-
-## Retrieve the Version Number
-To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
-```swift
-String sdkVersion = CAS.getSDKVersion();
-```
 
 ***
 > **What’s Next?**  

@@ -1,8 +1,9 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-SDK). 
+> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
 
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)
+- [Ad Callback](#ad-callback)
 - [Show the ad](#show-the-ad)
 - [Allow Interstitial ads](#allow-interstitial-ads)
 ***
@@ -17,11 +18,60 @@ Manual load Rewarded ads.
 ```swift
 manager.loadRewardedAd()
 ```
+<details><summary>Objective-C</summary>
+
+```objc
+[manager loadRewardedAd];
+```
+</details>
 
 You can get a callback for the successful loading of the ads:  
 ```swift
-manager.adLoadDelegate = delegate;
+class AnyViewController: UIViewController, CASLoadDelegate{
+    
+    override func viewDidLoad() {    
+        super.viewDidLoad()
+        manager.adLoadDelegate = self
+    }
+    
+    func onAdLoaded(_ adType: CASType){
+        if (adType == .rewarded){
+            // Interstitial loaded
+        }
+    }
+    
+    func onAdFailedToLoad(_ adType: CASType, withError error: String?){
+        if (adType == .rewarded){
+            // Interstitial failed to load with error 
+        }
+    }
+}
 ```
+ <details><summary>Objective-C</summary>
+ 
+```objc
+@interface ViewController : UIViewController>CASLoadDelegate>
+@end
+
+@implementation ViewController
+- (void)viewDidLoad {  
+  [super viewDidLoad];
+  manager.adLoadDelegate = self; // Weak reference
+}
+
+- (void)onAdLoaded:(enum CASType)adType {
+    if (adType == CASTypeRewarded) {
+        // Interstitial loaded
+    }
+}
+- (void)onAdFailedToLoad:(enum CASType) adType withError:(NSString *)error {
+   if (adType == CASTypeRewarded) {
+        // Interstitial failed to load with error
+    }
+}
+@end
+```
+</details>
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
@@ -35,6 +85,63 @@ BOOL adLoaded = manager.isRewardedAdReady;
 ```
 </details>
 
+## Ad Callback
+The `CASCallback` handles events related to displaying your Interstitial ad.
+```swift
+class AnyViewController: UIViewController, CASCallback {
+
+    func willShown(ad adStatus: CASStatusHandler){
+        // Ad will present content
+    }
+
+    func didShowAdFailed(error: String){
+      // Ad did fail to present content.
+    }
+ 
+    func didClickedAd(){
+      // Ad did click content
+    }
+
+    func didCompletedAd(){
+      // Ad did complete content
+    }
+
+    func didClosedAd(){
+      // Ad did dismiss content.
+    }
+}
+```
+
+<details><summary>Objective-C</summary>
+
+```objc
+- (void)willShownWithAd:(id>CASStatusHandler>)adStatus {
+    // Ad will present content
+}
+
+- (void)didShowAdFailedWithError:(_NSString_ *)error {
+    // Ad did fail to present content.
+}
+
+- (void)didClickedAd {
+    // Ad did click content
+}
+
+- (void)didCompletedAd {
+    // Ad did complete content
+}
+
+- (void)didClosedAd {
+    // Ad did dismiss content.
+}
+```
+</details>
+
+> ⚠️ When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
+`didClosedAd()` in this case will not be executed, since the impression is not considered successful.
+
+> ⭐ Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
+
 ## Show the ad
 Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience. 
 
@@ -44,12 +151,12 @@ The `presentRewardedAd()` method requires `UIViewController` and [CASCallback](A
 
 When presenting your ad, you must provide a `CASCallback` object to handle the reward for the user `didCompletedAd`.
 ```swift
-manager.presentRewardedAd(fromRootViewController: self, callback: delegate)
+manager.presentRewardedAd(fromRootViewController: self, callback: self)
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[manager presentRewardedAdFromRootViewController:self callback:delegate];
+[manager presentRewardedAdFromRootViewController:self callback:self];
 ```
 </details>
 
@@ -77,4 +184,3 @@ CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

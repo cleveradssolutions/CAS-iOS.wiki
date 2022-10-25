@@ -3,6 +3,7 @@
 - [Muted Ad sounds](#muted-ad-sounds)
 - [Waterfall Loading Mode](#waterfall-loading-mode)
 - [Analytics collection](#analytics-collection)
+- [Measure ad revenue](#measure-ad-revenue)
 ***
 
 ## Muted Ad sounds
@@ -71,7 +72,7 @@ CAS.settings.setAnalyticsCollection(enabled: true)
 
 > ❕The Analytics collection has no effect on ad revenue.  
 
-### Measure ad revenue
+## Measure ad revenue
 Measuring your revenue sources helps you understand the lifetime value of your users and grow your app business.  
 Started from CAS 2.8.0 SDK have feature to automatic measurement of ad revenue. 
 You can contact support to link your CAS app to Google Analytics.  
@@ -83,7 +84,7 @@ CAS provide [Impression-level revenue data](Ad-Content-Callback#impression-metad
 > **What’s Next?**  
 >
 > - Please see the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
-> - [Initialize SDK](Initialize-SDK)
+> - [Initialize SDK](Initialize-CAS)
 > - Follow our integration guides and implement our Ad Units:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)

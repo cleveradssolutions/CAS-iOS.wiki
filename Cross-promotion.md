@@ -14,11 +14,9 @@ Then from the command line run:
 pod install --repo-update
 ```
 
-> ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)
-
 ***
 > **What’s Next?**  
 > 
-> - Follow our integration guides and configure our sdk:
->   - [Initialize Manager](Initialize-SDK)
-> - [Verify your integration](Verify-Integration)
+> - Follow our integration guides and configure our framework:
+>   - [Initialize CAS](Initialize-CAS)
+>   - [Verify your integration](Verify-Integration)
