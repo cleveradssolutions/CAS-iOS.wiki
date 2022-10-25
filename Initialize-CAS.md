@@ -5,7 +5,6 @@
 - [Create MediationManager](#initialize-mediationmanager)
 - [Ads processing](#ads-processing)
 - [Retrieve the Version Number](#retrieve-the-version-number)
-- [Subscribe listener to Ad Loading response](#subscribe-listener-to-ad-loading-response)
 ***
 
 ## Import framework to scripts
@@ -131,45 +130,6 @@ To programmatically retrieve the SDK version number at runtime, CAS provides the
 ```swift
 String sdkVersion = CAS.getSDKVersion();
 ```
-
-## Subscribe listener to Ad Loading response
-```swift
-class AdLoadDelegate: CASLoadDelegate{
-    init(manager:CASMediationManager){
-        manager.adLoadDelegate = self // Weak reference
-    }
-    func onAdLoaded(_ adType: CASType){
-        // Callback on AdType loaded and ready to shown.
-    }
-    func onAdFailedToLoad(_ adType: CASType, withError error: String?){
-        // Callback on AdType failed to load and cant be shown.
-    }
-}
-```
-<details><summary>Objective-C</summary>
- 
-```objc
-@interface ViewController : UIViewController<CASLoadDelegate>
-@end
-
-@implementation ViewController
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-  // Create CASMediationManager
-  self.manager.adLoadDelegate = self; // Weak reference
-}
-
-- (void)onAdLoaded:(enum CASType)adType {
-    // Callback on AdType loaded and ready to shown.
-}
-- (void)onAdFailedToLoad:(enum CASType) adType withError:(NSString *)error {
-    // Callback on AdType failed to load and cant be shown.
-}
-@end
-```
-</details>
-
-> ⚠️ Please for `CASType.Banner` use new [CASBannerDelegate](Banner-Ads#ad-events) instead.
-
 
 ***
 > **What’s Next?**  
