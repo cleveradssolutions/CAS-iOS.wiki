@@ -1,3 +1,7 @@
+> :zap: Before you start  
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+***
+
 This guide explains how to enable test ads in your ads integration. It's important to enable test ads during development so that you can click on them without charging CAS advertisers.
 
 ⚠️ **Warning: If you test with live traffic**, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
@@ -42,3 +46,14 @@ CAS.settings.setTestDevice(["12345678901234567890123456789012"])
 
 5. Re-run your app. 
 6. Well done, ads on this device are safe to click. Requests, impressions, and clicks on ads in test mode will not show up in your account's reports.
+
+***
+>  🔗 **Done! What’s Next?**  
+>
+> - Follow the instructions below to Test the integration:
+>   - [Verify Integration](Verify-Integration)
+> - Follow the instructions below to implement Ad Formats:
+>   - [Banner Ads](Banner-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+>   - [App Open Ads](App-Open-Ads)

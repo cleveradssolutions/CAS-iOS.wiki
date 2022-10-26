@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly implement [App Tracking transparency request](App-Tracking-Transparency).
+> Make sure you have correctly [update app Info.plist](Update-app-Info.plist).
 ***
 
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.

@@ -24,7 +24,10 @@ Objective-C:
 A `CAS ID` is a unique ID number assigned to each of your ad placements when they're created in CAS. The manager ID is added to your app's code and used to identify ad requests.  
 
 If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID. 
-   
+
+> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
+> Not following this step will result in noticeable integration issues.
+
 ```swift
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -98,9 +101,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 ```
 </details>
 
-> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
-Not following this step will result in noticeable integration issues.
-
 :warning: Some third party networks require a `window: UIWindow?` property in the **AppDelegate**, even when **SceneDelegate** is used.  Missing the property will cause Fatal Error:  
 ```
 Terminating app due to uncaught exception 'NSInvalidArgumentException',  
@@ -149,9 +149,7 @@ CAS.targetingOptions.setLocation(latitude: userLatitude, longitude: userLongitud
 ```
 > ⚠ Do not use Location just for advertising. Your app should have a valid use case for it as well.
 
-The SDK automatically collects location data if the user allowed the app to track the location.  
-Enables or disables collecting location data.  
-Disabled by default.
+The SDK can automatically collects location data if the user allowed the app to track the location.  Disabled by default. 
 ```swift
 CAS.settings.setTrackLocation(enabled:true)
 ```

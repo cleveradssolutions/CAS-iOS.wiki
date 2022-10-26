@@ -68,6 +68,7 @@ In order to enable deep-linking for the apps the CAS uses, please add the follow
 | - Item 1 | String | instagram |
 | - Item 2 | String | tumblr |
 | - Item 3 | String | twitter |
+
 Or, open plist as source code:
 ```xml
 <key>LSApplicationQueriesSchemes</key>
