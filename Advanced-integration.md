@@ -40,3 +40,13 @@ If you would like to work with one of these ad networks, please contact your acc
   pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
   pod 'CleverAdsSolutions-SDK/Fyber', $casVersion
 ```
+
+***
+> 🔗 **Done! What’s Next?**  
+>
+> - Get started implementation with [Privacy Regulations](Privacy-Regulations)
+> - Follow additional steps to integrate some ad networks if used:
+  >   - [Google AdMob](Additional-Google-AdMob-steps)
+  >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+> - Don’t forget to implement [app-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
+> - Start your [Cross promotion](Cross-promotion) campaign with Clever Ads Solutions.

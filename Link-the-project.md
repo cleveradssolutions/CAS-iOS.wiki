@@ -1,8 +1,7 @@
-1. [Link the project with CAS mediation settings](#link-the-project-with-cas-mediation-settings)
-2. [Add CAS settings resources](#add-cas-settings-resources)
+> :zap: Before you start  
+> Make sure you have correctly implement [App Tracking transparency request](App-Tracking-Transparency).
 ***
 
-## Link the project with CAS mediation settings
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
 
 > 🌟 **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.  
@@ -27,3 +26,11 @@ The `[settings_id]` is the internal unique identifier of the resource.
 4. Link the file to **main resources bundle** `Project Settings > Build Phases > Copy Bundle Resources`.
 
 > ❕There can be several such settings files in one application if you use several CAS Manager IDs.
+
+***
+> 🔗 **Done! What’s Next?**  
+> 
+> - Follow additional steps to integrate some ad networks if used:
+  >   - [Google AdMob](Additional-Google-AdMob-steps)
+  >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+> - Read about [Advanced integration](Advanced-integration) to add more ad networks.

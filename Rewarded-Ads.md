@@ -5,6 +5,7 @@
 - [Check the ad availability](#check-the-ad-availability)
 - [Ad Callback](#ad-callback)
 - [Show the ad](#show-the-ad)
+- [Muted Ad sounds](#muted-ad-sounds)
 - [Allow Interstitial ads](#allow-interstitial-ads)
 ***
 
@@ -160,6 +161,19 @@ manager.presentRewardedAd(fromRootViewController: self, callback: self)
 ```
 </details>
 
+## Muted Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
+Use this method only if your application has its own volume controls.
+```swift
+CAS.settings.setMuteAdSounds(to: false)
+```
+<details><summary>Objective-C</summary>
+
+```objc
+[[CAS settings] setMuteAdSoundsTo:NO];
+```
+</details>
+
 ## Allow Interstitial ads
 Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
 Interstitial Ads does not require to watch the video to the end, but the `CASCallback.didCompletedAd()` event will be invoked in any case.  
@@ -178,9 +192,10 @@ CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 - All the rootViewController parameters in Ad APIs must be provided to process ad redirects. In the SDK, all redirects use the present method. Therefore, make sure that the passed `rootViewController` parameters are not null and do not have other present controllers. Otherwise the present will fail because `presentedViewController` already exists.
 
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [App Open Ads](App-Open-Ads)
+> - Read more about [Impression level data](Impression-Level-Data).

@@ -1,3 +1,6 @@
+> :zap: Before you start  
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+
 - [Ad Impression](#ad-impression)
   - [Ad revenue](#ad-revenue)
   - [Ad creative](#ad-creative)

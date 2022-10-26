@@ -1,10 +1,11 @@
 > :zap: Before you start  
-> Make sure you have correctly [Preparing Mediated Networks](Preparing-Mediated-Networks).
+> Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
 - [Import framework to scripts](#import-framework-to-scripts)
 - [Create MediationManager](#initialize-mediationmanager)
 - [Ads processing](#ads-processing)
 - [Retrieve the Version Number](#retrieve-the-version-number)
+- [Targeting options](#targeting-options)
 ***
 
 ## Import framework to scripts
@@ -131,12 +132,38 @@ To programmatically retrieve the SDK version number at runtime, CAS provides the
 String sdkVersion = CAS.getSDKVersion();
 ```
 
+## Targeting options
+You can now easily tailor the way you serve your ads to fit a specific audience!  
+You’ll need to inform our servers of the users’ details so the SDK will know to serve ads according to the segment the user belongs to.  
+Set user age. Limitation: 1-99 and 0 is 'unknown'
+```swift
+CAS.targetingOptions.setAge(12)
+```
+Set user gender.
+```swift
+CAS.targetingOptions.setGender(CASTargetingOptions.Gender.male)
+```
+Set the user's current location. Location data is not used to CAS; however, it may be used by third party ad networks.
+```swift
+CAS.targetingOptions.setLocation(latitude: userLatitude, longitude: userLongitude)
+```
+> ⚠ Do not use Location just for advertising. Your app should have a valid use case for it as well.
+
+The SDK automatically collects location data if the user allowed the app to track the location.  
+Enables or disables collecting location data.  
+Disabled by default.
+```swift
+CAS.settings.setTrackLocation(enabled:true)
+```
+
 ***
-> **What’s Next?**  
+>  🔗 **Done! What’s Next?**  
 > 
-> - Follow our integration guides and implement our Ad Units:
+>  - Follow the instructions below to Test the integration:
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
+> - Follow the instructions below to implement Ad Formats:
 >   - [Banner Ads](Banner-Ads)
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.

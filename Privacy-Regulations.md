@@ -1,5 +1,6 @@
 > :zap: Before you start  
-> Make sure you have correctly [configure SDK](Configuring-SDK).
+> Make sure you have correctly [update app Info.plist](Update-app-Info.plist).
+
 - [Prohibition on Personal Information from Children](#prohibition-on-personal-information-from-children)
 - [Consent Flags in GDPR and Other Regions](#consent-flags-in-dgpr-and-other-regions)
 - [California Consumer Privacy Act (CCPA)](#california-consumer-privacy-act)
@@ -124,11 +125,6 @@ For those networks on whose behalf CAS does not support your handling of CCPA op
 To learn how to implement Meta Audience Network’s “Limited Data Use” flag, read the [Additional Meta AudienceNetwork steps](Additional-Meta-AudienceNetwork-steps).
 
 ***
-> **What’s Next?**  
-> 
-> - [Initialize SDK](Initialize-CAS)
-> - Follow our integration guides and implement our Ad Units:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+> 🔗 **Done! What’s Next?**  
+>
+> - Implement [App Tracking transparency request](App-Tracking-Transparency) to allow use IDFA in mediation and increase your revenue.

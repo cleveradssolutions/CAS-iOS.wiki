@@ -14,9 +14,20 @@ Then from the command line run:
 pod install --repo-update
 ```
 
+## Analytics collection
+Sets CAS analytics collection is enabled for this app on this device.    
+By default it is disabled. This setting is persisted across app sessions. 
+```swift
+CAS.settings.setAnalyticsCollection(enabled: true)
+```
+<details><summary>Objective-C</summary>
+
+```objc
+[[CAS settings] setAnalyticsCollectionWithEnabled:YES];
+```
+</details>
+
 ***
-> **What’s Next?**  
-> 
-> - Follow our integration guides and configure our framework:
->   - [Initialize CAS](Initialize-CAS)
->   - [Verify your integration](Verify-Integration)
+> 🔗 **Done! What’s Next?**  
+>
+> - Read about [Advanced integration](Advanced-integration) to add more ad networks.

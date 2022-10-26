@@ -281,10 +281,10 @@ func positionBannerAtBottomOfView(_ bannerView: UIView) {
 The techniques above can easily be used for constraining to the top of the safe area by modifying the attributes and anchors used.
 
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
 > - Try another ad format:
 >   - [Interstitial Ads](Interstitial-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
+> - Read more about [Impression level data](Impression-Level-Data).

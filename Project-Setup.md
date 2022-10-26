@@ -37,11 +37,7 @@
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 
 - [Integration](#integration)
-- [App Transport Security](#app-transport-security)
 - [Swift Build Settings](#swift-build-settings)
-- [Add Queries Schemes](#add-queries-schemes)
-- [Optional permissions](#optional-permissions)
-- [App-Bound Domains](#app-bound-domains)
 ***
 ## Integration
 Follow these steps to integrate CleverAdsSolutions with Сocoapods.  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. See the CocoaPods Guide on [Getting Started](http://guides.cocoapods.org/using/getting-started.html) and [Using CocoaPods](http://guides.cocoapods.org/using/using-cocoapods.html) for more information.
@@ -120,18 +116,6 @@ pod install --repo-update
 ### 6. Open Xcode Workspace
 Open XCode `.xcworkspace` to use cocoapods in your project.
 
-## App Transport Security
-With the release of iOS 9 Apple introduced ATS, which requires apps to make secure network connections via SSL and enforces HTTPS connections through its requirements on the SSL version, encryption cipher, and key length. At this time, CAS highly recommends **disabling ATS** in your application. Please note that, while CAS fully supports HTTPS, some of our advertisers and 3rd party ad tracking providers do not. Therefore enabling ATS may result in a reduction in fill rate.  
-
-In order to prevent your ads (and your revenue) from being impacted by ATS, please disable it by adding the following to your info.plist:
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSAllowsArbitraryLoads</key>
-    <true/>
-</dict>
-```
-
 ## Swift Build Settings
 Clever Ads Solutions uses Swift 5.  
 Swift 5 introduced ABI stability, which allowed iOS to start bundling the standard libraries in the OS starting with iOS 12.2.  
@@ -140,44 +124,7 @@ For iOS versions 12.2.0 or earlier, in the main target of your Xcode project sel
   `dyld: Library not loaded: @rpath/libswiftCore.dylib`
 2. Add `/usr/lib/swift` to `Runpath Search Paths` property to prevent any issues with `libswiftCore.dylib`.
 
-## Add Queries Schemes
-With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, which CAS mediation networks uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs).  
- 
-For example, one of our ad units could be for a new movie, and the associated DEC may present functionality to the user that allows them to send a tweet about it using the Twitter app.  
-Note that if the schemes are not added, users will be taken to the app’s website instead, which may result in an undesirable user experience - having to login to the site, for example.  
-In order to enable deep-linking for the apps the CAS uses, please add the following entry to your app's plist:
-```xml
-<key>LSApplicationQueriesSchemes</key>
-<array>
-    <string>fb</string>
-    <string>instagram</string>
-    <string>tumblr</string>
-    <string>twitter</string>
-</array>
-```
-
-## Optional permissions
-In iOS 10, Apple has extended the scope of its privacy controls by restricting access to features like the camera, photo library, etc. In order to unlock rich, immersive experiences in the SDK that take advantage of these services, please add the following entry to your apps plist:
-```xml
-<key>NSPhotoLibraryUsageDescription</key>
-<string>Some ad content may require access to the photo library.</string>
-<key>NSCameraUsageDescription</key>
-<string>Some ad content may access camera to take picture.</string>
-<key>NSMotionUsageDescription</key>
-<string>Some ad content may require access to accelerometer for interactive ad experience.</string>
-```
-
-## App-Bound Domains
-In June 2020, Apple introduced [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/) as an opt-in feature for developers to limit the domains for all `WKWebView` in an app to 10 or fewer, through the `WKAppBoundDomains` **Info.plist** key.  
-
-⚠️ Currently, the CAS SDK doesn't support this feature.  
-
-If you add the `WKAppBoundDomains` key to your **Info.plist** file, the CAS SDK may fail to load ads.  
-
 ***
-> **What’s Next?**  
+> 🔗 **Done! What’s Next?**  
 > 
-> - Prepare for iOS 14+
->   - [Enable SKAdNetwork](Enable-SKAdNetwork)
->   - Implement [App Tracking Transparency](App-Tracking-Transparency) authorization request.
-> - [Preparing Mediated Networks](Preparing-Mediated-Networks)
+> - [Update app's Info.plist](Update-app-Info.plist) to use CleverAdsSolutions.

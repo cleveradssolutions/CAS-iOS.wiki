@@ -5,6 +5,7 @@
 - [Check the ad availability](#check-the-ad-availability)
 - [Ad Callback](#ad-callback)
 - [Show the ad](#show-the-ad)
+- [Muted Ad sounds](#muted-ad-sounds)
 - [Minimum interval between impressions](#minimum-interval-between-impressions)
 - [Some best practices](#some-best-practices)
 ***
@@ -159,6 +160,19 @@ manager.presentInterstitial(fromRootViewController: self, callback: self)
 ```
 </details>
 
+## Muted Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
+Use this method only if your application has its own volume controls.
+```swift
+CAS.settings.setMuteAdSounds(to: false)
+```
+<details><summary>Objective-C</summary>
+
+```objc
+[[CAS settings] setMuteAdSoundsTo:NO];
+```
+</details>
+
 ## Minimum interval between impressions
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
 That the interval starts only after the Interstitial Ad closes `CASCallback.didClosedAd()`. During interval after ad closed, display attempts will fire event `CASCallback.didShowAdFailed(error:)` with `CASError.intervalNotYetPassed`.  
@@ -197,10 +211,10 @@ Just as it's important to make sure you display interstitial ads at an appropria
 While increasing the frequency of interstitial ads in your app might seem like a great way to increase revenue, it can also degrade the user experience and lower clickthrough rates. Make sure that users aren't so frequently interrupted that they're no longer able to enjoy the use of your app.
 
 ***
-> **What’s Next?**  
-> 
+>  🔗 **Done! What’s Next?**  
+>  
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)
 >   - [Rewarded Ads](Rewarded-Ads)
 >   - [App Open Ads](App-Open-Ads)
-> - See the [Privacy section](Regulation-Settings) for ensuring your application is compliant with privacy regulations.
+> - Read more about [Impression level data](Impression-Level-Data).
