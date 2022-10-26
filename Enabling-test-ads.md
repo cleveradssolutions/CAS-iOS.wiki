@@ -25,7 +25,7 @@ If you want to do more rigorous testing with production-looking ads, you can now
 
 Follow the steps below to add your device as a test device.
 1. Run an app configured with the CAS on device.
-2. Check the console or logcat output for a message that looks like this:
+2. Check the console output for a message that looks like this:
 ```
 To get test ads on this device, set "12345678901234567890123456789012"
 ```

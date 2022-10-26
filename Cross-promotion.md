@@ -5,7 +5,7 @@ Cross promotion is an app marketing strategy in which app developers promote one
 
 Start your cross promotion campaign with CAS [here](https://cleveradssolutions.com).  
 
-Open your project's Podfile and add this line to your app's target:
+Open your project's `Podfile` and add this line to your app's target:
 ```ruby
 pod 'CleverAdsSolutions-Promo', $casVersion
 ```

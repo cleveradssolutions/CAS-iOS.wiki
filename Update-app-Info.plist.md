@@ -42,6 +42,8 @@ Or, open plist as source code:
 </dict>
 ```
 
+> ❕ Make sure that your info.plist does not contain any other exceptions besides `NSAllowsArbitraryLoads`, as this might create a conflict.
+
 ## User Tracking Usage description
 Before display the [App Tracking Transparency authorization request](https://developer.apple.com/app-store/user-privacy-and-data-use/) for accessing the IDFA, update your `Info.plist` to add the `NSUserTrackingUsageDescription` key with a custom message describing your usage. Below is an example description text:
 ```xml
@@ -83,9 +85,7 @@ Or, open plist as source code:
 ## App-Bound Domains
 In June 2020, Apple introduced [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/) as an opt-in feature for developers to limit the domains for all `WKWebView` in an app to 10 or fewer, through the `WKAppBoundDomains` **Info.plist** key.  
 
-⚠️ Currently, the CAS SDK doesn't support this feature.  
-
-If you add the `WKAppBoundDomains` key to your **Info.plist** file, the CAS SDK may fail to load ads.  
+⚠️ Currently, the CAS SDK doesn't support this feature.  If you add the `WKAppBoundDomains` key to your **Info.plist** file, the CAS SDK may fail to load ads.  
 
 ***
 > 🔗 **Done! What’s Next?**  

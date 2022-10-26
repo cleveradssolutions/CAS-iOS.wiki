@@ -36,8 +36,10 @@
 [DigitalTurbine]: https://www.digitalturbine.com
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 
-- [Integration](#integration)
-- [Swift Build Settings](#swift-build-settings)
+:zap: Prerequisites:
+- Use Xcode 14.0 or higher
+- Target iOS 11.0 or higher
+
 ***
 ## Integration
 Follow these steps to integrate CleverAdsSolutions with Сocoapods.  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. See the CocoaPods Guide on [Getting Started](http://guides.cocoapods.org/using/getting-started.html) and [Using CocoaPods](http://guides.cocoapods.org/using/using-cocoapods.html) for more information.
