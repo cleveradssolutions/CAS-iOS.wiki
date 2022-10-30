@@ -1,7 +1,7 @@
 > :zap: Before you start  
 > Make sure you have correctly [setup project settings](Project-Setup).
 
-- [SKAdNetwork Support](#SKAdNetwork Support)
+- [SKAdNetwork Support](#skadnetwork-support)
 - [App Transport Security](#app-transport-security)
 - [User Tracking Usage description](#user-tracking-usage-description)
 - [Add Queries Schemes](#add-queries-schemes)
