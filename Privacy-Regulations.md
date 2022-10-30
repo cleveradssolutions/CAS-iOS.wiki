@@ -18,7 +18,7 @@ Publishers may designate all inventory within their applications as being child-
 
 >  ❕Please remember that CAS tools are designed to facilitate compliance and do not relieve any particular publisher of its obligations under the law.
 
-### Audience.children
+### CASAudience.children
 If you know that the user falls within an age-restricted category (i.e., under the age of 16), you must set the `children` audience flag:
 ```swift
 CAS.settings.setTagged(audience: .children)
@@ -36,7 +36,7 @@ It also allows application to comply with the Google Play Families Policy requir
  - Ads displayed to those users follow the Families ad format requirements;
  - Compliance with all applicable legal regulations and industry standards relating to advertising to children.
  
-### Audience.notChildren
+### CASAudience.notChildren
 If you know that the user does not fall within an age-restricted category, you must set the `NotChildren` audience flag:
 ```swift
 CAS.settings.setTagged(audience: .notChildren)
@@ -48,7 +48,7 @@ CAS.settings.setTagged(audience: .notChildren)
 ```
 </details>
 
-### Audience.Mixed
+### CASAudience.undefined
 The user's age has not been determined.
 ```swift
 CAS.settings.setTagged(audience: .undefined)
