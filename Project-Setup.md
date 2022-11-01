@@ -51,7 +51,7 @@ Add the following lines to the beginning of podfile:
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 2.9.4'
+$casVersion = '~> 2.9.5'
 ```
   > ⭐ To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
 ### 3. Add pods to your app's target
