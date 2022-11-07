@@ -21,10 +21,12 @@ Objective-C:
 ```
 
 ## Initialize MediationManager
-A `CAS ID` is a unique ID number assigned to each of your ad placements when they're created in CAS. The manager ID is added to your app's code and used to identify ad requests.  
-
-If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID. 
-
+In most cases, a `casID` is the same as your application store ID.
+- A store ID of an iOS app uniquely identifies your app in the Apple App Store.
+- You can find an app's store ID in the URL of your app’s Apple App Store listing. For example, the URL of an app page is `apps.apple.com/us/app/id123456789`. The app's store ID is `123456789`.
+-  If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). 
+- In a real app, it is important that you use your actual CAS manager ID.  
+ 
 > ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
 

@@ -16,16 +16,18 @@ If you just want to experiment or test the SDK, you can skip adding settings res
 
 ![image](https://user-images.githubusercontent.com/22005013/151503585-130afafa-b02c-47d4-ae72-ee9bce7855ce.png)  
 
-## Add CAS settings resources
-###### Add own settings file
+## Add a CAS configuration file
 CAS uses a mediation configuration caching system to handle unexpected situations. We recommend that you regularly update this file to improve the stability of the mediation.
-1. Click the **Download CAS settings** button.
-2. A `cas_settings[settings_id].json` file will be downloaded. Please do not change the name of the file.  
-The `[settings_id]` is the internal unique identifier of the resource.  
-3. Drop settings to your project.
-4. Link the file to **main resources bundle** `Project Settings > Build Phases > Copy Bundle Resources`.
+1. Click **Download CAS settings** button.
+2. A `cas_settings[settings_id].json` file will be downloaded.  
+3. Move your config file into the root of your Xcode project.
+4. If prompted, select to add the config file to all targets.
 
-> ❕There can be several such settings files in one application if you use several CAS Manager IDs.
+### What do you need to know about this config file?
+- The CAS config file contains unique, but non-secret identifiers for your project. 
+- Please do not change the name of the file. Make sure the config file name is not appended with additional characters, like `(2)`.
+- The `[settings_id]` is the internal unique identifier of the resource.  
+- If you have multiple CAS manager IDs in your project, you must associate each CAS ID with a registered app in the CAS console so that each app can have its own `cas_settings[settings_id].json` file.
 
 ***
 > 🔗 **Done! What’s Next?**  
