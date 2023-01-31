@@ -38,7 +38,7 @@ These ad networks are being tested and may be available to everyone soon.
 If you would like to work with one of these ad networks, please contact your account manager.
 ```ruby
   pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
-  pod 'CleverAdsSolutions-SDK/Fyber', $casVersion
+  pod 'CleverAdsSolutions-SDK/DigitalTurbine', $casVersion
 ```
 
 ***
