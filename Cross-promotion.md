@@ -7,7 +7,7 @@ Start your cross promotion campaign with CAS [here](https://cleveradssolutions.c
 
 Open your project's `Podfile` and add this line to your app's target:
 ```ruby
-pod 'CleverAdsSolutions-Promo', $casVersion
+pod 'CleverAdsSolutions-SDK/CrossPromo', $casVersion
 ```
 Then from the command line run:
 ```ruby
