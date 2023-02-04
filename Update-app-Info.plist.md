@@ -4,8 +4,6 @@
 - [SKAdNetwork Support](#skadnetwork-support)
 - [App Transport Security](#app-transport-security)
 - [User Tracking Usage description](#user-tracking-usage-description)
-- [Add Queries Schemes](#add-queries-schemes)
-- [App-Bound Domains](#app-bound-domains)
 ***
 
 Open `Info.plist` file in the XCode Project navigator and follow all the steps below.
@@ -56,36 +54,6 @@ Some examples include:
 - We try to show ads for apps and products that will be most interesting to you based on the apps you use, the device you are on, and the country you are in.  
 
 > ⭐ Don't forget to implement [App Tracking transparency request](App-Tracking-Transparency) to allow use IDFA in mediation and increase your revenue.
-
-## Add Queries Schemes
-With the release of iOS 9, Apple also restricted usage of the canOpenURL: API, which CAS mediation networks uses to make decisions about whether or not we can land users in certain apps from our Dynamic End Cards (DECs).   
-
-In order to enable deep-linking for the apps the CAS uses, please add the following entry to your app's plist:
-
-| Key | Type | Value |
-|---|:---:|---|
-| Information Property List | Dictionary | |
-| ▼ Queried URL Schemes | Array | |
-| - Item 0 | String | fb |
-| - Item 1 | String | instagram |
-| - Item 2 | String | tumblr |
-| - Item 3 | String | twitter |
-
-Or, open plist as source code:
-```xml
-<key>LSApplicationQueriesSchemes</key>
-<array>
-    <string>fb</string>
-    <string>instagram</string>
-    <string>tumblr</string>
-    <string>twitter</string>
-</array>
-```
-
-## App-Bound Domains
-In June 2020, Apple introduced [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/) as an opt-in feature for developers to limit the domains for all `WKWebView` in an app to 10 or fewer, through the `WKAppBoundDomains` **Info.plist** key.  
-
-⚠️ Currently, the CAS SDK doesn't support this feature.  If you add the `WKAppBoundDomains` key to your **Info.plist** file, the CAS SDK may fail to load ads.  
 
 ***
 > 🔗 **Done! What’s Next?**  
