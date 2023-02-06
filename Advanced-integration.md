@@ -20,6 +20,8 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
   pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
   pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
+  pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
+  pod 'CleverAdsSolutions-SDK/DigitalTurbine', $casVersion
 ```
 After any change to `Podfile`, you need to run a terminal command to apply the changes:
 ```
@@ -32,15 +34,10 @@ The following networks are also certified Google Designed for Families, and cann
   pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion
 ```
 
-## Ad Networks in Closed beta
-Access to the monetization of the following ad networks is closed. 
-These ad networks are being tested and may be available to everyone soon.   
-If you would like to work with one of these ad networks, please contact your account manager.
-```ruby
-  pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
-  pod 'CleverAdsSolutions-SDK/DigitalTurbine', $casVersion
-```
-
+[//]: # (## Ad Networks in Closed beta)
+[//]: # (Access to the monetization of the following ad networks is closed. )
+[//]: # (These ad networks are being tested and may be available to everyone soon.  )
+[//]: # (If you would like to work with one of these ad networks, please contact your account manager.)
 ***
 > 🔗 **Done! What’s Next?**  
 >
