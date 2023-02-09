@@ -12,7 +12,8 @@
 This guide explains how to integrate rewarded video ads into an iOS app.  
 
 ## Load an ad
-> ⭐ By default, the **auto-load ads mode is used** and a load method does not need to be called.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> By default, the **auto-load ads mode is used** and a load method does not need to be called.
 > Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
 
 Manual load Rewarded ads.  
@@ -138,10 +139,12 @@ class AnyViewController: UIViewController, CASCallback {
 ```
 </details>
 
-> ⚠️ When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
 `didClosedAd()` in this case will not be executed, since the impression is not considered successful.
 
-> ⭐ Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
 
 ## Show the ad
 Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience. 

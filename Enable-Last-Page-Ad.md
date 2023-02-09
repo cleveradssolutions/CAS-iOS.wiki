@@ -27,6 +27,7 @@ self.manager.lastPageAdContent =
 ```
 </details>
 
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
 > `CASLastPageAdContent.destinationURL` is not visible in the ad and should always have a non-empty URL.
 
 Interstitial ad example:  

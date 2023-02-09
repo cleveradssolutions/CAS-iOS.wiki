@@ -4,9 +4,9 @@
 
 To link your project with the mediation settings, you need to have a registered account and an application in the CAS system.
 
-> 🌟 **Note:** If you haven't created an CAS account and registered the app yet, now's a great time to do so.  
-
-If you just want to experiment or test the SDK, you can skip link your project.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> If you haven't created an CAS account and registered the app yet, now's a great time to do so.  
+> If you just want to experiment or test the SDK, you can skip link your project.
 
 1. Sign In https://cleveradssolutions.com.
 2. Select the Applications section on the right panel.

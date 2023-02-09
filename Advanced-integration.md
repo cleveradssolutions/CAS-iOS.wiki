@@ -1,9 +1,10 @@
 Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made (`Optional` or `Families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `Podfile`: 
 
-> ⚠️ When you are not using a ready-made solution, you must add a `CleverAdsSolutions-Base` dependency.  
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> When you are not using a ready-made solution, you must add a `CleverAdsSolutions-Base` dependency.   
+> Adapter versions must always match, so a single variable is used to determine the version. 
 
 All adapters for supported networks are found in the `CleverAdsSolutions-SDK` pod group, and do not require additional SDK dependencies to be added.
-> ⚠️ Adapter versions must always match, so a single variable is used to determine the version.  
 ```ruby
   pod 'CleverAdsSolutions-Base', $casVersion
   pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion

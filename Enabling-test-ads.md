@@ -4,7 +4,8 @@
 
 This guide explains how to enable test ads in your ads integration. It's important to enable test ads during development so that you can click on them without charging CAS advertisers.
 
-⚠️ **Warning: If you test with live traffic**, some networks might flag this as fraudulent activity. You might also experience issues getting filled due to your waterfall configuration or the network’s targeting parameters. We strongly suggest that you test with live ads when you validate the integration.
+> <img alt="Danger" src="https://github.com/cleveradssolutions/.github/blob/main/badge/danger.svg"><br>
+>  We strongly suggest that you enable test ads mode when you validate the integration. If you test with live traffic, some networks might flag this as fraudulent activity. 
 
 ## There are two ways to get test ads:
 - [Enable test ad mode](#enable-test-ad-mode).
@@ -13,7 +14,8 @@ This guide explains how to enable test ads in your ads integration. It's importa
 ## Enable test ad mode
 The quickest way to enable testing is to use test ad mode. The test ad mode are not associated with your CAS account, so there's no risk of your account generating invalid traffic when using these test ad mode.
 
-> ⚠️ Key Point: Make sure you disable test ad mode and replace test manager ID with your own ad manager ID before publishing your app!
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> Make sure you disable test ad mode and replace test manager ID with your own ad manager ID before publishing your app!
 
 The easiest way to load test ads is to use:
 ```swift
@@ -42,7 +44,8 @@ CAS.settings.setTestDevice(["12345678901234567890123456789012"])
 ```
 </details>
  
- > ❕ Be sure to remove the code that sets these test devices before you release your app.  
+ > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Be sure to remove the code that sets these test devices before you release your app.  
 
 5. Re-run your app. 
 6. Well done, ads on this device are safe to click. Requests, impressions, and clicks on ads in test mode will not show up in your account's reports.

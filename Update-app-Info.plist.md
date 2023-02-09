@@ -8,7 +8,8 @@
 
 Open `Info.plist` file in the XCode Project navigator and follow all the steps below.
 
-> ❕ For more information on editing the property list, see the [Xcode documentation](https://help.apple.com/xcode/mac/current/#/dev3f399a2a6).
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> For more information on editing the property list, see the [Xcode documentation](https://help.apple.com/xcode/mac/current/#/dev3f399a2a6).
 
 ## SKAdNetwork Support
 iOS versions 14+ require that you include the `SKAdNetworkIdentifier` for all of mediated ad networks in the `Info.plist`. For more information, see "SKAdNetwork: Configuring the Participating Apps" in [Apple’s StoreKit Developer documentation](https://developer.apple.com/documentation/storekit/skadnetwork/configuring_a_source_app).
@@ -40,7 +41,8 @@ Or, open plist as source code:
 </dict>
 ```
 
-> ❕ Make sure that your info.plist does not contain any other exceptions besides `NSAllowsArbitraryLoads`, as this might create a conflict.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Make sure that your info.plist does not contain any other exceptions besides `NSAllowsArbitraryLoads`, as this might create a conflict.
 
 ## User Tracking Usage description
 Before display the [App Tracking Transparency authorization request](https://developer.apple.com/app-store/user-privacy-and-data-use/) for accessing the IDFA, update your `Info.plist` to add the `NSUserTrackingUsageDescription` key with a custom message describing your usage. Below is an example description text:
@@ -53,7 +55,8 @@ Some examples include:
 - We try to show ads for apps and products that will be most interesting to you based on the apps you use.
 - We try to show ads for apps and products that will be most interesting to you based on the apps you use, the device you are on, and the country you are in.  
 
-> ⭐ Don't forget to implement [App Tracking transparency request](App-Tracking-Transparency) to allow use IDFA in mediation and increase your revenue.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Don't forget to implement [App Tracking transparency request](App-Tracking-Transparency) to allow use IDFA in mediation and increase your revenue.
 
 ***
 > 🔗 **Done! What’s Next?**  

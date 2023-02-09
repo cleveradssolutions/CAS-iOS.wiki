@@ -34,7 +34,8 @@ class MyController: UIViewController, CASAppReturnDelegate{
 
 You can call `manager.enableAppReturnAds(with: self)` for each `UIViewController`
 
-> ⚠️ Keep in mind that the reference to the `CASAppReturnDelegate` will be weak and may be removed from memory.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> Keep in mind that the reference to the `CASAppReturnDelegate` will be weak and may be removed from memory.
 
 ### Disable the ad
 When you no longer want to show ads to users after they return to the app, call the following method.

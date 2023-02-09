@@ -8,7 +8,6 @@
 - [Best practices](#best-practices)
 ***
 
-
 This guide is intended for publishers integrating app open ads using the CAS iOS SDK.  
 
 App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.  
@@ -91,7 +90,8 @@ An example of a cold start is when a user opens your app for the first time. Wit
 
 The preferred way to use app open ads on cold starts is to use a loading screen to load your game or app assets, and to only show the ad from the loading screen. If your app has completed loading and has sent the user to the main content of your app, do not show the ad.  
 
-> Key Point: In order to continue loading app assets while the app open ad is being displayed, always load assets in a background thread.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> In order to continue loading app assets while the app open ad is being displayed, always load assets in a background thread.
 
 ## Best practices
 App open ads help you monetize your app's loading screen, when the app first launches and during app switches, but it's important to keep best practices in mind so that your users enjoy using your app. It's best to:

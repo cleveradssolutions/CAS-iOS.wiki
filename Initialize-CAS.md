@@ -26,8 +26,9 @@ In most cases, a `casID` is the same as your application store ID.
 - You can find an app's store ID in the URL of your app’s Apple App Store listing. For example, the URL of an app page is `apps.apple.com/us/app/id123456789`. The app's store ID is `123456789`.
 -  If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). 
 - In a real app, it is important that you use your actual CAS manager ID.  
- 
-> ⚠️ Do not initialize mediated advertising SDKs (CAS does that for you).  
+
+ > <img alt="Danger" src="https://github.com/cleveradssolutions/.github/blob/main/badge/danger.svg"><br>
+> Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
 
 ```swift
@@ -149,12 +150,13 @@ Set the user's current location. Location data is not used to CAS; however, it m
 ```swift
 CAS.targetingOptions.setLocation(latitude: userLatitude, longitude: userLongitude)
 ```
-> ⚠ Do not use Location just for advertising. Your app should have a valid use case for it as well.
 
 The SDK can automatically collects location data if the user allowed the app to track the location.  Disabled by default. 
 ```swift
 CAS.settings.setTrackLocation(enabled:true)
 ```
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> Do not use Location just for advertising. Your app should have a valid use case for it as well.
 
 ***
 >  🔗 **Done! What’s Next?**  

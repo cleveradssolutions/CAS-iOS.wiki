@@ -71,7 +71,8 @@ let networkSDKVersion: String = impression.versionInfo
 let casUnitId: String = impression.identifier
 ```
 
-> ⚠  `impression.creativeIdentifier` may return nil.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+>  `impression.creativeIdentifier` may return nil.
 
 A list of all supported networks can be found in `AdNetwork` class. For example:
 ```swift
@@ -86,7 +87,9 @@ CAS count the number of ad impressions and the total revenue of all formats at t
 let totalImpressions: Int = impression.impressionDepth
 let totalRevenue: Double = impression.lifetimeRevenue
 ```
-> ⭐ Progress is saved between sessions until the user clears your app's data.
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Progress is saved between sessions until the user clears your app's data.
 
 ## Automatic collect ad revenue
 The CleverAdsSolution SDK have feature to automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. Optionally, the alternative event name can be `CAS_Impression`.  

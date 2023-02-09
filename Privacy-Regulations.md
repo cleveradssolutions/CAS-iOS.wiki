@@ -10,13 +10,16 @@ When you use the CAS SDK, CleverAdsSolutions requires you to correctly set flags
 
 A detailed article on the use of user data can be found in the [Privacy Policy](https://cleveradssolutions.com/privacy-policy).
 
-> ⚠️ We recommend to set Privacy Settings before initializing CAS Framework.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> We recommend to set Privacy Settings before initializing CAS Framework.
 
 ## Prohibition on Personal Information from Children
 Publishers may designate all inventory within their applications as being child-directed or as COPPA-applicable though our UI. Publishers who have knowledge of specific individuals as being COPPA-applicable should make use of the API discussed below to inform CAS and all downstream consumers of this information.  
-> ❕Read more about [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy)
 
->  ❕Please remember that CAS tools are designed to facilitate compliance and do not relieve any particular publisher of its obligations under the law.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Please remember that CAS tools are designed to facilitate compliance and do not relieve any particular publisher of its obligations under the law.  
+> 
+> Read more about [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy)
 
 ### CASAudience.children
 If you know that the user falls within an age-restricted category (i.e., under the age of 16), you must set the `children` audience flag:

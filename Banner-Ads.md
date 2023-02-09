@@ -53,7 +53,8 @@ adSize = CASSize.getAdaptiveBanner(inWindow: containerWindow)
 adSize = CASSize.getAdaptiveBanner(forMaxWidth: maxWidth)
 ```
 
-> ⚠ After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
 
 ## Interface Builder
 A `CASBannerView` can be added to a storyboard or xib file like any typical view. When using this method, be sure to add width and height constraints to match the ad size you'd like to display. For example, when displaying a banner (320x50), use a width constraint of 320 points, and a height constraint of 50 points.
@@ -120,9 +121,12 @@ func bannerAdViewDidRecordClick(_ adView: CASBannerView){
   // Invokes this callback when a user clicks the ad.
 }
 ```
-> ⚠️ Keep in mind that the reference to the `adDelegate` will be weak and may be removed from memory.
 
-> ⭐ Read more about event `bannerAdView(_:willPresent:)` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> Keep in mind that the reference to the `adDelegate` will be weak and may be removed from memory.
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+>  Read more about event `bannerAdView(_:willPresent:)` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
 
 ## Autoload Banner Ad
 A `isAutoloadEnabled` value that determines whether autoloading of ads in the receiver is enabled.  
@@ -139,7 +143,9 @@ You can use load regardless of the `isAutoloadEnabled` value for interrupt ad im
 ```swift
 bannerView.loadNextAd();
 ```
-> ⚠️ Calling the `loadNextAd()` method if `isAutoloadEnabled` is active will cause the current ad to be lost and a new ad to start loading.
+
+> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> Calling the `loadNextAd()` method if `isAutoloadEnabled` is active will cause the current ad to be lost and a new ad to start loading.
 
 ## Banner refresh rate
 An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.  
@@ -152,9 +158,9 @@ bannerView.refreshInterval = interval
 bannerView.disableAdRefresh()
 ```
 
-> ❕Ad requests should not be made when the device screen is turned off.  
-
-> ❕ The `isAutoloadEnabled` has no effect on refreshing the banner ad.
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> - Ad requests should not be made when the device screen is turned off.  
+> - The `isAutoloadEnabled` has no effect on refreshing the banner ad.
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
