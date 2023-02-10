@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [update app Info.plist](Update-app-Info.plist).
+> Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
 - [Add User Tracking usage description](#add-user-tracking-usage-description)
 - [Automatic consent flow](#automatic-consent-flow)
@@ -211,6 +211,8 @@ You do not need to set this flag for users who are outside California. If you do
 ***
 >  🔗 **Done! What’s Next?**  
 > 
->  - Follow the instructions below to Test the integration:
->   - [Enabling test ads](Enabling-test-ads)
->   - [Verify Integration](Verify-Integration)
+> - Follow the instructions below to implement Ad Formats:
+>   - [Banner Ads](Banner-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+>   - [App Open Ads](App-Open-Ads)

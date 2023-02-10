@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
+> Make sure you have correctly [configure user consent flow](User-Consent-Flow). 
 
 - [Load an ad](#load-an-ad)
 - [Check the ad availability](#check-the-ad-availability)

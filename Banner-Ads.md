@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-CAS). 
+> Make sure you have correctly [configure user consent flow](User-Consent-Flow).
 
 - [Ad Size](#ad-size)
   - [Adaptive Banners](#adaptive-banners)

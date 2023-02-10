@@ -12,10 +12,9 @@
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
 ## Implementation
-- [Privacy Regulations](Privacy-Regulations)  
-   COPPA | GDPR | CCPA
-- [App Tracking Transparency](App-Tracking-Transparency)
 - [Initialize Manager](Initialize-CAS)
+- [Privacy Regulations](Privacy-Regulations)
+- [User Consent Flow](User-Consent-Flow)
 - Ad Units
   - [Banner Ad](Banner-Ads)
   - [Interstitial Ad](Interstitial-Ads)

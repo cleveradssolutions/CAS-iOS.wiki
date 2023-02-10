@@ -42,7 +42,7 @@ The following networks are also certified Google Designed for Families, and cann
 ***
 > 🔗 **Done! What’s Next?**  
 >
-> - Get started implementation with [Privacy Regulations](Privacy-Regulations)
+> - Get started implementation with [Initialize CAS](Initialize-CAS)
 > - Follow additional steps to integrate some ad networks if used:
   >   - [Google AdMob](Additional-Google-AdMob-steps)
   >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)

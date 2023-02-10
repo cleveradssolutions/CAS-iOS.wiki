@@ -3,7 +3,6 @@
 
 - [SKAdNetwork Support](#skadnetwork-support)
 - [App Transport Security](#app-transport-security)
-- [User Tracking Usage description](#user-tracking-usage-description)
 ***
 
 Open `Info.plist` file in the XCode Project navigator and follow all the steps below.
@@ -46,20 +45,6 @@ Or, open plist as source code:
 
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
 > Make sure that your info.plist does not contain any other exceptions besides `NSAllowsArbitraryLoads`, as this might create a conflict.
-
-## User Tracking Usage description
-Before display the [App Tracking Transparency authorization request](https://developer.apple.com/app-store/user-privacy-and-data-use/) for accessing the IDFA, update your `Info.plist` to add the `NSUserTrackingUsageDescription` key with a custom message describing your usage. Below is an example description text:
-```xml
-<key>NSUserTrackingUsageDescription</key>
-<string>This identifier will be used to deliver personalized ads to you.</string>
-```
-Some examples include:
-- Your data will be used to provide you a better and personalized ad experience.
-- We try to show ads for apps and products that will be most interesting to you based on the apps you use.
-- We try to show ads for apps and products that will be most interesting to you based on the apps you use, the device you are on, and the country you are in.  
-
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> Don't forget to implement [App Tracking transparency request](App-Tracking-Transparency) to allow use IDFA in mediation and increase your revenue.
 
 ***
 > 🔗 **Done! What’s Next?**  

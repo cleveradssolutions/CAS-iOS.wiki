@@ -1,5 +1,5 @@
 > :zap: Before you start  
-> Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
+> Make sure you have correctly [update app Info.plist](Update-app-Info.plist).
 
 - [Import framework to scripts](#import-framework-to-scripts)
 - [Create MediationManager](#initialize-mediationmanager)
@@ -163,10 +163,6 @@ CAS.settings.setTrackLocation(enabled:true)
 >  🔗 **Done! What’s Next?**  
 > 
 >  - Follow the instructions below to Test the integration:
->   - [Enabling test ads](Enabling-test-ads)
->   - [Verify Integration](Verify-Integration)
-> - Follow the instructions below to implement Ad Formats:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
+>    - [Enabling test ads](Enabling-test-ads)
+>    - [Verify Integration](Verify-Integration)
+>  - Learn about [Privacy Regulations](Privacy-Regulations)
