@@ -104,7 +104,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 ```
 </details>
 
-:warning: Some third party networks require a `window: UIWindow?` property in the **AppDelegate**, even when **SceneDelegate** is used.  Missing the property will cause Fatal Error:  
+> <img alt="Issue" src="https://github.com/cleveradssolutions/.github/blob/main/badge/issue.svg"><br>
+> Some third party networks require a `window: UIWindow?` property in the `AppDelegate`, even when `SceneDelegate` is used.  Missing the property will cause Fatal Error:  
 ```
 Terminating app due to uncaught exception 'NSInvalidArgumentException',  
 reason: '-[MyApp.AppDelegate window]: unrecognized selector sent to instance 0x282efc980'

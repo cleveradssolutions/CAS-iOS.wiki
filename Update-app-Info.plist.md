@@ -10,6 +10,9 @@ Open `Info.plist` file in the XCode Project navigator and follow all the steps 
 
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
 > For more information on editing the property list, see the [Xcode documentation](https://help.apple.com/xcode/mac/current/#/dev3f399a2a6).
+>
+>If you are using Xcode 14+ and Swift UI in your app, then you can notice that there is no `Info.plist` in project navigator by default.  
+>You need to go to *Target → Info tab → Custom iOS Target Properties* and make any changes to it by simply adding an empty line so the Info.plist file shows up in your project navigator.
 
 ## SKAdNetwork Support
 iOS versions 14+ require that you include the `SKAdNetworkIdentifier` for all of mediated ad networks in the `Info.plist`. For more information, see "SKAdNetwork: Configuring the Participating Apps" in [Apple’s StoreKit Developer documentation](https://developer.apple.com/documentation/storekit/skadnetwork/configuring_a_source_app).

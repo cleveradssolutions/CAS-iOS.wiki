@@ -49,7 +49,7 @@ The Podfile is a specification that describes the dependencies of the targets of
 #### 2. Add podfile header
 Add the following lines to the beginning of podfile: 
 ```ruby
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://cdn.cocoapods.org/'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 $casVersion = '~> 3.0.1'
 ```
