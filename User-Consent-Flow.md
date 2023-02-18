@@ -38,7 +38,7 @@ Any businesses established are required to comply with GDPR in Europe, CCPA in C
 To display the App Tracking Transparency authorization request for accessing the IDFA, update your `Info.plist` to add the [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription) key with a custom message describing your usage. Below is an example description text:
 ```xml
 <key>NSUserTrackingUsageDescription</key>
-<string>Get ads that are more interesting and support keeping this game free by allowing tracking</string>
+<string>Get ads that are more interesting and support keeping this app free by allowing tracking</string>
 ```
 Some examples include:
 - Your data will be used to provide you a better and personalized ad experience
@@ -52,11 +52,12 @@ The table below gives you a variety of localizations that you can use at your di
 
 | Locale | Description |
 | ----------- | ----------- |
-| English (en) | Get ads that are more interesting and support keeping this game free by allowing tracking |
-| German (de) | Erhalten Sie interessantere Anzeigen und unterstützen Sie, dieses Spiel kostenlos zu halten, indem Sie Tracking zulassen |
-| French (fr) | Obtenez des publicités plus intéressantes et aidez à garder ce jeu gratuit en autorisant le suivi |
-| Spanish (es) | Obtenga anuncios más interesantes y ayude a mantener este juego gratuito al permitir el seguimiento |
-| Russian (ru) | Получайте более интересную рекламу и помогайте этой игре быть бесплатной, поделившись информацией о устройстве |
+| English (en) | Get ads that are more interesting and support keeping this app free by allowing tracking |
+| German (de) | Erhalten Sie interessantere Anzeigen und unterstützen Sie die kostenlose Nutzung dieser Anwendung, indem Sie Tracking zulassen |
+| French (fr) | Obtenez des publicités plus intéressantes et aidez à garder cette application gratuite en permettant le suivi |
+| Spanish (es) | Obtenga anuncios que sean más interesantes y ayude a mantener esta aplicación gratuita al permitir el seguimiento |
+| Ukrainian (ua) | Отримуйте більш цікаву рекламу та допомагайте цьому додатку залишатися безкоштовним, поділившись інформацією про пристрій |
+| Russian (ru) | Получайте более интересную рекламу и помогайте этому приложению оставаться бесплатным, поделившись информацией о устройстве |
 
 ## Automatic consent flow
 The automatic ask for consent from the user introduced in CAS 3.0. To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
