@@ -56,6 +56,12 @@ If your app's target age groups include both children and older audiences, any a
 A neutral age screen must be implemented so that any ads not suitable for children are only shown to older audiences.  
 A neutral age screen is a mechanism to verify a user's age in a way that doesn't encourage them to falsify their age and gain access to areas of your app that aren't designed for children, for example, an age gate.
 
+## Apple Kids Category
+[The Kids category](https://developer.apple.com/app-store/kids-apps/) on the App Store is a great way for people to easily find apps specifically designed for children ages 11 and under on iPhone, iPod touch, and iPad.  
+But the limits for advertising are too critical and only specialized ad networks for children, such as Kidoz and SuperAwesome, are allowed.  
+
+CAS do not support a ready solution for Kids Category, but feel free to add Kidoz and SuperAwesome networks if you wish in `Advanced Integration` section.
+
 ***
 > 🔗 **Done! What’s Next?**  
 >

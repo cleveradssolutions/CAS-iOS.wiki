@@ -46,6 +46,9 @@ Some examples include:
 - This identifier will be used to deliver personalized ads to you
 - This only uses device info for more interesting and relevant ads
 
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Name in Xcode Property List Editor: Privacy - Tracking Usage Description
+
 ### Localizing User Tracking usage description
 To optimize performance and to improve the user experience, you can localize the `NSUserTrackingUsageDescription` string. Please follow the [Documentation > Xcode > Localization](https://developer.apple.com/documentation/xcode/localization) instructions to learn how to localize your app.  
 The table below gives you a variety of localizations that you can use at your discretion. 

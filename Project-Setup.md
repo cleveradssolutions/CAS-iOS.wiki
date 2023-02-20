@@ -41,12 +41,38 @@
 - Target iOS 12.0 or higher
 
 ***
-## Integration
+
+## Automatically configure project
+Your project requires additional configurations that can be performed automatically by a special script. Just download the script and run the command.  Repeat the script before every update of the application to make sure you are using up-to-date configurations.
+1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.0.1/casconfig.rb) 
+2. Place the script in the directory with the app `.xcodeproj` file
+3. Open the terminal window and run command:
+```
+ruby casconfig.rb CASID
+```
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> In most cases, a CASID is the same as your app store ID.  
+> You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.  
+> 
+> If you haven't created an CAS account and registered an app yet, now's a great time to do so at https://cleveradssolutions.com  
+> If you just want to experiment or test the SDK, you can skip the configuration your project.
+
+Check the additional features of the script by running the command:
+```
+ruby casconfig.rb --help
+```
+
+### Manually configure project
+Instead of using a script, you can manually complete [additional steps to configure your project](Manually-configure-project).
+
+## Integration frameworks
 Follow these steps to integrate CleverAdsSolutions with Сocoapods.  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. See the CocoaPods Guide on [Getting Started](http://guides.cocoapods.org/using/getting-started.html) and [Using CocoaPods](http://guides.cocoapods.org/using/using-cocoapods.html) for more information.
 
-#### 1. Open Podfile
+### 1. Open Podfile
 The Podfile is a specification that describes the dependencies of the targets of one or more Xcode projects. The file should simply be named `Podfile`.
-#### 2. Add podfile header
+
+### 2. Add podfile header
 Add the following lines to the beginning of podfile: 
 ```ruby
 source 'https://cdn.cocoapods.org/'
@@ -64,6 +90,7 @@ target 'YourProjectName' do
   # pod 'CleverAdsSolutions-SDK/[Solution|Adapter]', $casVersion
 end
 ```
+
 ### 4.  Add Ads Solution
 Clever Ads Solutions provide ready-made solutions for you to choose from.  
 Such solutions do not require you to add each network adapter separately in dependencies. One dependency per solution is enough.
@@ -85,7 +112,6 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 
 | Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
 |:-------:|:------:|:------------:|:--------:|:-------:|:---------:|:-----:|
-| [CAS Base] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][casNotes] |
 | [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
 | [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
 | [IronSource] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
@@ -104,13 +130,6 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][cbNotes] |
 | [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][dtNotes] |
 
-
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
-> Please note that some ad networks require you to do Additional integration steps: [Google AdMob](Additional-Google-AdMob-steps), [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)  
-
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> Those ad networks that are not included in standard solutions can be added separately, read more about [Advanced integration].  
-
 ### 5. Install pods to project
 Open the terminal window and run:
 ```
@@ -120,18 +139,13 @@ Run pod install with repo update:
 ```
 pod install --repo-update
 ```
-### 6. Open Xcode Workspace
+### 6. Open XCode Workspace
 Open XCode `.xcworkspace` to use cocoapods in your project.
-
-## Swift Build Settings
-Clever Ads Solutions uses Swift 5.  
-Swift 5 introduced ABI stability, which allowed iOS to start bundling the standard libraries in the OS starting with iOS 12.2.  
-For iOS versions 12.2.0 or earlier, in the main target of your Xcode project select `Build Settings` and follow steps:
-1. Set `Yes` to `Always Embed Swift Standard Libraries` property to avoid the application crashes after start with the error:  
-  `dyld: Library not loaded: @rpath/libswiftCore.dylib`
-2. Add `/usr/lib/swift` to `Runpath Search Paths` property to prevent any issues with `libswiftCore.dylib`.
 
 ***
 > 🔗 **Done! What’s Next?**  
 > 
-> - [Update app's Info.plist](Update-app-Info.plist) to use CleverAdsSolutions.
+> - Follow additional steps to integrate some ad networks if used:
+  >   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+> - Read about [Advanced integration](Advanced-integration) to add more ad networks.
+> - Get started implementation with [Initialize CAS](Initialize-CAS)

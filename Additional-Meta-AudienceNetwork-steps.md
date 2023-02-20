@@ -29,6 +29,4 @@ FBAdSettings.setDataProcessingOptions(modes: ["LDU"], country: 1, state: 1000)
 ***
 > 🔗 **Done! What’s Next?**  
 > 
-> - Follow additional steps to integrate some ad networks if used:
-  >   - [Google AdMob](Additional-Google-AdMob-steps)
 > - Read about [Advanced integration](Advanced-integration) to add more ad networks.
