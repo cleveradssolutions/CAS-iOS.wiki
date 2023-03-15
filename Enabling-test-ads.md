@@ -35,7 +35,7 @@ To get test ads on this device, set "12345678901234567890123456789012"
 4. Modify your code to set the test device ID through add `TestDeviceIDs` before CAS manager initialize.
 
 ```swift
-CAS.settings.setTestDevice(["12345678901234567890123456789012"])
+CAS.settings.setTestDevice(ids: ["12345678901234567890123456789012"])
 ```
 <details><summary>Objective-C</summary>
 
