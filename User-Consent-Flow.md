@@ -59,7 +59,7 @@ The table below gives you a variety of localizations that you can use at your di
 | German (de) | Erhalten Sie interessantere Anzeigen und unterstützen Sie die kostenlose Nutzung dieser Anwendung, indem Sie Tracking zulassen |
 | French (fr) | Obtenez des publicités plus intéressantes et aidez à garder cette application gratuite en permettant le suivi |
 | Spanish (es) | Obtenga anuncios que sean más interesantes y ayude a mantener esta aplicación gratuita al permitir el seguimiento |
-| Ukrainian (ua) | Отримуйте більш цікаву рекламу та допомагайте цьому додатку залишатися безкоштовним, поділившись інформацією про пристрій |
+| Ukrainian (uk) | Отримуйте більш цікаву рекламу та допомагайте цьому додатку залишатися безкоштовним, поділившись інформацією про пристрій |
 | Russian (ru) | Получайте более интересную рекламу и помогайте этому приложению оставаться бесплатным, поделившись информацией о устройстве |
 
 ## Automatic consent flow
