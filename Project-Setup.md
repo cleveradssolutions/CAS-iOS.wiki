@@ -77,7 +77,7 @@ Add the following lines to the beginning of podfile:
 ```ruby
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-$casVersion = '~> 3.0.2'
+$casVersion = '~> 3.1.1'
 ```
 
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
