@@ -1,5 +1,5 @@
 ## Integration
-- [Project Setup](Project-Setup)
+- [Project Setup](Home)
 - [Advanced integration](Advanced-integration)
 - [Cross Promotion](Cross-promotion) 
 - Additional mediation steps

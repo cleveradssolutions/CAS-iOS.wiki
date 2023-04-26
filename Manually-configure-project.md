@@ -1,5 +1,5 @@
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
-> We have created a script that performs all the steps below automatically for you. Learn how to invoke automatic configuration on the [Project Setup page](Project-Setup).
+> We have created a script that performs all the steps below automatically for you. Learn how to invoke automatic configuration on the [Project Setup page](Home).
 
 ## SKAdNetwork Support
 iOS versions 14+ require that you include the `SKAdNetworkIdentifier` for all of mediated ad networks in the `Info.plist`. For more information, see "SKAdNetwork: Configuring the Participating Apps" in [Apple’s StoreKit Developer documentation](https://developer.apple.com/documentation/storekit/skadnetwork/configuring_a_source_app).

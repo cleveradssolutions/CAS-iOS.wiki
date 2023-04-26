@@ -1,1 +1,1 @@
-Migrated to new [auto configuration script](Project-Setup)
+Migrated to new [auto configuration script](Home)
