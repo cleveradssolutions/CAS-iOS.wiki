@@ -87,7 +87,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     // List Ad formats used in app
     [builder withAdFlags:CASTypeFlagsBanner | CASTypeFlagsInterstitial | CASTypeFlagsRewarded];
     [builder withTestAdMode:isTestBuild];
-    [builder withCompletionHandler:^(id<CASInitialConfig> _Nonnull config) {
+    [builder withCompletionHandler:^(CASInitialConfig *config) {
         if (config.error) {
             NSLog(@"CAS Initialization failed: %@", config.error);
         } else {
