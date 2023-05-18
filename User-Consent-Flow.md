@@ -90,7 +90,7 @@ One requirement of the consent dialog is to provide the user with a link to the 
 To add a link to the Privacy policy, create CAS Manager `withConsentFlow()`:
 ```swift
 builder.withConsentFlow(
-    ConsentFlow()
+    CASConsentFlow()
         .withPrivacyPolicy("https://url_to_privacy_policy")
 )
 ```
@@ -121,14 +121,14 @@ builder.withConsentFlow(
 CAS consent flow is enabled by default. You can disable the consent flow by creating CAS Manager `withConsentFlow()`:
 ```swift
 builder.withConsentFlow(
-    ConsentFlow(isEnabled: false)
+    CASConsentFlow(isEnabled: false)
 )
 ```
 
 If you want to disable only one dialog then use the following constructor:
 ```swift
 builder.withConsentFlow(
-    ConsentFlow(requestGDPR: false, requestATT: false)
+    CASConsentFlow(requestGDPR: false, requestATT: false)
 )
 ```
 
