@@ -77,6 +77,8 @@ Add the following lines to the beginning of podfile:
 ```ruby
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
+
+platform :ios, '12.0'
 $casVersion = '~> 3.1.8'
 ```
 
