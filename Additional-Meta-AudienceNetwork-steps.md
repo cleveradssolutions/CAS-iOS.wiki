@@ -19,11 +19,11 @@ For information about how to implement Facebook’s Limited Data Use flag in Cal
 
 If you do not want to enable Limited Data Use (LDU) mode, pass an empty string array:
 ```swift
-FBAdSettings.setDataProcessingOptions(modes: [])  
+FBAdSettings.setDataProcessingOptions([])  
 ```
 To enable LDU for users and specify user geography, call `setDataProcessingOptions` in a form like this:
 ```swift
-FBAdSettings.setDataProcessingOptions(modes: ["LDU"], country: 1, state: 1000)  
+FBAdSettings.setDataProcessingOptions(["LDU"], country: 1, state: 1000)
 ```
 
 ***
