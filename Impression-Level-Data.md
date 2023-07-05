@@ -28,13 +28,13 @@ class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
 
     func presentInterstitial() {
         // Present Interstitial ads with CASPaidCallback parameter 
-        let manager = getCASMediationManager()
+        let manager: CASMediationManager = AppDelegate.getMediationManager()
         manager.presentInterstitial(fromRootViewController: self, callback: self)
     }
     
     func presentRewarded() {
         // Present Rewarded ads with CASPaidCallback parameter 
-        let manager = getCASMediationManager()
+        let manager: CASMediationManager = AppDelegate.getMediationManager()
         manager.presentRewarded(fromRootViewController: self, callback: self)
     }
 
@@ -66,6 +66,18 @@ class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
     [super viewDidLoad];
     // Set CASBannerDelegate to CASBannerView
     [self.bannerView setAdDelegate:self];
+}
+
+- (IBAction)presentInterstitial:(id)sender {
+    // Present Interstitial ads with CASPaidCallback parameter 
+    CASMediationManager* manager = [AppDelegate getMediationManager];
+    [manager presentInterstitialFromRootViewController:self callback:self];
+}
+
+- (IBAction)presentRewarded:(id)sender {  
+    // Present Rewarded ads with CASPaidCallback parameter
+    CASMediationManager* manager = [AppDelegate getMediationManager];
+    [manager presentRewardedAdFromRootViewController:self callback:self];
 }
 
 #pragma mark CASPaidCallback implementation
