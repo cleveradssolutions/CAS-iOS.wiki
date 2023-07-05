@@ -17,9 +17,13 @@ This guide explains how to integrate rewarded video ads into an iOS app.
 > Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
 
 Manual load Rewarded ads.  
+<details open><summary>Swift</summary>
+
 ```swift
 manager.loadRewardedAd()
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -28,6 +32,8 @@ manager.loadRewardedAd()
 </details>
 
 You can get a callback for the successful loading of the ads:  
+<details open><summary>Swift</summary>
+
 ```swift
 class AnyViewController: UIViewController, CASLoadDelegate{
     
@@ -49,6 +55,8 @@ class AnyViewController: UIViewController, CASLoadDelegate{
     }
 }
 ```
+</details>
+
  <details><summary>Objective-C</summary>
  
 ```objc
@@ -77,9 +85,13 @@ class AnyViewController: UIViewController, CASLoadDelegate{
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
+<details open><summary>Swift</summary>
+
 ```swift
 let adLoaded = manager.isRewardedAdReady
 ```
+</details>
+
 <details><summary>Objective-C</summary>
  
  ```objc
@@ -89,6 +101,8 @@ BOOL adLoaded = manager.isRewardedAdReady;
 
 ## Ad Callback
 The `CASCallback` handles events related to displaying your Interstitial ad.
+<details open><summary>Swift</summary>
+
 ```swift
 class AnyViewController: UIViewController, CASCallback {
 
@@ -113,6 +127,8 @@ class AnyViewController: UIViewController, CASCallback {
     }
 }
 ```
+</details>
+
 
 <details><summary>Objective-C</summary>
 
@@ -154,9 +170,13 @@ The `presentRewardedAd()` method requires `UIViewController` and [CASCallback](A
 - `callback` The callback for Rewarded ad events. The reference to the `callback` is weak and may be removed from memory.  
 
 When presenting your ad, you must provide a `CASCallback` object to handle the reward for the user `didCompletedAd`.
+<details open><summary>Swift</summary>
+
 ```swift
 manager.presentRewardedAd(fromRootViewController: self, callback: self)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -167,9 +187,13 @@ manager.presentRewardedAd(fromRootViewController: self, callback: self)
 ## Muted Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
 Use this method only if your application has its own volume controls.
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setMuteAdSounds(to: false)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -181,9 +205,13 @@ CAS.settings.setMuteAdSounds(to: false)
 Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
 Interstitial Ads does not require to watch the video to the end, but the `CASCallback.didCompletedAd()` event will be invoked in any case.  
 Disabled by default.
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc

@@ -19,9 +19,13 @@ Read detailed instructions on [how to create and upload your app-ads.txt file](h
 The enabled Debug Mode will display a lot of useful information for debugging about the states of the sdk with tag CAS.   
 Disabled by default. Disabling Debug Mode may improve application performance.  
 
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setDebugMode(true)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc

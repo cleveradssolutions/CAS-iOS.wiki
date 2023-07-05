@@ -22,7 +22,7 @@ Banner ads are displayed in `CASBannerView` objects, so the first step toward in
 
 
 ## AdSize
-| Size in dp (WxH) |      Description     |    Availability    |  CASSize |
+| Size in points (WxH) |      Description     |    Availability    |  CASSize |
 |:----------------:|:--------------------:|:------------------:|:----------------:|
 |      320x50      |    Standard Banner   | Phones and Tablets |      banner      |
 |      728x90      |    IAB Leaderboard   |       Tablets      |    leaderboard   |
@@ -61,6 +61,8 @@ A `CASBannerView` can be added to a storyboard or xib file like any typical view
 
 ## Create programmatically
 A `CASBannerView` can be instantiated directly. Here's an example of how to create a `CASBannerView`, aligned to the bottom center of the safe area of the screen, with a banner size of 320x50:
+<details open><summary>Swift</summary>
+
 ```swift
 class ViewController: UIViewController, CASBannerDelegate {
 /* Class body ... */
@@ -75,6 +77,8 @@ class ViewController: UIViewController, CASBannerDelegate {
     }
 }
 ```
+</details>
+
 <details><summary>Objective-C</summary>
  
 ```objc
@@ -199,6 +203,8 @@ If you have **Use Safe Area Layout Guides** enabled, interface builder will defa
 ### Programmatic
 If your app creates banner ads programmatically, you can define constraints and position the banner ad in code. This example shows how to constrain a banner to be centered horizontally at the bottom of the Safe Area:
 
+<details open><summary>Swift</summary>
+
 ```swift
 func addBannerViewToView(_ bannerView: UIView) {
     bannerView.translatesAutoresizingMaskIntoConstraints = false
@@ -242,6 +248,8 @@ func positionBannerAtBottomOfView(_ bannerView: UIView) {
                                           constant: 0))
 }
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc

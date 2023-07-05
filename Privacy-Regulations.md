@@ -12,9 +12,13 @@ Publishers may designate all inventory within their applications as being child-
 
 ### CASAudience.children
 If you know that the user falls within an age-restricted category (i.e., under the age of 16), you must set the `children` audience flag:
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setTagged(audience: .children)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -30,9 +34,13 @@ It also allows application to comply with the Google Play Families Policy requir
  
 ### CASAudience.notChildren
 If you know that the user does not fall within an age-restricted category, you must set the `NotChildren` audience flag:
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setTagged(audience: .notChildren)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -42,9 +50,13 @@ CAS.settings.setTagged(audience: .notChildren)
 
 ### CASAudience.undefined
 The user's age has not been determined.
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setTagged(audience: .undefined)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc

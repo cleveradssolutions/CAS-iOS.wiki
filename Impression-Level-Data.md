@@ -16,6 +16,8 @@ CleverAdsSolutions enables you to access detailed information for each impressio
 
 Each ad format has a callback to receive an `AdImpression` about the current impression.  
 The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
+<details open><summary>Swift</summary>
+
 ```swift
 class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
     @IBOutlet var bannerView: CASBannerView
@@ -52,6 +54,7 @@ class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
     }
 }
 ```
+</details>
 
 <details><summary>Objective-C</summary>
 

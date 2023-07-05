@@ -20,9 +20,13 @@ This guide explains how to integrate interstitial ads into an Android app.
 > Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
 
 Manual load Interstitial ads.  
+<details open><summary>Swift</summary>
+
 ```swift
 manager.loadInterstitial()
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -31,6 +35,8 @@ manager.loadInterstitial()
 </details>
 
 You can get a callback for the successful loading of the ads:  
+<details open><summary>Swift</summary>
+
 ```swift
 class AnyViewController: UIViewController, CASLoadDelegate{
     
@@ -52,6 +58,8 @@ class AnyViewController: UIViewController, CASLoadDelegate{
     }
 }
 ```
+</details>
+
  <details><summary>Objective-C</summary>
  
 ```objc
@@ -80,9 +88,13 @@ class AnyViewController: UIViewController, CASLoadDelegate{
 
 ## Check the ad availability
 You can ask for the ad availability directly by calling the following function:
+<details open><summary>Swift</summary>
+
 ```swift
 let adLoaded = manager.isInterstitialReady
 ```
+</details>
+
 <details><summary>Objective-C</summary>
  
  ```objc
@@ -92,6 +104,8 @@ BOOL adLoaded = self.manager.isInterstitialReady;
 
 ## Ad Callback
 The `CASCallback` handles events related to displaying your Interstitial ad.
+<details open><summary>Swift</summary>
+
 ```swift
 class AnyViewController: UIViewController, CASCallback {
 
@@ -116,6 +130,7 @@ class AnyViewController: UIViewController, CASCallback {
     }
 }
 ```
+</details>
 
 <details><summary>Objective-C</summary>
 
@@ -181,9 +196,13 @@ You can limit the posting of an interstitial ad to a period of time in seconds a
 That the interval starts only after the Interstitial Ad closes `CASCallback.didClosedAd()`. During interval after ad closed, display attempts will fire event `CASCallback.didShowAdFailed(error:)` with `CASError.intervalNotYetPassed`.  
 
 You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.setInterstitial(interval: interval)
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
@@ -192,9 +211,13 @@ CAS.settings.setInterstitial(interval: interval)
 </details>
 
 If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until next Interstitial Ad impression then call the following method:
+<details open><summary>Swift</summary>
+
 ```swift
 CAS.settings.restartInterstitialInterval()
-``` 
+```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc

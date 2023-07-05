@@ -27,6 +27,8 @@ In most cases, a `casID` is the same as your application store ID. In a real app
 > Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
 
+<details open><summary>Swift</summary>
+
 ```swift
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -65,6 +67,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   ...
 }
 ```
+</details>
+
 <details><summary>Objective-C</summary>
 
 ```objc
