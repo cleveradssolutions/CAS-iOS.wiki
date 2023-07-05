@@ -91,6 +91,8 @@ class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
 - (void)bannerAdView:(CASBannerView *)adView willPresent:(id<CASStatusHandler>)impression {
     // Get ad details using impression parameter
 }
+
+@end
 ```
 </details>
 
