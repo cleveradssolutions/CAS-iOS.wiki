@@ -12,27 +12,37 @@
 CleverAdsSolutions enables you to access detailed information for each impression through the impressions callback APIs. The information includes, for example, which demand source served the ad, the expected or exact revenue associated with it. In addition, it contains granular details to allow you to analyze and, ultimately, optimize user acquisition strategies. 
 
 ## Ad Impression
-`CASImpression` (`CASStatusHandler` for Objective-C) is an interface for getting detailed information about the current ad impression, such as revenue and ad creative details.  
+`CASImpression` (`id<CASStatusHandler>` for Objective-C) is an interface for getting detailed information about the current ad impression, such as revenue and ad creative details.  
 
 Each ad format has a callback to receive an `AdImpression` about the current impression.  
 The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
 ```swift
-class AnyController: UIViewController, CASCallback, CASBannerDelegate {
-    var manager: CASMediationManager
-    var bannerView: CASBannerView {
-        didSet{
-            bannerView.adDelegate = self
-        }
-    }
+class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
+    @IBOutlet var bannerView: CASBannerView
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Set CASBannerDelegate to CASBannerView
+        bannerView.adDelegate = self
+    }
 
     func presentInterstitial() {
+        // Present Interstitial ads with CASPaidCallback parameter 
+        let manager = getCASMediationManager()
         manager.presentInterstitial(fromRootViewController: self, callback: self)
     }
-
-    // MARK: CASCallback implementation
     
-    func willShown(ad adStatus: CASImpression) {
-        // Get ad details using adStatus parameter
+    func presentRewarded() {
+        // Present Rewarded ads with CASPaidCallback parameter 
+        let manager = getCASMediationManager()
+        manager.presentRewarded(fromRootViewController: self, callback: self)
+    }
+
+    // MARK: CASPaidCallback implementation
+    
+    func didPayRevenue(for ad: CASImpression) {
+        // Get ad details using ad parameter
+        let impression: CASImpression = ad
     }
 
     // MARK: CASBannerDelegate implementation
@@ -42,6 +52,36 @@ class AnyController: UIViewController, CASCallback, CASBannerDelegate {
     }
 }
 ```
+
+<details><summary>Objective-C</summary>
+
+```objc
+@interface AnyViewController : UIViewController<CASPaidCallback, CASBannerDelegate>
+@property (strong, nonatomic) IBOutlet CASBannerView *bannerView;
+@end
+
+@implementation AnyViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // Set CASBannerDelegate to CASBannerView
+    [self.bannerView setAdDelegate:self];
+}
+
+#pragma mark CASPaidCallback implementation
+
+- (void)didPayRevenueFor:(id<CASStatusHandler>)ad{
+    // Get ad details using ad parameter
+}
+
+#pragma mark CASBannerDelegate implementation
+
+- (void)bannerAdView:(CASBannerView *)adView willPresent:(id<CASStatusHandler>)impression {
+    // Get ad details using impression parameter
+}
+```
+</details>
+
 
 ### Ad revenue
 Use the `cpm` property to get a revenue estimate for the current impression.  
