@@ -182,12 +182,12 @@ manager.presentInterstitial(fromRootViewController: self, callback: self)
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
 Use this method only if your application has its own volume controls.
 ```swift
-CAS.settings.setMuteAdSounds(to: false)
+CAS.settings.muteAdSounds = false
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[[CAS settings] setMuteAdSoundsTo:NO];
+CAS.settings.muteAdSounds = NO;
 ```
 </details>
 
@@ -199,14 +199,14 @@ You can specify minimal interval **before** initialization to allow overrides se
 <details open><summary>Swift</summary>
 
 ```swift
-CAS.settings.setInterstitial(interval: interval)
+CAS.settings.interstitialInterval = 0
 ```
 </details>
 
 <details><summary>Objective-C</summary>
 
 ```objc
-[[CAS settings] setInterstitialWithInterval:interval];
+CAS.settings.interstitialInterval = 0;
 ```
 </details>
 
@@ -221,7 +221,7 @@ CAS.settings.restartInterstitialInterval()
 <details><summary>Objective-C</summary>
 
 ```objc
-[[CAS settings] restartInterstitialInterval];
+[CAS.settings restartInterstitialInterval];
 ```
 </details>
 

@@ -115,6 +115,7 @@ builder.withConsentFlow(
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
 - Users who are subject to COPPA restrictions.
+- Users who have seen the Google User Messaging Platform form.
 - Users for whom consent is defined in the `CAS.settings.setUserConsent()`
 
 ### Disable flow
@@ -163,23 +164,23 @@ CAS shares these set consent values via adapters to supported mediation partners
 
 If the user consents to interest-based advertising, set the user consent `accepted` flag:
 ```swift
-CAS.settings.updateUser(consent: .accepted)
+CAS.settings.userConsent = CASConsentStatus.accepted
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings updateUserWithConsent: CASConsentStatusAccepted];
+CAS.settings.userConsent = CASConsentStatusAccepted;
 ```
 </details>
 
 If the user does NOT consent to interest-based advertising, set the user consent `denied` flag:
 ```swift
-CAS.settings.updateUser(consent: .denied)
+CAS.settings.userConsent = CASConsentStatus.denied
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings updateUserWithConsent: CASConsentStatusDenied];
+CAS.settings.userConsent = CASConsentStatusDenied;
 ```
 </details>
 
@@ -190,23 +191,23 @@ California and Virginia laws may require you to display a “Do Not 
 
 If a user does NOT opt out of interest-based advertising, set the `optInSale` flag: 
 ```swift
-CAS.settings.updateCCPA(status: .optInSale)
+CAS.settings.userCCPAStatus = CASCCPAStatus.optInSale
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings updateCCPAWithStatus: CASCCPAStatusOptInSale];
+CAS.settings.userCCPAStatus = CASCCPAStatusOptInSale;
 ```
 </details>
 
 If a user does opt out of interest-based advertising, set the `optOutSale` flag:
 ```swift
-CAS.settings.updateCCPA(status: .optOutSale)
+CAS.settings.userCCPAStatus = CASCCPAStatus.optOutSale
 ```
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings updateCCPAWithStatus: CASCCPAStatusOptOutSale];
+CAS.settings.userCCPAStatus = CASCCPAStatusOptOutSale;
 ```
 </details>
 

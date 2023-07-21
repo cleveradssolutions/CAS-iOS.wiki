@@ -15,14 +15,14 @@ If you know that the user falls within an age-restricted category (i.e., under t
 <details open><summary>Swift</summary>
 
 ```swift
-CAS.settings.setTagged(audience: .children)
+CAS.settings.taggedAudience = CASAudience.children
 ```
 </details>
 
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings setTaggedWithAudience: CASAudienceChildren];
+CAS.settings.taggedAudience = CASAudienceChildren;
 ```
 </details>
 
@@ -37,14 +37,14 @@ If you know that the user does not fall within an age-restricted category, you m
 <details open><summary>Swift</summary>
 
 ```swift
-CAS.settings.setTagged(audience: .notChildren)
+CAS.settings.taggedAudience =  CASAudience.notChildren
 ```
 </details>
 
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings setTaggedWithAudience: CASAudienceNotChildren];
+CAS.settings.taggedAudience = CASAudienceNotChildren;
 ```
 </details>
 
@@ -53,14 +53,14 @@ The user's age has not been determined.
 <details open><summary>Swift</summary>
 
 ```swift
-CAS.settings.setTagged(audience: .undefined)
+CAS.settings.taggedAudience = CASAudience.undefined
 ```
 </details>
 
 <details><summary>Objective-C</summary>
 
 ```objc
-[CAS.settings setTaggedWithAudience: CASAudienceUndefined];
+CAS.settings.taggedAudience = CASAudienceUndefined;
 ```
 </details>
 
