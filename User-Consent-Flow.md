@@ -6,6 +6,7 @@
   - [Privacy policy URL](#privacy-policy-url)
   - [Overview flow](#overview-flow)
   - [Disable flow](#disable-flow)
+- [Manual consent flow](#manual-consent-flow)
 - [Custom Consent Logic](#custom-consent-logic)
   - [Request App Tracking Transparency framework](#request-app-tracking-transparency-framework)
   - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
@@ -132,6 +133,20 @@ builder.withConsentFlow(
     CASConsentFlow(requestGDPR: false, requestATT: false)
 )
 ```
+
+## Manual consent flow
+You can use the `present()` method on the `CASConsentFlow` instance to present the dialog.
+```swift
+CASConsentFlow()
+    .withCompletionHandler {
+         if CAS.settings.userConsent == CASConsentStatus.accepted {
+            // any actions here
+        }
+     }
+    .withViewControllerToPresent(controller)
+    .present()
+```
+If you need to perform any actions after the user has made a choice the dialog, place that logic in the `CompletionHandler`.  
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.  

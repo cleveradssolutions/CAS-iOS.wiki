@@ -55,6 +55,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 } else {
                    print("CAS Initialization completed")
                 }
+                let userCountryISO2: String? = initialConfig.countryCode
+                let protectionApplied: Bool = initialConfig.isConsentRequired
+                let manager: CASMediationManager = initialConfig.manager
             })
             // Set your CAS ID
             .create(withCasId: casID)
