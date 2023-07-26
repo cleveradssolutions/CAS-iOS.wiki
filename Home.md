@@ -37,7 +37,7 @@
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 
 :zap: Prerequisites:
-- Xcode 14.0 or higher
+- Xcode 14.3 or higher
 - Target iOS 12.0 or higher
 
 ***
