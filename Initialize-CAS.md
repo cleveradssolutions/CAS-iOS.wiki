@@ -16,8 +16,6 @@ import CleverAdsSolutions
 Objective-C:
 ```objc
 @import CleverAdsSolutions;
-// OR
-#import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
 ```
 
 ## Initialize MediationManager

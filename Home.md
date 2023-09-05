@@ -79,6 +79,7 @@ source 'https://cdn.cocoapods.org/'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '12.0'
+use_frameworks! :linkage => :static
 $casVersion = '~> 3.2.4'
 ```
 
