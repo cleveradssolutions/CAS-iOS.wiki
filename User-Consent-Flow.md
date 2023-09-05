@@ -59,12 +59,14 @@ The table below gives you a variety of localizations that you can use at your di
 
 | Locale | Description |
 | ----------- | ----------- |
-| English (en) | Get ads that are more interesting and support keeping this app free by allowing tracking |
-| German (de) | Erhalten Sie interessantere Anzeigen und unterstützen Sie die kostenlose Nutzung dieser Anwendung, indem Sie Tracking zulassen |
-| French (fr) | Obtenez des publicités plus intéressantes et aidez à garder cette application gratuite en permettant le suivi |
-| Spanish (es) | Obtenga anuncios que sean más interesantes y ayude a mantener esta aplicación gratuita al permitir el seguimiento |
-| Ukrainian (uk) | Отримуйте більш цікаву рекламу та допомагайте цьому додатку залишатися безкоштовним, поділившись інформацією про пристрій |
-| Russian (ru) | Получайте более интересную рекламу и помогайте этому приложению оставаться бесплатным, поделившись информацией о устройстве |
+| English (en) | Your data will remain confidential and will only be used to provide you a better and personalised ad experience |
+| German (de) | Ihre Daten bleiben vertraulich und werden nur dazu verwendet, Ihnen ein besseres und personalisiertes Werbeerlebnis zu bieten |
+| French (fr) | Vos données resteront confidentielles et seront utilisées uniquement pour vous offrir une expérience publicitaire meilleure et personnalisée |
+| Spanish (es) | Sus datos permanecerán confidenciales y solo se utilizarán para brindarle una experiencia publicitaria mejor y personalizada |
+| Ukrainian (uk) | Ваші дані залишатимуться конфіденційними та використовуватимуться лише для надання вам кращої та персоналізованої реклами |
+| Russian (ru) | Ваши данные останутся конфиденциальными и будут использоваться только для предоставления вам более качественной и персонализированной рекламы |
+| Portuguese (pt) | Seus dados permanecerão confidenciais e serão usados apenas para lhe proporcionar uma experiência publicitária melhor e personalizada |
+| Japanese (ja) | お客様のデータは機密として保持され、より優れたパーソナライズされた広告エクスペリエンスを提供するためにのみ使用されます |
 
 ## Automatic consent flow
 The automatic ask for consent from the user introduced in CAS 3.0. To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
