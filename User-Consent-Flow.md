@@ -39,10 +39,13 @@ Any businesses established are required to comply with GDPR in Europe, CCPA in C
 To display the App Tracking Transparency authorization request for accessing the IDFA, update your `Info.plist` to add the [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription) key with a custom message describing your usage. Below is an example description text:
 ```xml
 <key>NSUserTrackingUsageDescription</key>
-<string>Get ads that are more interesting and support keeping this app free by allowing tracking</string>
+<string>Your data will remain confidential and will only be used to provide you a better and personalised ad experience</string>
 ```
 Some examples include:
-- Your data will be used to provide you a better and personalized ad experience
+- Your data will remain confidential and will only be used to provide you a better and personalised ad experience
+- Your data will be used to provide you a better and personalised ad experience
+- Your data will be used to create a customized experience tailored to your interests
+- Allowing tracking will enable more personalized ads for you
 - We try to show ads for apps and products that will be most interesting to you based on the apps you use
 - This identifier will be used to deliver personalized ads to you
 - This only uses device info for more interesting and relevant ads
