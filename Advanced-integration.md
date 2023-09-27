@@ -30,10 +30,17 @@ After any change to `Podfile`, you need to run a terminal command to apply the c
 pod update
 ```
 
-[//]: # (## Ad Networks in Closed beta)
-[//]: # (Access to the monetization of the following ad networks is closed. )
-[//]: # (These ad networks are being tested and may be available to everyone soon.  )
-[//]: # (If you would like to work with one of these ad networks, please contact your account manager.)
+
+## Closed beta ad SDKs
+```ruby
+  pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
+  pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
+```
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> Access to the monetization of the beta ad sources is closed.  
+> If you would like to monetize by one of these ad sources, please contact your account manager.
+
 ***
 > 🔗 **Done! What’s Next?**  
 >
