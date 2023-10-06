@@ -78,7 +78,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '12.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.3.0'
+$casVersion = '~> 3.3.1'
 ```
 
 > <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
@@ -122,7 +122,7 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [MyTarget] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][mtNotes] |
 | [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][yaNotes] |
 | [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][minNotes] |
-| [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check:  | :ballot_box_with_check: | :heavy_minus_sign: |
+| [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check:  | :heavy_minus_sign: | :heavy_minus_sign: |
 | [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
 | [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
 | [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][alNotes] |
@@ -137,7 +137,7 @@ cd into/your/project/folder
 ```
 Run pod install with repo update:
 ```
-pod install --repo-update
+pod update
 ```
 ### 6. Open XCode Workspace
 Open XCode `.xcworkspace` to use cocoapods in your project.

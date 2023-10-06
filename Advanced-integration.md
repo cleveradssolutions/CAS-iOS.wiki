@@ -1,4 +1,4 @@
-Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made (`Optional` or `Families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `Podfile`: 
+Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made (`Optimal` or `Families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `Podfile`: 
 
 > <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
 > When you are not using a ready-made solution, you must add a `CleverAdsSolutions-Base` dependency.   
@@ -14,16 +14,15 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/AdColony', $casVersion
   pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion
   pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion
-  pod 'CleverAdsSolutions-SDK/Vungle', $casVersion
+  pod 'CleverAdsSolutions-SDK/LiftoffMonetize', $casVersion
   pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
-  pod 'CleverAdsSolutions-SDK/Tapjoy', $casVersion
   pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion
   pod 'CleverAdsSolutions-SDK/IronSource', $casVersion
   pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
   pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
   pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
   pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
-  pod 'CleverAdsSolutions-SDK/DigitalTurbine', $casVersion
+  pod 'CleverAdsSolutions-SDK/DTExchange', $casVersion
 ```
 After any change to `Podfile`, you need to run a terminal command to apply the changes:
 ```
@@ -33,6 +32,7 @@ pod update
 
 ## Closed beta ad SDKs
 ```ruby
+  pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
