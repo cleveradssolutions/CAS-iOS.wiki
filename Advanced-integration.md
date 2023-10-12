@@ -49,6 +49,12 @@ pod update
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
 
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
+
+> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> The Smaato is support Banner ads only.
+
 ***
 > 🔗 **Done! What’s Next?**  
 >
