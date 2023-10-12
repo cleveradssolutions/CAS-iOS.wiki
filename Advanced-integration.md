@@ -1,6 +1,6 @@
 Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made (`Optimal` or `Families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `Podfile`: 
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > When you are not using a ready-made solution, you must add a `CleverAdsSolutions-Base` dependency.   
 > Adapters pod always have a version that matches the CAS Base version for compatibility.
 
@@ -38,7 +38,7 @@ pod update
 ```
 
 ## Closed beta ad SDKs
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
@@ -48,7 +48,7 @@ pod update
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 

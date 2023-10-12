@@ -128,8 +128,8 @@ let networkSDKVersion: String = impression.versionInfo
 let casUnitId: String = impression.identifier
 ```
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
->  `impression.creativeIdentifier` may return nil.
+> [!WARNING]  
+> `impression.creativeIdentifier` may return nil.
 
 A list of all supported networks can be found in `AdNetwork` class. For example:
 ```swift
@@ -145,7 +145,7 @@ let totalImpressions: Int = impression.impressionDepth
 let totalRevenue: Double = impression.lifetimeRevenue
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Progress is saved between sessions until the user clears your app's data.
 
 ## Automatic collect ad revenue

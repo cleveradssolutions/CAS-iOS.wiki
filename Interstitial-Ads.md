@@ -15,7 +15,7 @@ Interstitial ads are full-screen ads that cover the interface of their host app.
 This guide explains how to integrate interstitial ads into an Android app.  
 
 ## Load an ad
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > By default, the **auto-load ads mode is used** and a load method does not need to be called.
 > Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
 
@@ -157,11 +157,11 @@ class AnyViewController: UIViewController, CASCallback {
 ```
 </details>
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
 > `didClosedAd()` in this case will not be executed, since the impression is not considered successful.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
 
 ## Show the ad

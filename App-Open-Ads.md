@@ -90,7 +90,7 @@ An example of a cold start is when a user opens your app for the first time. Wit
 
 The preferred way to use app open ads on cold starts is to use a loading screen to load your game or app assets, and to only show the ad from the loading screen. If your app has completed loading and has sent the user to the main content of your app, do not show the ad.  
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > In order to continue loading app assets while the app open ad is being displayed, always load assets in a background thread.
 
 ## Best practices
@@ -100,7 +100,7 @@ App open ads help you monetize your app's loading screen, when the app first lau
 - If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `didClosedAd()` method.
 
 ***
-> **What’s Next?**  
+> 🔗 **Done! What’s Next?**  
 > 
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)

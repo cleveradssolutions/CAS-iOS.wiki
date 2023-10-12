@@ -21,7 +21,7 @@ Objective-C:
 ## Initialize MediationManager
 In most cases, a `casID` is the same as your application store ID. In a real app, it is important that you use your actual CAS manager ID.  
 
- > <img alt="Danger" src="https://github.com/cleveradssolutions/.github/blob/main/badge/danger.svg"><br>
+> [!IMPORTANT]  
 > Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
 
@@ -105,8 +105,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 ```
 </details>
 
-> <img alt="Issue" src="https://github.com/cleveradssolutions/.github/blob/main/badge/issue.svg"><br>
+> [!IMPORTANT]  
 > Some third party networks require a `window: UIWindow?` property in the `AppDelegate`, even when `SceneDelegate` is used.  Missing the property will cause Fatal Error:  
+
 ```
 Terminating app due to uncaught exception 'NSInvalidArgumentException',  
 reason: '-[MyApp.AppDelegate window]: unrecognized selector sent to instance 0x282efc980'
@@ -157,7 +158,7 @@ The SDK can automatically collects location data if the user allowed the app to 
 ```swift
 CAS.settings.setTrackLocation(enabled:true)
 ```
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Do not use Location just for advertising. Your app should have a valid use case for it as well.
 
 ***

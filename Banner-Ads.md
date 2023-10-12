@@ -53,7 +53,7 @@ adSize = CASSize.getAdaptiveBanner(inWindow: containerWindow)
 adSize = CASSize.getAdaptiveBanner(forMaxWidth: maxWidth)
 ```
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > After changing the screen orientation, you should get the new adaptive ad size using the same method. And pass the size to the view. This will destroy the current ad content and load a new one.
 
 ## Interface Builder
@@ -126,11 +126,11 @@ func bannerAdViewDidRecordClick(_ adView: CASBannerView){
 }
 ```
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Keep in mind that the reference to the `adDelegate` will be weak and may be removed from memory.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
->  Read more about event `bannerAdView(_:willPresent:)` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
+> [!NOTE]  
+> Read more about event `bannerAdView(_:willPresent:)` with [Impression Metadata](Ad-Content-Callback#impression-metadata).
 
 ## Autoload Banner Ad
 A `isAutoloadEnabled` value that determines whether autoloading of ads in the receiver is enabled.  
@@ -148,7 +148,7 @@ You can use load regardless of the `isAutoloadEnabled` value for interrupt ad im
 bannerView.loadNextAd();
 ```
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Calling the `loadNextAd()` method if `isAutoloadEnabled` is active will cause the current ad to be lost and a new ad to start loading.
 
 ## Banner refresh rate
@@ -162,7 +162,7 @@ bannerView.refreshInterval = interval
 bannerView.disableAdRefresh()
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > - Ad requests should not be made when the device screen is turned off.  
 > - The `isAutoloadEnabled` has no effect on refreshing the banner ad.
 

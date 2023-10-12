@@ -17,16 +17,16 @@ In order for CAS and our ad providers to deliver ads that are more relevant to y
 ### 1. Asking user permission to track them or access their device’s advertising identifier
 With iOS 14.5 and later, you need to receive the user’s permission through the AppTrackingTransparency framework in order to track them or access their device’s advertising identifier. 
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > If an app does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
 
 ### 2. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 Any businesses established are required to comply with GDPR in Europe, CCPA in California, LGPD in Brazil, PIPEDA in Canada or risk facing heavy fines.
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Keep in mind that it’s best to contact qualified legal professionals, if you haven’t done so already, to get more information and be well-prepared for compliance.  
 > 
 > Read more about:
@@ -50,7 +50,7 @@ Some examples include:
 - This identifier will be used to deliver personalized ads to you
 - This only uses device info for more interesting and relevant ads
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > Name in Xcode Property List Editor: Privacy - Tracking Usage Description
 
 ### Localizing User Tracking usage description
@@ -88,8 +88,8 @@ builder.withCompletionHandler{ initialConfig in
 ```
 Don't forget to apply the configuration by calling the `builder.create(...)` function.
 
-> <img alt="Danger" src="https://github.com/cleveradssolutions/.github/blob/main/badge/danger.svg"><br>
->  You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
+> [!IMPORTANT]  
+> You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
 
 ### Privacy Policy URL
 One requirement of the consent dialog is to provide the user with a link to the Privacy Policy.  
@@ -100,7 +100,7 @@ builder.withConsentFlow(
         .withPrivacyPolicy("https://url_to_privacy_policy")
 )
 ```
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
 
 ### Overview flow
@@ -161,7 +161,7 @@ To learn how to implement Meta Audience Network’s “Limited Data Use” flag,
 ## Custom Consent Logic
 The following instructions apply if you are using your own or a third-party party consent mechanism. 
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > You must set the privacy options before creating the CAS Manager to disable the automatic CAS consent flow and advertising SDKs are initialized respecting the user's consent.
 
 ## Request App Tracking Transparency framework

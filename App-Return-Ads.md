@@ -34,7 +34,7 @@ class MyController: UIViewController, CASAppReturnDelegate{
 
 You can call `manager.enableAppReturnAds(with: self)` for each `UIViewController`
 
-> <img alt="Warning" src="https://github.com/cleveradssolutions/.github/blob/main/badge/warning.svg"><br>
+> [!WARNING]  
 > Keep in mind that the reference to the `CASAppReturnDelegate` will be weak and may be removed from memory.
 
 ### Disable the ad
@@ -50,7 +50,7 @@ manager.skipNextAppReturnAds()
 ```
 
 ***
-> **What’s Next?**  
+> 🔗 **Done! What’s Next?**  
 > 
 > - Try another ad format:
 >   - [Banner Ads](Banner-Ads)

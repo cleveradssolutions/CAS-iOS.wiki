@@ -49,7 +49,7 @@ Your project requires additional configurations that can be performed automatica
 ruby casconfig.rb CASID
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > In most cases, a CASID is the same as your app store ID.  
 > You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.  
 > 
@@ -81,7 +81,7 @@ use_frameworks! :linkage => :static
 $casVersion = '~> 3.3.1'
 ```
 
-> <img alt="Info" src="https://github.com/cleveradssolutions/.github/blob/main/badge/info.svg"><br>
+> [!NOTE]  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-iOS?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-iOS/subscription)  
 
 ### 3. Add pods to your app's target
