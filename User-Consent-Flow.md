@@ -132,13 +132,6 @@ builder.withConsentFlow(
 )
 ```
 
-If you want to disable only one dialog then use the following constructor:
-```swift
-builder.withConsentFlow(
-    CASConsentFlow(requestGDPR: false, requestATT: false)
-)
-```
-
 ## Manual consent flow
 You can use the `present()` method on the `CASConsentFlow` instance to present the dialog.
 ```swift
