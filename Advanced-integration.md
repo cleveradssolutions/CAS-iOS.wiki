@@ -14,12 +14,12 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/IronSource', $casVersion
   pod 'CleverAdsSolutions-SDK/LiftoffMonetize', $casVersion
   pod 'CleverAdsSolutions-SDK/InMobi', $casVersion
-  pod 'CleverAdsSolutions-SDK/AdColony', $casVersion
   pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion
   pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion
   pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion
-  pod 'CleverAdsSolutions-SDK/DTExchange', $casVersion
   pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
+  pod 'CleverAdsSolutions-SDK/DTExchange', $casVersion
+  pod 'CleverAdsSolutions-SDK/AdColony', $casVersion
 
   # The following ad pods do NOT provide monetization 
   # for Children audience.
@@ -27,6 +27,7 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
   pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
   pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
+  pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
 
   # The following ad pods do NOT provide monitization 
   # in COPPA protected regions
@@ -37,13 +38,15 @@ After any change to `Podfile`, you need to run a terminal command to apply the c
 pod update
 ```
 
+> [!NOTE]  
+>  - The MyTarget is focused only on the CIS region.
+>  - The AdColony will sunset and migrate to DTExchange on January 3, 2024. 
 ## Closed beta ad SDKs
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
-  pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
