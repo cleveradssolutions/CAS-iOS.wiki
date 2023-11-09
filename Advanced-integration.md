@@ -1,8 +1,8 @@
 Advanced integration makes it possible to choose any variations of mediation networks. Feel free not to use ready-made (`Optimal` or `Families`) solutions, and choose which mediated ad networks you want to integrate by copy following `dependencies` to `Podfile`: 
 
 > [!WARNING]  
-> When you are not using a ready-made solution, you must add a `CleverAdsSolutions-Base` dependency.   
-> Adapters pod always have a version that matches the CAS Base version for compatibility.
+> - When you are not using a ready-made solution, you must add a `CleverAdsSolutions-Base` dependency.   
+> - Adapters pod always have a version that matches the CAS Base version for compatibility.
 
 All adapters for supported networks are found in the `CleverAdsSolutions-SDK` pod group, and do not require additional SDK dependencies to be added.
 ```ruby
@@ -29,7 +29,7 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
   pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
 
-  # The following ad pods do NOT provide monitization 
+  # The following ad pods do NOT provide monetization 
   # in COPPA protected regions
   pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
 ```

@@ -34,7 +34,7 @@
 [DigitalTurbine]: https://www.digitalturbine.com
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 [Bigo]: https://www.adsbigo.com
-[bigoNotes]:https://www.bigossp.com/guide/sdk/ios/version
+[bigoNotes]: https://www.bigossp.com/guide/sdk/ios/version
 
 :zap: Prerequisites:
 - Xcode 14.3 or higher
