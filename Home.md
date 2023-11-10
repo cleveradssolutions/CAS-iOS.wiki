@@ -14,13 +14,13 @@
 [kzNotes]: https://github.com/Kidoz-SDK/KIDOZ_iOS_SDK_New_Example
 [SuperAwesome]: https://www.superawesome.com
 [saNotes]: https://github.com/SuperAwesomeLTD/sa-mobile-sdk-ios
-[Vungle]: https://vungle.com
+[LiftoffMonetize]: https://liftoff.io
 [vunNotes]: https://github.com/Vungle/iOS-SDK/blob/master/CHANGELOG.md
 [AppLovin]: https://www.applovin.com
 [alNotes]: https://github.com/AppLovin/AppLovin-MAX-SDK-iOS/releases
 [InMobi]: https://www.inmobi.com
 [imNotes]: https://github.com/InMobi/sdk-sample-code-ios/blob/master/CHANGELOG.md
-[Meta AN]: https://www.facebook.com/business/marketing/audience-network
+[AudienceNetwork]: https://www.facebook.com/business/marketing/audience-network
 [metaNotes]: https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/changelog
 [MyTarget]: https://target.my.com
 [mtNotes]: https://target.my.com/help/partners/mob/ioshistory/en
@@ -31,7 +31,7 @@
 [yaNotes]: https://github.com/yandexmobile/yandex-ads-sdk-ios/blob/master/changelog/mobileads/CHANGELOG.md
 [Chartboost]: https://www.chartboost.com
 [cbNotes]: https://answers.chartboost.com/en-us/child_article/ios-ios-swift
-[DigitalTurbine]: https://www.digitalturbine.com
+[DTEchange]: https://www.digitalturbine.com
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 [Bigo]: https://www.adsbigo.com
 [bigoNotes]: https://www.bigossp.com/guide/sdk/ios/version
@@ -44,9 +44,10 @@
 
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script. Just download the script and run the command.  Repeat the script before every update of the application to make sure you are using up-to-date configurations.
-1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.2.5/casconfig.rb) 
-2. Place the script in the directory with the app `.xcodeproj` file
-3. Open the terminal window and run command:
+1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.4.1/casconfig.rb)  
+  > Script version 1.1 dated November 10, 2023
+3. Place the script in the directory with the app `.xcodeproj` file
+4. Open the terminal window and run command:
 ```
 ruby casconfig.rb CASID
 ```
@@ -113,25 +114,25 @@ pod 'CleverAdsSolutions-Base', $casVersion
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
 
-| Network | Banner | Interstitial | Rewarded | Optimal | Families  | Notes |
-|:-------:|:------:|:------------:|:--------:|:-------:|:---------:|:-----:|
-| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
-| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
-| [IronSource] | :heavy_minus_sign: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
-| [Vungle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
-| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
-| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][yaNotes] |
-| [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][minNotes] |
-| [Pangle] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check:  | :heavy_minus_sign: | :heavy_minus_sign: |
-| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
-| [DigitalTurbine] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
-| [AppLovin] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
-| [Meta AN] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][metaNotes] |
-| [Kidoz] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
-| [SuperAwesome] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
-| [MyTarget] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
-| [Bigo] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bigoNotes] |
-| [AdColony] | :ballot_box_with_check: | :ballot_box_with_check: | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][acNotes] |
+| Network | Optimal | Families | Notes |
+|:-------:|:-------:|:---------:|:-----:|
+| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
+| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
+| [IronSource] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
+| [LiftoffMonetize] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
+| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
+| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][yaNotes] |
+| [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][minNotes] |
+| [Pangle] | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
+| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
+| [DTEchange] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
+| [AppLovin] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
+| [AudienceNetwork] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][metaNotes] |
+| [Kidoz] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
+| [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
+| [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
+| [Bigo] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bigoNotes] |
+| [AdColony] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][acNotes] |
 
 ### 5. Install pods to project
 Open the terminal window and run:
