@@ -8,8 +8,6 @@
 [unNotes]: https://github.com/Unity-Technologies/unity-ads-ios/releases
 [IronSource]: https://www.ironsrc.com
 [isNotes]: https://developers.ironsrc.com/ironsource-mobile/ios/sdk-change-log/
-[AdColony]: https://www.adcolony.com
-[acNotes]: https://github.com/AdColony/AdColony-iOS-SDK/blob/master/CHANGELOG.md
 [Kidoz]: https://kidoz.net
 [kzNotes]: https://github.com/Kidoz-SDK/KIDOZ_iOS_SDK_New_Example
 [SuperAwesome]: https://www.superawesome.com
@@ -35,6 +33,8 @@
 [dtNotes]: https://developer.fyber.com/hc/en-us/articles/360010922578-Marketplace-iOS-Changelog
 [Bigo]: https://www.adsbigo.com
 [bigoNotes]: https://www.bigossp.com/guide/sdk/ios/version
+[BidMachine]: https://bidmachine.io
+[bmNotes]: https://docs.bidmachine.io/docs/ios-changelog
 
 :zap: Prerequisites:
 - Xcode 14.3 or higher
@@ -81,7 +81,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.4.2'
+$casVersion = '~> 3.5.0'
 ```
 
 > [!NOTE]  
@@ -127,12 +127,12 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
 | [DTEchange] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
 | [AppLovin] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
-| [AudienceNetwork] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][metaNotes] |
+| [AudienceNetwork] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][metaNotes] |
+| [Bigo] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][bigoNotes] |
 | [Kidoz] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
 | [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
 | [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
-| [Bigo] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bigoNotes] |
-| [AdColony] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][acNotes] |
+| [BidMachine] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bmNotes] |
 
 ### 5. Install pods to project
 Open the terminal window and run:

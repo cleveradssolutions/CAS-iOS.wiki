@@ -19,7 +19,6 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion
   pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
   pod 'CleverAdsSolutions-SDK/DTExchange', $casVersion
-  pod 'CleverAdsSolutions-SDK/AdColony', $casVersion
 
   # The following ad pods do NOT provide monetization 
   # for Children audience.
@@ -40,13 +39,13 @@ pod update
 
 > [!NOTE]  
 >  - The MyTarget is focused only on the CIS region.
->  - The AdColony will sunset and migrate to DTExchange on January 3, 2024. 
 ## Closed beta ad SDKs
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
+  pod 'CleverAdsSolutions-SDK/BidMachine', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
