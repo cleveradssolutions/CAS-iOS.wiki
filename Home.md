@@ -132,7 +132,6 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [Kidoz] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
 | [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
 | [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
-| [BidMachine] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][bmNotes] |
 
 ### 5. Install pods to project
 Open the terminal window and run:
