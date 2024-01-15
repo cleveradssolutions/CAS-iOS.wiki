@@ -1,7 +1,3 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize SDK](Initialize-CAS).
-***
-
 ## Targeting options
 
 You can now easily tailor the way you serve your ads to fit a specific audience!  
