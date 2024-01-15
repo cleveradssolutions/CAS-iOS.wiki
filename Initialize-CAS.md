@@ -138,32 +138,10 @@ To programmatically retrieve the SDK version number at runtime, CAS provides the
 String sdkVersion = CAS.getSDKVersion();
 ```
 
-## Targeting options
-You can now easily tailor the way you serve your ads to fit a specific audience!  
-You’ll need to inform our servers of the users’ details so the SDK will know to serve ads according to the segment the user belongs to.  
-Set user age. Limitation: 1-99 and 0 is 'unknown'
-```swift
-CAS.targetingOptions.setAge(12)
-```
-Set user gender.
-```swift
-CAS.targetingOptions.setGender(CASTargetingOptions.Gender.male)
-```
-Set the user's current location. Location data is not used to CAS; however, it may be used by third party ad networks.
-```swift
-CAS.targetingOptions.setLocation(latitude: userLatitude, longitude: userLongitude)
-```
-
-The SDK can automatically collects location data if the user allowed the app to track the location.  Disabled by default. 
-```swift
-CAS.settings.setTrackLocation(enabled:true)
-```
-> [!WARNING]  
-> Do not use Location just for advertising. Your app should have a valid use case for it as well.
-
 ***
 >  🔗 **Done! What’s Next?**  
 > 
+>  - Explore and configure [Targeting options](Targeting-options)
 >  - Follow the instructions below to Test the integration:
 >    - [Enabling test ads](Enabling-test-ads)
 >    - [Verify Integration](Verify-Integration)
