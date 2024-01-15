@@ -46,8 +46,8 @@
 Your project requires additional configurations that can be performed automatically by a special script. Just download the script and run the command.  Repeat the script before every update of the application to make sure you are using up-to-date configurations.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.4.1/casconfig.rb)  
   > Script version 1.1 dated November 10, 2023
-3. Place the script in the directory with the app `.xcodeproj` file
-4. Open the terminal window and run command:
+2. Place the script in the directory with the app `.xcodeproj` file
+3. Open the terminal window and run command:
 ```
 ruby casconfig.rb CASID
 ```
