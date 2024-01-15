@@ -11,6 +11,7 @@
 - [Initialize Manager](Initialize-CAS)
 - [Privacy Regulations](Privacy-Regulations)
 - [User Consent Flow](User-Consent-Flow)
+- [Targeting Options](Targeting-options)
 - Ad Units
   - [Banner Ad](Banner-Ads)
   - [Interstitial Ad](Interstitial-Ads)
