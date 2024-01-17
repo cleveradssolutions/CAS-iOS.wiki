@@ -204,7 +204,7 @@ CAS.settings.setMuteAdSounds(to: false)
 ## Allow Interstitial ads
 Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
 Interstitial Ads does not require to watch the video to the end, but the `CASCallback.didCompletedAd()` event will be invoked in any case.  
-Disabled by default.
+Enabled by default.
 <details open><summary>Swift</summary>
 
 ```swift
