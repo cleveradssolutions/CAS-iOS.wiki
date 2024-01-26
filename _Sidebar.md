@@ -4,8 +4,10 @@
 - [Cross Promotion](Cross-promotion) 
 - Additional mediation steps
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+- [Enabling test ads](Enabling-test-ads)
+- [Verify Integration](Verify-Integration)
 - [AppStore data disclosure](AppStore-data-disclosure )
-- [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
+- [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
 ## Implementation
 - [Initialize Manager](Initialize-CAS)
@@ -21,7 +23,3 @@
 - [Impression Level Data](Impression-Level-Data)
 - [Global settings](Global-Settings)
 - [Configuring Last Page Ad](Enable-Last-Page-Ad)
-
-## Test Your Integration
-- [Enabling test ads](Enabling-test-ads)
-- [Verify Integration](Verify-Integration)
