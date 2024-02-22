@@ -38,18 +38,20 @@ pod update
 ```
 
 > [!NOTE]  
->  - The MyTarget is focused only on the CIS region.
+>  - The MyTarget is focused on the CIS region only.
 ## Closed beta ad SDKs
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
+  pod 'CleverAdsSolutions-SDK/Madex', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
 ```
 
 > [!NOTE]  
+> - The Madex is focused on the CIS region only.
 > - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 
