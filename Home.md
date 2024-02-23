@@ -36,12 +36,10 @@
 [BidMachine]: https://bidmachine.io
 [bmNotes]: https://docs.bidmachine.io/docs/ios-changelog
 
-:zap: Prerequisites:
-- Xcode 14.3 or higher
-- Target iOS 13.0 or higher
-
-***
-
+| Prerequisites             |       |
+| ------------------------- | ----- |
+| iOS Minimum version       | 13+   |
+| XCode                     | 14.3+ |
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script. Just download the script and run the command.  Repeat the script before every update of the application to make sure you are using up-to-date configurations.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.4.1/casconfig.rb)  
