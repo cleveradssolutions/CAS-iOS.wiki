@@ -2,6 +2,26 @@
 > Make sure you have correctly [Initialize SDK](Initialize-CAS). 
 
 ***
+## Debug log mode
+The enabled Debug Mode will display a lot of useful information for debugging about the states of the sdk with tag CAS.   
+Disabled by default. Disabling Debug Mode may improve application performance.  
+
+<details open><summary>Swift</summary>
+
+```swift
+CAS.settings.setDebugMode(true)
+```
+</details>
+
+<details><summary>Objective-C</summary>
+
+```objc
+[[CAS settings] setDebugMode:YES];
+```
+</details>
+
+> [!NOTE]  
+>  If you have discovered the problem in the work of the SDK, please provide us with a description of the problem along with the full log of your device.
 
 ## Trial ad-free interval
 

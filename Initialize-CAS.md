@@ -144,5 +144,4 @@ String sdkVersion = CAS.getSDKVersion();
 >  - Explore and configure [Targeting options](Targeting-options)
 >  - Follow the instructions below to Test the integration:
 >    - [Enabling test ads](Enabling-test-ads)
->    - [Verify Integration](Verify-Integration)
 >  - Learn about [Privacy Regulations](Privacy-Regulations)

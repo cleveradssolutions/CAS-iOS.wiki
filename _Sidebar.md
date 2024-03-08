@@ -4,13 +4,12 @@
 - [Cross Promotion](Cross-promotion) 
 - Additional mediation steps
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
-- [Enabling test ads](Enabling-test-ads)
-- [Verify Integration](Verify-Integration)
 - [AppStore data disclosure](AppStore-data-disclosure )
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
 ## Implementation
 - [Initialize Manager](Initialize-CAS)
+- [Test ads](Enabling-test-ads)
 - [Privacy Regulations](Privacy-Regulations)
 - [User Consent Flow](User-Consent-Flow)
 - [Targeting Options](Targeting-options)

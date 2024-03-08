@@ -1,8 +1,11 @@
 The latest free ad page for your own promotion.  
 This ad page will be displayed when there is no paid ad to show or internet availability.  
-**Attention!** Impressions and clicks of this ad page will not be billed.  
+
+> [!IMPORTANT]  
+> Impressions and clicks on this ad page don't make money.  
+
 By default, this page will not be displayed while the ad content is NIL.  
-The Last Page Ad Content will be shown as a Banner and Interstitial ads.
+The Last Page Ad Content will be shown as a Banner, Interstitial and Rewarded ads.
 
 ```swift
 manager.lastPageAdContent = CASLastPageAdContent(
@@ -29,11 +32,3 @@ self.manager.lastPageAdContent =
 
 > [!NOTE]  
 > `CASLastPageAdContent.destinationURL` is not visible in the ad and should always have a non-empty URL.
-
-Interstitial ad example:  
-
-<img src="https://user-images.githubusercontent.com/22005013/119349526-ebb47f80-bca6-11eb-9253-8e733d01206a.jpg" alt="drawing" width="400"/>
-
-Banner ad example:  
-
-<img src="https://user-images.githubusercontent.com/22005013/119348732-eefb3b80-bca5-11eb-8ba9-59fdb8523158.jpg" alt="drawing" width="350"/>
