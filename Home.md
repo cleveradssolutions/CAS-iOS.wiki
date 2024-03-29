@@ -36,10 +36,10 @@
 [BidMachine]: https://bidmachine.io
 [bmNotes]: https://docs.bidmachine.io/docs/ios-changelog
 
-| Prerequisites             |       |
-| ------------------------- | ----- |
-| iOS Minimum version       | 13+   |
-| XCode                     | 14.3+ |
+| Prerequisites       |       |
+| ------------------- | ----- |
+| iOS Minimum version | 13+   |
+| XCode               | 15.1+ |
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script. Just download the script and run the command.  Repeat the script before every update of the application to make sure you are using up-to-date configurations.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.4.1/casconfig.rb)  
@@ -79,7 +79,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.5.6'
+$casVersion = '~> 3.6.0'
 ```
 
 > [!NOTE]  
