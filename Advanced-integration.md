@@ -45,6 +45,7 @@ pod update
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
+  pod 'CleverAdsSolutions-SDK/StartIO', $casVersion
   pod 'CleverAdsSolutions-SDK/Madex', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
   pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
