@@ -1,4 +1,4 @@
-- [Create the App Open Ad](#create-the-app-open-ad)
+- [Create an instance](#create-an-instance)
 - [Load an ad](#load-an-ad)
 - [Handle fullscreen callback events](#handle-fullscreen-callback-events)
 - [Check the ad availability](#check-the-ad-availability)
@@ -13,7 +13,6 @@ This guide is intended for publishers integrating app open ads using the CAS iOS
 App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.  
 
 App open ads automatically show a small branding area so users know they're in your app.  
-More details are described in the [Google Mobile Ads manual](https://developers.google.com/admob/ios/app-open-ads).
 
 Pros compared to Interstitial ads:
 - Much faster ad loading.
@@ -22,7 +21,7 @@ Pros compared to Interstitial ads:
 Cons:
 - Only Google Ads (Admob) is supported.
 
-## Create the App Open Ad
+## Create an instance
 You can use one of the following static methods to create App Open Ads:
 - A `managerId` is a unique ID number assigned to each of your ad placements when they're created in CAS. If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.
 ```java
@@ -33,18 +32,17 @@ appOpenAd = CASAppOpen.create(managerId:managerId)
 appOpenAd = CASAppOpen.create(manager:manager)
 ```  
 
-## Load the ad
+## Load an ad
 To load an App Open ad, call the `CASAppOpen` object's `loadAd()` method. This method accepts parameter:
-- `UIInterfaceOrientation orientation` The orientation that the ad will be presented in.
 - `CASAppOpenAdCompletionHandler completionHandler` An object that handles events for loading an app open ad.
 ```swift
-appOpenAd.loadAd(orientation: .portrait) { ad, error in
-            if let error = error {
-                // Called when an app open ad has failed to load.
-                return
-            }
-            // Called when an app open ad has loaded.
-        }
+appOpenAd.loadAd { ad, error in
+    if let error = error {
+        // Called when an app open ad has failed to load.
+        return
+    }
+    // Called when an app open ad has loaded.
+}
 ```
 
 ## Handle fullscreen callback events
