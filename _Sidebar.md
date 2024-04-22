@@ -1,7 +1,6 @@
 ## Integration
 - [Project Setup](Home)
 - [Advanced integration](Advanced-integration)
-- [Cross Promotion](Cross-promotion) 
 - Additional mediation steps
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
 - [AppStore data disclosure](AppStore-data-disclosure )
@@ -21,4 +20,3 @@
   - [App Open Ad](App-Open-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global settings](Global-Settings)
-- [Configuring Last Page Ad](Enable-Last-Page-Ad)

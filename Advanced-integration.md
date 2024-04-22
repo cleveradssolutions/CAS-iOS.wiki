@@ -56,6 +56,16 @@ pod update
 > - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 
+## Cross-promotion
+Cross promotion is an app marketing strategy in which app developers promote one of their titles on another one of their titles. Cross promoting is especially effective for developers with large portfolios of games as a means to move users across titles and use the opportunity to scale each of their apps. This is most commonly used by hyper-casual publishers who have relatively low retention, and use cross promotion to keep users within their app portfolio.
+
+```groovy
+  pod 'CleverAdsSolutions-SDK/CrossPromo', $casVersion
+```
+
+> [!NOTE]  
+> Contact our account manager if you are interested in cross-promotion.
+
 ***
 > 🔗 **Done! What’s Next?**  
 >

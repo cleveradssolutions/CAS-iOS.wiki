@@ -62,7 +62,7 @@ Check the additional features of the script by running the command:
 ruby casconfig.rb --help
 ```
 
-### Manually configure project
+#### Configure project without the script
 Instead of using a script, you can manually complete [additional steps to configure your project](Manually-configure-project).
 
 ## Integration frameworks
@@ -79,7 +79,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$casVersion = '~> 3.6.1'
+$casVersion = '~> 3.7.0'
 ```
 
 > [!NOTE]  
