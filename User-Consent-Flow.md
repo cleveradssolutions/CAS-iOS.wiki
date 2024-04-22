@@ -1,11 +1,12 @@
 > :zap: Before you start  
 > Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
+- [Overview flow](#overview-flow)
 - [Add User Tracking usage description](#add-user-tracking-usage-description)
 - [Automatic consent flow](#automatic-consent-flow)
-  - [Overview flow](#overview-flow)
-  - [Disable flow](#disable-flow)
 - [Manual consent flow](#manual-consent-flow)
+- [Privacy options button](#privacy-options-button)
+- [Debug geography](#debug-geography)
 - [Custom Consent Logic](#custom-consent-logic)
   - [Request App Tracking Transparency framework](#request-app-tracking-transparency-framework)
   - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
@@ -19,16 +20,7 @@ In order for CAS and our ad providers to deliver ads that are more relevant to y
 > [!WARNING]  
 > If you integrate your own CMP flow, make sure the flow completes before you initialize the CAS SDK.
 
-### 1. Asking user permission to track them or access their device’s advertising identifier
-With iOS 14.5 and later, you need to receive the user’s permission through the AppTrackingTransparency framework in order to track them or access their device’s advertising identifier. 
-
-> [!WARNING]  
-> If an app does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
-
-> [!NOTE]  
-> Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
-
-### 2. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
+### 1. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 Any businesses established are required to comply with GDPR in Europe, CCPA in California, LGPD in Brazil, PIPEDA in Canada or risk facing heavy fines.
 
 > [!NOTE]  
@@ -39,6 +31,12 @@ Any businesses established are required to comply with GDPR in Europe, CCPA in C
 > - CCPA - [The California Consumer Privacy Act](https://theccpa.org)
 > - LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
 > - PIPEDA - [The _Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
+
+### 1. Asking user permission to track them or access their device’s advertising identifier
+With iOS 14.5 and later, you need to receive the user’s permission through the `AppTrackingTransparency` framework in order to track them or access their device’s advertising identifier.  Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
+
+> [!WARNING]  
+> If an app does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
 
 ## Add User Tracking usage description
 To display the App Tracking Transparency authorization request for accessing the IDFA, update your `Info.plist` to add the [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription) key with a custom message describing your usage. Below is an example description text:
@@ -74,7 +72,7 @@ The table below gives you a variety of localizations that you can use at your di
 | Japanese (ja) | お客様のデータは機密として保持され、より優れたパーソナライズされた広告エクスペリエンスを提供するためにのみ使用されます |
 
 ## Automatic consent flow
-The automatic ask for consent from the user introduced in CAS 3.0. To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
+To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
 
 The user will see the consent flow when your app create CAS Manager. When the user completes the flow, the SDK calls your initialization-completion handler.
 ```swift
@@ -85,12 +83,17 @@ builder.withCompletionHandler{ initialConfig in
     // App transparency tracking authorization can be checked via
     // let status = ATTrackingManager.trackingAuthorizationStatus
     
-    // Consent status can be checked via
-    // let consent = CAS.settings.getUserConsent()
-
     // Initialize other 3rd-party SDKs
 } 
 ```
+
+CAS consent flow is enabled by default. You can disable the consent flow by creating CAS Manager `withConsentFlow()`:
+```swift
+builder.withConsentFlow(
+    CASConsentFlow(isEnabled: false)
+)
+```
+
 Don't forget to apply the configuration by calling the `builder.create(...)` function.
 
 > [!IMPORTANT]  
@@ -100,6 +103,10 @@ Don't forget to apply the configuration by calling the `builder.create(...)` fun
 
 <img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
 
+#### Users will not see the Consent dialog if at least one of following is true
+- Users located in regions that are not covered by information protection
+- Users who are subject to COPPA restrictions.
+
 #### Users will not see the ATT request if at least one of the following is true
 - Users using iOS versions below 14.5
 - Users who have indicated that they do not allow apps to ask to track them, by setting *Settings > Privacy, Allow Apps to Request to Track*
@@ -107,33 +114,65 @@ Don't forget to apply the configuration by calling the `builder.create(...)` fun
 - Users who have already answered so far
 - The app does not have a usage tracking description in **Info.plist** under `NSUserTrackingUsageDescription` key
 
-#### Users will not see the Consent dialog if at least one of following is true
-- Users located in regions that are not covered by information protection
-- Users who are subject to COPPA restrictions.
-- Users who have seen the Google User Messaging Platform form.
-- Users for whom consent is defined in the `CAS.settings.setUserConsent()`
-
-### Disable flow
-CAS consent flow is enabled by default. You can disable the consent flow by creating CAS Manager `withConsentFlow()`:
-```swift
-builder.withConsentFlow(
-    CASConsentFlow(isEnabled: false)
-)
-```
-
 ## Manual consent flow
-To display the consent dialog at any time separately from the initialization of advertising using the following method.
+Call `presentIfRequired()` on the `CASConsentFlow` class. If the consent is required, the SDK loads a form and immediately presents it . 
+The `withCompletionHandler` is called after the form is dismissed. If consent is not required, the `withCompletionHandler` is called immediately.
 ```swift
 CASConsentFlow()
-    .withCompletionHandler {
-         if CAS.settings.userConsent == CASConsentStatus.accepted {
-            // any actions here
+    .withCompletionHandler { status in
+         if status == CASConsentFlowStatus.obtained {
+            // User consent obtained.
         }
      }
     .withViewControllerToPresent(controller)
-    .present()
+    .presentIfRequired()
 ```
-If you need to perform any actions after the user has made a choice the dialog, place that logic in the `CompletionHandler`.  
+
+
+| ConsentFlow.Status | Description                                                        |
+| ------------------ | ------------------------------------------------------------------ |
+| obtained           | User consent obtained. Personalized vs non-personalized undefined. |
+| notRequired        | User consent not required.                                         |
+| unavailable        | User consent unavailable.                                          |
+| internalError      | There was an internal error.                                       |
+| networkError       | There was an error loading data from the network                   |
+| flowStillShowing   | There was an error with another form is still being displayed      |
+
+> [!WARNING]  
+> The cache consent status on your app or a previously saved consent string, could lead to a [TCF 3.3](https://support.google.com/admanager/answer/9999955) error if consent is expired.
+
+## Privacy options button
+Some consent forms require the user to modify their consent at any time. Adhere to the following steps to implement a privacy options button if required.
+1. Implement a UI element, such as a button in your app's settings page, that can trigger a privacy options form.
+2. When a user interacts with your UI element, call `present()` to show the form so the user can update their privacy options at any time.
+```csharp
+func showPrivacyOptionsForm() {
+    CASConsentFlow()
+        .withCompletionHandler { status in
+             if status == CASConsentFlowStatus.obtained {
+                // User consent obtained.
+            }
+         }
+        .withViewControllerToPresent(controller)
+        .present()
+}
+```
+
+## Debug geography
+The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the `WithDebugGeography` option. 
+```swift
+CASConsentFlow()
+    .withDebugGeography(ConsentFlow.DebugGeography.EEA)
+#if DEBUG
+    .withForceTesting(true)
+#endif
+    .presentIfRequired();
+```
+
+> [!NOTE]  
+> Note that debug geography only work if:
+> - Active test device defined in `CAS.settings.setTestDevice(ids:)`.
+> - `withForceTesting` value is true.
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.  

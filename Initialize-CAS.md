@@ -46,7 +46,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // List Ad formats used in app
             .withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
             // Set Test ads or live ads
-            .withTestAdMode(isTestBuild) 
+             #if DEBUG
+            .withTestAdMode(true) 
+             #endif
             .withCompletionHandler({ initialConfig in
                 if let error = initialConfig.error {
                    print("CAS Initialization failed: \(error)")
