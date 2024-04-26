@@ -69,12 +69,14 @@ Instead of using a script, you can manually complete [additional steps to config
 Follow these steps to integrate CleverAdsSolutions with Сocoapods.  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. See the CocoaPods Guide on [Getting Started](http://guides.cocoapods.org/using/getting-started.html) and [Using CocoaPods](http://guides.cocoapods.org/using/using-cocoapods.html) for more information.
 
 ### 1. Open Podfile
-The Podfile is a specification that describes the dependencies of the targets of one or more Xcode projects. The file should simply be named `Podfile`.
+The `Podfile` is a specification that describes the dependencies of the targets of one or more Xcode projects. The file should simply be named `Podfile`.
 
-### 2. Add podfile header
-Add the following lines to the beginning of podfile: 
+> [!TIP]  
+> CocoaPods provides a `pod init` command to create a Podfile with smart defaults. You should use it.
+
+### 2. Add Podfile header
 ```ruby
-source 'https://cdn.cocoapods.org/'
+source 'https://github.com/CocoaPods/Specs.git'
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
@@ -131,7 +133,13 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 | [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
 | [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
 
-### 5. Install pods to project
+### 5. Check project’s build settings
+1) Open Xcode `<Project>.xcodeproj`
+2) Go to the Build Settings section for the app target
+3) Find the `OTHER_LDFLAGS` property, if customized. 
+4) Make sure the `$(inherited)` flag is at the beginning of the list.
+
+### 6. Install pods to the project
 Open the terminal window and run:
 ```
 cd into/your/project/folder
@@ -140,8 +148,15 @@ Run pod install with repo update:
 ```
 pod update
 ```
-### 6. Open XCode Workspace
-Open XCode `.xcworkspace` to use cocoapods in your project.
+
+Make sure that after `Pod installation complete` in the terminal, there are no issues that need to be fixed. Repeat the installation after resolving issues.
+
+> [!NOTE]  
+> Read more about [Cocoapods troubleshooting](https://guides.cocoapods.org/using/troubleshooting.html#using-the-cocoapods-project).
+
+### 7. Open XCode Workspace
+Open the XCode workspace `<Project>.xcworkspace`, not the Xcode project, to use cocoapods in your project.
+
 
 ***
 > 🔗 **Done! What’s Next?**  
