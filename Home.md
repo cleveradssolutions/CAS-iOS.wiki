@@ -155,7 +155,10 @@ Make sure that after `Pod installation complete` in the terminal, there are no i
 > Read more about [Cocoapods troubleshooting](https://guides.cocoapods.org/using/troubleshooting.html#using-the-cocoapods-project).
 
 ### 7. Open XCode Workspace
-Open the XCode workspace `<Project>.xcworkspace`, not the Xcode project, to use cocoapods in your project.
+Make sure to always open the Xcode workspace instead of the project file when building your project:
+```
+open <Project>.xcworkspace
+```
 
 
 ***
