@@ -1,1 +1,1 @@
-[Android SDK](https://github.com/cleveradssolutions/CAS-Android) | iOS SDK | [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt) | [CAS.ai](https://cas.ai) | support@cleveradssolutions.com
+[Android SDK](https://github.com/cleveradssolutions/CAS-Android) | [iOS SDK](https://github.com/cleveradssolutions/CAS-iOS) | [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt) | [CAS.ai](https://cas.ai) | support@cas.ai

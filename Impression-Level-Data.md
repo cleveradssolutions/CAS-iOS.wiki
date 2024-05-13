@@ -149,9 +149,21 @@ let totalRevenue: Double = impression.lifetimeRevenue
 > Progress is saved between sessions until the user clears your app's data.
 
 ## Automatic collect ad revenue
-The CleverAdsSolution SDK have feature to automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. Optionally, the alternative event name can be `CAS_Impression`.  
+The CAS SDK have features to automatically collect ad revenue to Google Analytics and Tenjin Analytics. Contact your account manager for details of enabling automatic events.
+#### Google Analytics
+If you haven't already, make sure to complete the following tasks:
+1. Set up your project and app as described in [Get Started with Analytics](https://firebase.google.com/docs/analytics/get-started).
+2. Make sure that you've [linked your Firebase project to a Google Analytics account.](https://support.google.com/firebase/answer/9289399#linkga)
+3. Ensure that you've included in your app the CAS SDK 3.5.0+.
 
-⭐ Contact support for details of enabling automatic logs the events to Google Analytics from your CAS application.
+To measure ad revenue, CAS SDK log [`ad_impression` events](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) whenever your user sees an advertisement in your app. These events contain details such as the ad platform, source, currency, and value. Optionally, the alternative event name can be `CAS_Impression`.  
+
+#### Tenjin
+If you haven't already, make sure to complete the following tasks:
+1. Set up your project and app as described in [Get Started with Analytics](https://docs.tenjin.com/docs/android-sdk#basic-integration).
+2. Make sure that you've [initialize tenjin session](https://docs.tenjin.com/docs/android-sdk#app-initialization).
+3. Ensure that you've included in your app the CAS SDK 3.7.2+.
+
 
 ## Custom collect ad revenue
 The following code shows an implementation example for log `AD_IMPRESSION` event to Google Analytics.
