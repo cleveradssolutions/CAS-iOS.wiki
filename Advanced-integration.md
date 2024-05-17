@@ -25,7 +25,6 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion
   pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
   pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
-  pod 'CleverAdsSolutions-SDK/MyTarget', $casVersion
   pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
 
   # The following ad pods do NOT provide monetization 
@@ -37,8 +36,6 @@ After any change to `Podfile`, you need to run a terminal command to apply the c
 pod update
 ```
 
-> [!NOTE]  
->  - The MyTarget is focused on the CIS region only.
 ## Closed beta ad SDKs
 > [!WARNING]  
 > Access to the monetization of the beta ad sources is closed.  

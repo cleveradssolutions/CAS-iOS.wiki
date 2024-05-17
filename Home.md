@@ -114,24 +114,23 @@ pod 'CleverAdsSolutions-Base', $casVersion
 
 In the following table, you can see all the ad networks supported by Clever Ads Solutions. And a list of partners that are included in the Optimal and Families Ads solutions.  
 
-| Network | Optimal | Families | Notes |
-|:-------:|:-------:|:---------:|:-----:|
-| [Google Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][amNotes] |
-| [Unity Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][unNotes] |
-| [IronSource] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][isNotes] |
-| [LiftoffMonetize] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes] |
-| [InMobi] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][imNotes] |
-| [Yandex Ads] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][yaNotes] |
-| [Mintegral] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][minNotes] |
-| [Pangle] | :ballot_box_with_check: | :heavy_minus_sign: | :heavy_minus_sign: |
-| [Chartboost] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][cbNotes] |
-| [DTEchange] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][dtNotes] |
-| [AppLovin] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][alNotes] |
-| [AudienceNetwork] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][metaNotes] |
-| [Bigo] | :ballot_box_with_check: | :heavy_minus_sign: | [Notes][bigoNotes] |
-| [Kidoz] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][kzNotes] |
-| [SuperAwesome] | :heavy_minus_sign: | :ballot_box_with_check: | [Notes][saNotes] |
-| [MyTarget] | :heavy_minus_sign: | :heavy_minus_sign: | [Notes][mtNotes] |
+|      Network      |         Optimal         |        Families         |       Notes        |
+| :---------------: | :---------------------: | :---------------------: | :----------------: |
+|   [Google Ads]    | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][amNotes]  |
+|    [Unity Ads]    | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][unNotes]  |
+|   [IronSource]    | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][isNotes]  |
+| [LiftoffMonetize] | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][vunNotes]  |
+|     [InMobi]      | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][imNotes]  |
+|   [Yandex Ads]    | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][yaNotes]  |
+|    [Mintegral]    | :ballot_box_with_check: | :ballot_box_with_check: | [Notes][minNotes]  |
+|     [Pangle]      | :ballot_box_with_check: |   :heavy_minus_sign:    | :heavy_minus_sign: |
+|   [Chartboost]    | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][cbNotes]  |
+|    [DTEchange]    | :ballot_box_with_check: | :ballot_box_with_check: |  [Notes][dtNotes]  |
+|    [AppLovin]     | :ballot_box_with_check: |   :heavy_minus_sign:    |  [Notes][alNotes]  |
+| [AudienceNetwork] | :ballot_box_with_check: |   :heavy_minus_sign:    | [Notes][metaNotes] |
+|      [Bigo]       | :ballot_box_with_check: |   :heavy_minus_sign:    | [Notes][bigoNotes] |
+|      [Kidoz]      |   :heavy_minus_sign:    | :ballot_box_with_check: |  [Notes][kzNotes]  |
+|  [SuperAwesome]   |   :heavy_minus_sign:    | :ballot_box_with_check: |  [Notes][saNotes]  |
 
 ### 5. Check project’s build settings
 1) Open Xcode `<Project>.xcodeproj`
