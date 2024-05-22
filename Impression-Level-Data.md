@@ -16,7 +16,8 @@ CleverAdsSolutions enables you to access detailed information for each impressio
 
 Each ad format has a callback to receive an `AdImpression` about the current impression.  
 The code below demonstrates how to handle impression events for Interstitial ad and Banner ad:
-<details open><summary>Swift</summary>
+<details open>
+<summary>Swift</summary>
 
 ```swift
 class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
@@ -54,6 +55,7 @@ class AnyViewController: UIViewController, CASPaidCallback, CASBannerDelegate {
     }
 }
 ```
+
 </details>
 
 <details><summary>Objective-C</summary>
@@ -153,15 +155,15 @@ The CAS SDK have features to automatically collect ad revenue to Google Analytic
 #### Google Analytics
 If you haven't already, make sure to complete the following tasks:
 1. Set up your project and app as described in [Get Started with Analytics](https://firebase.google.com/docs/analytics/get-started).
-2. Make sure that you've [linked your Firebase project to a Google Analytics account.](https://support.google.com/firebase/answer/9289399#linkga)
+2. Make sure that you've linked your Firebase project to a Google Analytics account.
 3. Ensure that you've included in your app the CAS SDK 3.5.0+.
 
 To measure ad revenue, CAS SDK log [`ad_impression` events](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) whenever your user sees an advertisement in your app. These events contain details such as the ad platform, source, currency, and value. Optionally, the alternative event name can be `CAS_Impression`.  
 
 #### Tenjin
 If you haven't already, make sure to complete the following tasks:
-1. Set up your project and app as described in [Get Started with Analytics](https://docs.tenjin.com/docs/android-sdk#basic-integration).
-2. Make sure that you've [initialize tenjin session](https://docs.tenjin.com/docs/android-sdk#app-initialization).
+1. Set up your project and app as described in [Get Started with Analytics](https://docs.tenjin.com/docs/ios-sdk#sdk-integration).
+2. Make sure that you've initialize Tenjin session.
 3. Ensure that you've included in your app the CAS SDK 3.7.2+.
 
 
