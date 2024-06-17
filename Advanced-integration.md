@@ -21,15 +21,15 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/DTExchange', $casVersion
 
   # The following ad pods do NOT provide monetization 
+  # in COPPA protected regions
+  pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
+
+  # The following ad pods do NOT provide monetization 
   # for Children audience.
   pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion
   pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
   pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
   pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
-
-  # The following ad pods do NOT provide monetization 
-  # in COPPA protected regions
-  pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
 ```
 After any change to `Podfile`, you need to run a terminal command to apply the changes:
 ```
@@ -42,6 +42,9 @@ pod update
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
+  pod 'CleverAdsSolutions-SDK/CASExchange', $casVersion
+  pod 'CleverAdsSolutions-SDK/Ogury', $casVersion
+  pod 'CleverAdsSolutions-SDK/LoopMe', $casVersion
   pod 'CleverAdsSolutions-SDK/StartIO', $casVersion
   pod 'CleverAdsSolutions-SDK/Madex', $casVersion
   pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
