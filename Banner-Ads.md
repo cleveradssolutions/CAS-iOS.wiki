@@ -39,11 +39,13 @@ adSize = CASSize.banner
 ### Adaptive Banners
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
 To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
-- The height of adaptive banners cannot be less than 50 points and more than 250 points.  
-- The width of adaptive banners cannot be less than 300 points.  
-- The adaptive banners use fixed aspect ratios instead of fixed heights.
 
-Use the appropriate static methods on the ad size class, such as `CASSize.getAdaptiveBanner` to get an adaptive `CASSize` object.
+When implementing adaptive banners in your app, keep the following points in mind:
+- The adaptive banner sizes are designed to work best when using the full available width. In most cases, this will be the full width of the screen of the device in use. Be sure to take into account applicable safe areas.
+- The height is never larger than the lesser of 15% of the device's height or 90 density independent pixels and never smaller than 50 density independent pixels.
+- The width cannot be less than 300 density independent pixels.  
+
+Use the appropriate static methods on the ad size class to get an adaptive `CASSize` object.
 ```swift
 // Get adaptive size in container view group:
 adSize = CASSize.getAdaptiveBanner(inContainer: containerView)
