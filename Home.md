@@ -17,10 +17,10 @@
 [DTExchange]: https://www.digitalturbine.com
 [Bigo]: https://www.adsbigo.com
 
-| Prerequisites       |       |
-| ------------------- | ----- |
-| iOS Minimum version | 13+   |
-| XCode               | 15.1+ |
+| Prerequisites |       |
+| ------------- | ----- |
+| Target iOS    | 13+   |
+| XCode         | 15.1+ |
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.5.6/casconfig.rb)  
@@ -61,22 +61,24 @@ The script automatically performs the following integration steps:
 > [!NOTE]  
 > Repeat the script before every update of the application to make sure you are using up-to-date configurations.
 
-> [!TIP]  
-> Instead of using the `casconfig.rb` script, you can manually complete [additional steps to configure your project](Manually-configure-project). (Not recomended)
-
 Check the additional features of the script by running the command:
 ```
 ruby casconfig.rb --help
 ```
 The source code for the script can be found in the repository [here](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20XCodeConfig).
 
-## Integration frameworks
-Follow these steps to integrate CleverAdsSolutions with CocoaPods.  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. See the CocoaPods Guide on [Getting Started](http://guides.cocoapods.org/using/getting-started.html) and [Using CocoaPods](http://guides.cocoapods.org/using/using-cocoapods.html) for more information.
+> [!TIP]  
+> Instead of using the `casconfig.rb` script, you can manually complete [additional steps to configure your project](Manually-configure-project). (Not recomended)
+
+## Import the CAS framework
+Follow these steps to integrate CAS.AI framework with [CocoaPods](http://guides.cocoapods.org/using/getting-started.html).  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. 
+
+The CAS framework are not yet available on Swift Package Manager.
 
 For projects where you cannot use CocoaPods during Xcode build, you need to manually collect all frameworks from the CAS Pods dependencies and add them to the project. Our script, which can be found in the repository [here](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20PodFrameworks), will assist you with this process.
 
 ### 1. Open Podfile
-The `Podfile` is a specification that describes the dependencies of the targets of one or more Xcode projects. You could use a `pod init` command to create the `Podfile` with smart defaults.  it.
+The `Podfile` is a specification that describes the dependencies of the targets of one or more Xcode projects. You could use a `pod init` command to create the `Podfile` with smart defaults.
 
 ### 2. Add Podfile header
 ```ruby
