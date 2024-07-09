@@ -6,30 +6,30 @@ Advanced integration makes it possible to choose any variations of mediation net
 
 All adapters for supported networks are found in the `CleverAdsSolutions-SDK` pod group, and do not require additional SDK dependencies to be added.
 ```ruby
-  pod 'CleverAdsSolutions-Base', $casVersion
+  pod 'CleverAdsSolutions-Base', $cas_version
   
   # The following ad pods are available for monetization to everyone
-  pod 'CleverAdsSolutions-SDK/GoogleAds', $casVersion
-  pod 'CleverAdsSolutions-SDK/UnityAds', $casVersion
-  pod 'CleverAdsSolutions-SDK/IronSource', $casVersion
-  pod 'CleverAdsSolutions-SDK/LiftoffMonetize', $casVersion
-  pod 'CleverAdsSolutions-SDK/InMobi', $casVersion
-  pod 'CleverAdsSolutions-SDK/Kidoz', $casVersion
-  pod 'CleverAdsSolutions-SDK/SuperAwesome', $casVersion
-  pod 'CleverAdsSolutions-SDK/Mintegral', $casVersion
-  pod 'CleverAdsSolutions-SDK/Chartboost', $casVersion
-  pod 'CleverAdsSolutions-SDK/DTExchange', $casVersion
+  pod 'CleverAdsSolutions-SDK/GoogleAds', $cas_version
+  pod 'CleverAdsSolutions-SDK/UnityAds', $cas_version
+  pod 'CleverAdsSolutions-SDK/IronSource', $cas_version
+  pod 'CleverAdsSolutions-SDK/LiftoffMonetize', $cas_version
+  pod 'CleverAdsSolutions-SDK/InMobi', $cas_version
+  pod 'CleverAdsSolutions-SDK/Kidoz', $cas_version
+  pod 'CleverAdsSolutions-SDK/SuperAwesome', $cas_version
+  pod 'CleverAdsSolutions-SDK/Mintegral', $cas_version
+  pod 'CleverAdsSolutions-SDK/Chartboost', $cas_version
+  pod 'CleverAdsSolutions-SDK/DTExchange', $cas_version
 
   # The following ad pods do NOT provide monetization 
   # in COPPA protected regions
-  pod 'CleverAdsSolutions-SDK/YandexAds', $casVersion
+  pod 'CleverAdsSolutions-SDK/YandexAds', $cas_version
 
   # The following ad pods do NOT provide monetization 
   # for Children audience.
-  pod 'CleverAdsSolutions-SDK/AppLovin', $casVersion
-  pod 'CleverAdsSolutions-SDK/Pangle', $casVersion
-  pod 'CleverAdsSolutions-SDK/AudienceNetwork', $casVersion
-  pod 'CleverAdsSolutions-SDK/Bigo', $casVersion
+  pod 'CleverAdsSolutions-SDK/AppLovin', $cas_version
+  pod 'CleverAdsSolutions-SDK/Pangle', $cas_version
+  pod 'CleverAdsSolutions-SDK/AudienceNetwork', $cas_version
+  pod 'CleverAdsSolutions-SDK/Bigo', $cas_version
 ```
 After any change to `Podfile`, you need to run a terminal command to apply the changes:
 ```
@@ -42,13 +42,13 @@ pod update
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
-  pod 'CleverAdsSolutions-SDK/CASExchange', $casVersion
-  pod 'CleverAdsSolutions-SDK/Ogury', $casVersion
-  pod 'CleverAdsSolutions-SDK/LoopMe', $casVersion
-  pod 'CleverAdsSolutions-SDK/StartIO', $casVersion
-  pod 'CleverAdsSolutions-SDK/Madex', $casVersion
-  pod 'CleverAdsSolutions-SDK/HyprMX', $casVersion
-  pod 'CleverAdsSolutions-SDK/Smaato', $casVersion
+  pod 'CleverAdsSolutions-SDK/CASExchange', $cas_version
+  pod 'CleverAdsSolutions-SDK/Ogury', $cas_version
+  pod 'CleverAdsSolutions-SDK/LoopMe', $cas_version
+  pod 'CleverAdsSolutions-SDK/StartIO', $cas_version
+  pod 'CleverAdsSolutions-SDK/Madex', $cas_version
+  pod 'CleverAdsSolutions-SDK/HyprMX', $cas_version
+  pod 'CleverAdsSolutions-SDK/Smaato', $cas_version
 ```
 
 > [!NOTE]  
@@ -60,7 +60,7 @@ pod update
 Cross promotion is an app marketing strategy in which app developers promote one of their titles on another one of their titles. Cross promoting is especially effective for developers with large portfolios of games as a means to move users across titles and use the opportunity to scale each of their apps. This is most commonly used by hyper-casual publishers who have relatively low retention, and use cross promotion to keep users within their app portfolio.
 
 ```groovy
-  pod 'CleverAdsSolutions-SDK/CrossPromo', $casVersion
+  pod 'CleverAdsSolutions-SDK/CrossPromo', $cas_version
 ```
 
 > [!NOTE]  
