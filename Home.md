@@ -20,7 +20,7 @@
 | Prerequisites |       |
 | ------------- | ----- |
 | Target iOS    | 13+   |
-| XCode         | 15.1+ |
+| XCode         | 15.3+ |
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.5.6/casconfig.rb)  
@@ -87,7 +87,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$cas_version = '~> 3.8.1'
+$cas_version = '~> 3.9.0'
 ```
 
 Make sure there are no other `use_frameworks!` line declarations in the Podfile.
