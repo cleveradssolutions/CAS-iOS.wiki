@@ -17,10 +17,10 @@
 [DTExchange]: https://www.digitalturbine.com
 [Bigo]: https://www.adsbigo.com
 
-| Prerequisites |       |
-| ------------- | ----- |
-| Target iOS    | 13+   |
-| XCode         | 15.3+ |
+| Prerequisites      |       |
+| ------------------ | ----- |
+| Target Minimum iOS | 13.0  |
+| XCode              | 15.3+ |
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.5.6/casconfig.rb)  
@@ -87,7 +87,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$cas_version = '~> 3.9.0'
+$cas_version = '~> 3.9.1'
 ```
 
 Make sure there are no other `use_frameworks!` line declarations in the Podfile.
@@ -113,7 +113,7 @@ If you already know what to expect from ad networks and are ready to select the 
 Add one of the following lines of the standard Clever Ads Solution to your apps's target in `Podfile`.
 #### An Optimal Ads Solution
 Contains a number of stable ads networks that are recommended for use in most applications:  
-[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo].  
+[Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo], CASExchange.  
 ```ruby
 pod 'CleverAdsSolutions-SDK/Optimal', $cas_version
 ```
