@@ -21,20 +21,24 @@ All adapters for supported networks are found in the `CleverAdsSolutions-SDK` po
   pod 'CleverAdsSolutions-SDK/DTExchange', $cas_version
 
   # The following ad pods do NOT provide monetization 
-  # in COPPA protected regions
-  pod 'CleverAdsSolutions-SDK/YandexAds', $cas_version
-
-  # The following ad pods do NOT provide monetization 
   # for Children audience.
   pod 'CleverAdsSolutions-SDK/AppLovin', $cas_version
+  pod 'CleverAdsSolutions-SDK/YandexAds', $cas_version
   pod 'CleverAdsSolutions-SDK/Pangle', $cas_version
   pod 'CleverAdsSolutions-SDK/AudienceNetwork', $cas_version
   pod 'CleverAdsSolutions-SDK/Bigo', $cas_version
+  pod 'CleverAdsSolutions-SDK/CASExchange', $cas_version
+  pod 'CleverAdsSolutions-SDK/StartIO', $cas_version
+  pod 'CleverAdsSolutions-SDK/HyprMX', $cas_version
 ```
 After any change to `Podfile`, you need to run a terminal command to apply the changes:
 ```
 pod update
 ```
+
+> [!NOTE]  
+> - The Yandex Ads do NOT provide monetization in COPPA protected regions.
+> - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
 
 ## Closed beta ad SDKs
 > [!WARNING]  
@@ -42,18 +46,14 @@ pod update
 > If you would like to monetize by one of these ad sources, please contact your account manager.
 
 ```ruby
-  pod 'CleverAdsSolutions-SDK/CASExchange', $cas_version
   pod 'CleverAdsSolutions-SDK/Ogury', $cas_version
   pod 'CleverAdsSolutions-SDK/LoopMe', $cas_version
-  pod 'CleverAdsSolutions-SDK/StartIO', $cas_version
   pod 'CleverAdsSolutions-SDK/Madex', $cas_version
-  pod 'CleverAdsSolutions-SDK/HyprMX', $cas_version
   pod 'CleverAdsSolutions-SDK/Smaato', $cas_version
 ```
 
 > [!NOTE]  
 > - The Madex is focused on the CIS region only.
-> - The HyprMX is focused on the USA and Canada regions only and your apps must be approved for monetization.
 > - The Smaato is support Banner ads only.
 
 ## Cross-promotion
