@@ -24,7 +24,20 @@ FBAdSettings.setDataProcessingOptions([])
 ```
 To enable LDU for users and specify user geography, call `setDataProcessingOptions` in a form like this:
 ```swift
-FBAdSettings.setDataProcessingOptions(["LDU"], country: 1, state: 1000)
+FBAdSettings.setDataProcessingOptions(["LDU"])
+```
+
+You can determine whether the user has consented to Meta or not with Additional Consent from CMP. To do so, use code like the following:
+```swift
+let metaConsent = CAS.settings.getAdditionalConsent(providerId: 89);
+if (metaConsent == CASConsentStatus.accepted) {
+    FBAdSettings.setDataProcessingOptions([])
+} else if (metaConsent == CASConsentStatus.denied) {
+    FBAdSettings.setDataProcessingOptions(["LDU"])
+} else {
+    // AC String is not available on disk. 
+    // Please check for consent status after the user completes the CMP flow.
+}
 ```
 
 ***
