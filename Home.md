@@ -87,7 +87,7 @@ source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 
 platform :ios, '13.0'
 use_frameworks! :linkage => :static
-$cas_version = '~> 3.9.8'
+$cas_version = '~> 3.9.9'
 ```
 
 Make sure there are no other `use_frameworks!` line declarations in the Podfile.
