@@ -20,7 +20,7 @@
 | Prerequisites      |       |
 | ------------------ | ----- |
 | Target Minimum iOS | 13.0  |
-| XCode              | 15.3+ |
+| XCode              | 16.1+ |
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script.
 1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.5.6/casconfig.rb)  
