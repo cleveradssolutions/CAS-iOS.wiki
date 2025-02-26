@@ -13,16 +13,28 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Show ad with null Activity**: The `present(from: UIViewController?)` method for screen ads no longer requires an `UIViewController`, but it is still recommended to pass an `UIViewController` when possible. The CAS SDK will attempt to determine the last created `UIViewController` of your app.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `CASManagerBuilder.withUserID()` has been deprecated.
 
+### RC 3
+- Improved performance of loading multiple ads simultaneously.
+- Fixed crash from `[FIRApp appWasConfiguredTwice:usingOptions:]`.
+- Fixed Google UMP for iOS App on Mac.
+- Fixed `CASChoicesView` size for Native Ads.
+- Renamed `adInfo: AdContentInfo?` property to `contentInfo: AdContentInfo?` for each ad format.
+- Renamed properties in the `CASBannerView` to be consistent with other ad formats:
+  - `adDelegate` to `delegate`
+  - `isAdReady` to `isAdLoaded`
+  - `loadNextAd` to `loadAd`
+- Added new adapter for Prado Ads. Contact our manager if you want to try a new ad network. To integrate, you need to include the adapter to build: `pod 'CleverAdsSolutions-SDK/Prado'`
+- Added support Native Ad and AppOpen Ad from Bigo Ads, Pangle, Mintegral, LiftoffMonetize.
+- Update Ads SDK versions: GoogleAds 12.0.0, IronSource 8.7.0.0, Chartboost 9.8.1, AudienceNetwork 6.17.0, Mintegral 7.7.7, YandexAds 7.10.1, Pangle 6.5.0.8, Ogury 5.0.2
 
 ### RC 2
-
 - Added automatic initialization of the Tenjin SDK when you provide the API key in the CAS SDK initialization parameters. The CAS SDK will handle the `connect()`, `optIn()`, or `optOut()` functions calls for Tenjin SDK. ` .withMediationExtras("tenjin_key", TENJIN_SDK_KEY)`
 - Added new adapter for YSO Network. Contact our manager if you want to try a new ad network `pod 'CleverAdsSolutions-SDK/YsoNetwork'`.
 - Removed LoopMe adapter support.
 
 
 ## Integration
-Follow the [Project setup page](Home) but use version `4.0.1-rc2`.
+Follow the [Project setup page](Home) but use version `4.0.1-rc3`.
 
 ## CAS ID
 This identifier is typically the application iTunes ID, which helps uniquely identify the ad content
@@ -103,7 +115,7 @@ class AppController: UIViewController, CASImpressionDelegate {
 Each ad format has an `weak var impressionDelegate: CASImpressionDelegate` property within the ad object for registering a delegate.
 
 ### AdContentInfo (new)
-The deprecated `CASImpression` has been replaced by the new `AdContentInfo` data structure, which contains information about the loaded/displayed ad. You can access `AdContentInfo` using `CASImpressionDelegate` or `var adInfo: AdContentInfo?` property.
+The deprecated `CASImpression` has been replaced by the new `AdContentInfo` data structure, which contains information about the loaded/displayed ad. You can access `AdContentInfo` using `CASImpressionDelegate` or `var coneInfo: AdContentInfo?` property.
 
 | Name               | Type         | Description                                                                                                                                                             |
 | ------------------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,13 +129,16 @@ The deprecated `CASImpression` has been replaced by the new `AdContentInfo` data
 | `impressionDepth`  | `Int`        | Gets the total number of impressions across all ad formats for the current user, across all sessions.                                                                   |
 | `revenueTotal`     | `Double`     | Gets the accumulated value of user ad revenue in USD from all ad format impressions.                                                                                    |
 
+## Native Ad (new)
+Read more about new [Native Ad format implementation](Native-Ads).
+
 ## CASScreenContentDelegate (new)
 A delegate for handling events related to screen ad content.   
 Each screen ad format has an `weak var delegate: CASScreenContentDelegate` property within the ad object for registering a delegate.
 ```swift
 class AppController: UIViewController, CASScreenContentDelegate {
 
-    func screenAdDidLoadContent(_ ad: AdContentInfo) {
+    func screenAdDidLoadContent(_ ad: any CASScreenContent) {
         // Called when the ad content has been successfully loaded.
     }
 
@@ -135,15 +150,15 @@ class AppController: UIViewController, CASScreenContentDelegate {
         // Called when the ad content fails to present.
     }
     
-    func screenAdDidPresentContent(_ ad: AdContentInfo) {
+    func screenAdDidPresentContent(_ ad: any CASScreenContent) {
         // Called when the ad content is successfully shown.  
     }
 
-    func screenAdDidClickContent(_ ad: AdContentInfo) {
+    func screenAdDidClickContent(_ ad: any CASScreenContent) {
         // Called when the ad content is clicked by the user. 
     }
 
-    func screenAdDidDismissContent(_ ad: AdContentInfo) {
+    func screenAdDidDismissContent(_ ad: any CASScreenContent) {
         // Called when the ad content is dismissed. 
     }
 }
@@ -262,7 +277,7 @@ func isRewardedAdLoaded() -> Bool {
 }
 
 func presentRewardedAd() {
-    rewardedAd.present(from: self, userDidEarnRewardHandler: { adInfo in
+    rewardedAd.present(from: self, userDidEarnRewardHandler: { info in
         // Called when a user earns a reward from the ad.
     })
 }
@@ -271,4 +286,4 @@ func presentRewardedAd() {
 ## AdError
 - The `AdError.description` provides more detailed error information. There can be multiple detailed messages for a single error code. 
 - All error code constants moved from `AdError` to `AdErrorCode`.
-- New errors have been added: `AdErrorCode.timeout` and `AdErrorCode.notInitialized`.
+- New errors have been added: `AdErrorCode.timeout`, `AdErrorCode.reject` and `AdErrorCode.notInitialized`.
