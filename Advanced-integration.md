@@ -47,7 +47,6 @@ pod update
 
 ```ruby
   pod 'CleverAdsSolutions-SDK/Ogury', $cas_version
-  pod 'CleverAdsSolutions-SDK/LoopMe', $cas_version
   pod 'CleverAdsSolutions-SDK/Madex', $cas_version
   pod 'CleverAdsSolutions-SDK/Smaato', $cas_version
 ```
