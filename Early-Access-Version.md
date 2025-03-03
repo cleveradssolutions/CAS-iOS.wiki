@@ -13,6 +13,15 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Show ad with null Activity**: The `present(from: UIViewController?)` method for screen ads no longer requires an `UIViewController`, but it is still recommended to pass an `UIViewController` when possible. The CAS SDK will attempt to determine the last created `UIViewController` of your app.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `CASManagerBuilder.withUserID()` has been deprecated.
 
+
+### RC 4
+- Fixed auto-collection of IRLD to Firebase.
+- Fixed a rare issue blocking interstitial loading due to the rewarded extra fill feature.
+- Fixed some minor errors in the mediation logic.
+
+
+<details><summary>Early beta versions</summary>
+
 ### RC 3
 - Improved performance of loading multiple ads simultaneously.
 - Fixed crash from `[FIRApp appWasConfiguredTwice:usingOptions:]`.
@@ -33,8 +42,10 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - Removed LoopMe adapter support.
 
 
+</details>
+
 ## Integration
-Follow the [Project setup page](Home) but use version `4.0.1-rc3`.
+Follow the [Project setup page](Home) but use version `4.0.1-rc4`.
 
 ## CAS ID
 This identifier is typically the application iTunes ID, which helps uniquely identify the ad content
