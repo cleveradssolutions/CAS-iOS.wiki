@@ -13,14 +13,24 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 - **Show ad with null Activity**: The `present(from: UIViewController?)` method for screen ads no longer requires an `UIViewController`, but it is still recommended to pass an `UIViewController` when possible. The CAS SDK will attempt to determine the last created `UIViewController` of your app.
 - **User ID Specification:** The `CAS.targetingOptions.userId` property is now available for specifying the User ID. The previous method using `CASManagerBuilder.withUserID()` has been deprecated.
 
+### RC 5
+- Fixed an issue where screen ads could not be displayed with the "Ad already displayed" error due to a load call occurring during ad display.
+- Fixed an issue where `CASMediaView` in `UIStackView` could have a size of `0`.
+- Fixed a Native Ad content reuse issue from LiftoffMonetize.
+- Fixed a rare issue where the load ad call for bidding ad content was lost.
+- Improved screen ad content checks for `show()`. 
+- Added a Native Ads template for fullscreen sizes where (width > 350 && height > 500) or (width >= 500 && height > 350).
+- Added a Native Ads support for CASExchange.
+- Added support GPP HDR for Bid Requests.
+- Update SDK: Google Ads (12.2.0), Pangle (6.5.0.9), Bigo Ads (4.7.0), Fyber (8.3.6), HyprMX (6.4.2), InMobi (10.8.2), Unity Ads (4.14.0), Vungle (7.4.5), Yandex Ads (7.11.1), YSO Network (1.1.31)
+
+
+<details><summary>Early beta versions</summary>
 
 ### RC 4
 - Fixed auto-collection of IRLD to Firebase.
 - Fixed a rare issue blocking interstitial loading due to the rewarded extra fill feature.
 - Fixed some minor errors in the mediation logic.
-
-
-<details><summary>Early beta versions</summary>
 
 ### RC 3
 - Improved performance of loading multiple ads simultaneously.
@@ -45,7 +55,7 @@ CAS 4.0 introduces several enhancements to streamline management and improve the
 </details>
 
 ## Integration
-Follow the [Project setup page](Home) but use version `4.0.1-rc4`.
+Follow the [Project setup page](Home) but use version `4.0.1-rc5`.
 
 ## CAS ID
 This identifier is typically the application iTunes ID, which helps uniquely identify the ad content
