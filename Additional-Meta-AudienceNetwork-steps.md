@@ -1,6 +1,3 @@
-> :zap: Before you start  
-> Make sure you have correctly [update app Info.plist](Update-app-Info.plist).
-***
 
 ## iOS Advertising Tracking Enabled for Audience Network
 Implement the [setAdvertiserTrackingEnabled](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/advertising-tracking-enabled) flag, irrespective of the use of mediation, to inform Facebook whether to use the data to deliver personalized ads.  
@@ -39,8 +36,3 @@ if (metaConsent == CASConsentStatus.accepted) {
     // Please check for consent status after the user completes the CMP flow.
 }
 ```
-
-***
-> 🔗 **Done! What’s Next?**  
-> 
-> - Read about [Advanced integration](Advanced-integration) to add more ad networks.

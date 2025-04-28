@@ -1,23 +1,29 @@
-## Integration
-- [Project Setup](Home)
-- [Advanced integration](Advanced-integration)
+
+
+- [Integration](Home) 
+  - [Mediated Networks](Mediated-Networks)
+  - [Manual setup](Manually-configure-project)
+- [Initialization](Initialize-CAS)
+  - [Privacy Regulations](Privacy-Regulations)  
+  - [User Consent Flow](User-Consent-Flow)
+  - [Test ads](Enabling-test-ads)
 - Additional mediation steps
-  - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+  - [Meta Audience Network](Additional-Meta-AudienceNetwork-steps)
 - [AppStore data disclosure](AppStore-data-disclosure )
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)🔗
 
-## Implementation
-- [Initialize Manager](Initialize-CAS)
-- [Test ads](Enabling-test-ads)
-- [Privacy Regulations](Privacy-Regulations)
-- [User Consent Flow](User-Consent-Flow)
+### Ad formats
+- [App Open Ad](App-Open-Ads)
+- [Banner Ad](Banner-Ads)
+- [Interstitial Ad](Interstitial-Ads)
+- [Rewarded Ad](Rewarded-Ads)
+- Native Ad
+  - [Load Native Ad](Load-Native-Ads)
+  - [Display Native Ad](Display-Native-Ad)
+  - [Native Ad assets](Native-Ad-assets)
+
+### Advanced topics
 - [Targeting Options](Targeting-options)
-- Ad Units
-  - [Banner Ad](Banner-Ads)
-  - [Interstitial Ad](Interstitial-Ads)
-  - [Rewarded Ad](Rewarded-Ads)
-  - [App Return Ad](App-Return-Ads)
-  - [App Open Ad](App-Open-Ads)
+- [Ad errors](Ad-errors)
 - [Impression Level Data](Impression-Level-Data)
-- [Global settings](Global-Settings)
 - [Reporting API](https://github.com/cleveradssolutions/CAS-API-Documentation)🔗

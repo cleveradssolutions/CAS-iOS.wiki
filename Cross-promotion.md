@@ -1,1 +1,1 @@
-Page migrated to [Advanced integration](Advanced-integration)
+Page migrated to [Advanced integration](Advanced-integration.md)

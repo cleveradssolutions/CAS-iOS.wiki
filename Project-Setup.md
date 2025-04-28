@@ -1,1 +1,0 @@
-Migrated to new [Project-Setup](Home) page

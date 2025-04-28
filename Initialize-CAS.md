@@ -1,138 +1,112 @@
-> :zap: Before you start  
-> Make sure you have correctly [Project setup](Home).
+To begin, create a string constant with your `CAS_ID`. This constant will be needed when creating each ad format instance.
 
-- [Import framework to scripts](#import-framework-to-scripts)
-- [Create MediationManager](#initialize-mediationmanager)
-- [Ads processing](#ads-processing)
-- [Retrieve the Version Number](#retrieve-the-version-number)
-- [Targeting options](#targeting-options)
-***
+<details>
+<summary>What is CAS ID?</summary>
 
-## Import framework to scripts
-Swift:
+In most cases, a CASID is the same as your app store ID.  
+You can find an app store ID in the URL of your app’s Apple App Store URL. For example, the URL is `apps.apple.com/us/app/id123456789` then app store ID is `123456789`.  
+ 
+If you haven't created an CAS account and registered an app yet, now's a great time to do so at https://cas.ai  
+If you just want to experiment or test the SDK, you can skip the configuration your project.
+
+</details>
+
 ```swift
 import CleverAdsSolutions
-```
-Objective-C:
-```objc
-@import CleverAdsSolutions;
-```
 
-## Initialize MediationManager
-In most cases, a `casID` is the same as your application store ID. In a real app, it is important that you use your actual CAS manager ID.  
-
-> [!IMPORTANT]  
-> Do not initialize mediated advertising SDKs (CAS does that for you).  
-> Not following this step will result in noticeable integration issues.
-
-<details open><summary>Swift</summary>
-
-```swift
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
-/* Class body ... */
-
-    var window: UIWindow?
+class AppDelegate: UIResponder, UIApplicationDelegate { 
+    static let casID: String = "123456789"
+    
+    var window: UIWindow? // required for some mediated ads frameworks
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Configure CAS.settings before initialize
-        // Configure CAS.targetingOptions before initialize
-        let manager = getAdManager()
+    
+        initializeCAS()
         return true
     }
-    
-    func getAdManager() -> CASMediationManager {
-        return CAS.buildManager()
-            // List Ad formats used in app
-            .withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
-            // Set Test ads or live ads
-             #if DEBUG
-            .withTestAdMode(true) 
-             #endif
-            .withCompletionHandler({ initialConfig in
-                if let error = initialConfig.error {
-                   print("CAS Initialization failed: \(error)")
-                } else {
-                   print("CAS Initialization completed")
-                }
-                let userCountryISO2: String? = initialConfig.countryCode
-                let protectionApplied: Bool = initialConfig.isConsentRequired
-                let manager: CASMediationManager = initialConfig.manager
-            })
-            // Set your CAS ID
-            .create(withCasId: casID)
-    }
+    ...
 }
 
-@available(iOS 13.0, *)
+
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   var window: UIWindow?
   ...
 }
 ```
-</details>
 
-<details><summary>Objective-C</summary>
-
+For Objective-C use import module:
 ```objc
-@interface AppDelegate : UIResponder <UIApplicationDelegate>
-@property (strong, nonatomic) UIWindow *window;
-@end
-
-@implementation AppDelegate
-/* Class body ... */
-
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Configure [CAS settings] before initialize
-    // Configure [CAS targetingOptions] before initialize
-    CASMediationManager* manager = [self getAdManager];
-    return YES;
-}
-
-- (CASMediationManager *)getAdManager{
-    CASManagerBuilder* builder = [CAS buildManager];
-    // List Ad formats used in app
-    [builder withAdFlags:CASTypeFlagsBanner | CASTypeFlagsInterstitial | CASTypeFlagsRewarded];
-    [builder withTestAdMode:isTestBuild];
-    [builder withCompletionHandler:^(CASInitialConfig *config) {
-        if (config.error) {
-            NSLog(@"CAS Initialization failed: %@", config.error);
-        } else {
-            NSLog(@"CAS Initialization completed");
-        }
-    }];
-    return [builder createWithCasId:casID];
-}
-@end
+@import CleverAdsSolutions;
 ```
-</details>
+
+You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
+
+```swift
+func initializeCAS() {
+    let builder = CAS.buildManager()
+    builder.withCompletionHandler { config in
+        // The CAS SDK initializes if the error is `nil`
+        let error: String? = config.error
+        let userCountryISO2: String? = config.countryCode
+        
+        // True if the user is protected by GDPR or other regulations
+        let protectionApplied: Bool = config.isConsentRequired
+        
+        // The user completes the consent flow
+        let consentStatus = config.consentFlowStatus
+        let trackingAuthorized: Bool = config.isATTrackingAuthorized
+    }
+        
+    builder.create(withCasId: casID)
+}
+```
+
+The `withCompletionHandler` may be called with an error. In this case, the SDK will attempt to reinitialize and the listener will be called again until the error is resolved.
 
 > [!IMPORTANT]  
-> Some third party networks require a `window: UIWindow?` property in the `AppDelegate`, even when `SceneDelegate` is used.  Missing the property will cause Fatal Error:  
+> Do not initialize mediated advertising SDKs (CAS does that for you).  
+> Not following this step will result in noticeable integration issues.
 
-```
-Terminating app due to uncaught exception 'NSInvalidArgumentException',  
-reason: '-[MyApp.AppDelegate window]: unrecognized selector sent to instance 0x282efc980'
-```
+### Automatic user consent flow
+To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
 
-## Ads processing
-CAS have functionality to limit the processing of specific `CASType`.  
-This can be useful when you need to improve application performance by turning off unused formats.  
-Or if you have determined that the user will no longer need to be shown ads, for example after purchase.  
-List the `CASType` that will be used in your application:
+The user will see the consent flow when your app initialize CAS SDK. When the user completes the flow, the SDK calls your initialization-completion handler.
+
+CAS consent flow is enabled by default. You can disable the consent flow by add disabled  `CASConsentFlow` to `withConsentFlow()`:
 ```swift
-.withAdTypes(CASType.banner, CASType.interstitial, CASType.rewarded)
+builder.withConsentFlow(
+    CASConsentFlow(isEnabled: false)
+)
 ```
 
-🌟 Your choice helps us configuring mediation in the most effective way for you, depending on the chosen ad formats.  
+Make sure to apply all configurations before calling `builder.build()`.
 
-Also, the state can be changed after initialization using the following methods:
+You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
+
+> [!NOTE]  
+> Read more about "Privacy options button" and "Debug geography" on [CAS User Consent Flow page](User-Consent-Flow)
+
+### Always test with test ads
+When building and testing your apps, make sure you use test ads rather than live, production ads. Failure to do so can lead to suspension of your account.
+
+By default, CAS initializes mediation in live mode. To enable test ad mode, you should manually call `initializeCAS()` with the following option:
 ```swift
-manager.setEnabled(true, type: CASType.Interstitial)
+#if DEBUG
+builder.withTestAdMode(true)
+#endif
 ```
-- If processing is inactive then all calls to the selected ad type will fail with error `CASError.managerIsDisabled`.
-- The state will not be saved between sessions.
-- ⚠️ Turning off the processing leads to the complete destruction of the ready ads from memory. And reactivation after destruction requires a new load of ads to memory.
+
+For more information about how the CAS.AI SDK's test ads work, see [Enable test ads](Enabling-test-ads)
+
+### Legacy support MediationManager
+We are not removing support for managing ads using `CASMediationManager` at this time, but we recommend migrating to the new `CASInterstitial` and `CASRewarded` components whenever possible.
+
+To continue using `MediationManager`, you still need to specify the ad formats you want to work with, just as before.  
+```swift
+builder.withAdTypes(CASType.interstitial, CASType.rewarded)
+```
+If your app no longer uses `CASMediationManager` for Interstitial and Rewarded formats, simply do not define any formats during initialization.
 
 ## Retrieve the Version Number
 To programmatically retrieve the SDK version number at runtime, CAS provides the following method:
@@ -140,10 +114,18 @@ To programmatically retrieve the SDK version number at runtime, CAS provides the
 String sdkVersion = CAS.getSDKVersion();
 ```
 
+## (Optional) Trial ad-free interval
+Set the time interval during which users can enjoy an ad-free experience while retaining access
+to Rewarded Ads and App Open Ads formats. This interval is defined from the moment of the initial
+app installation, in seconds. Within this interval, users enjoy privileged access to the
+application's features without intrusive advertisements.
+
+```swift
+let secondsIn7Days = 604800
+CAS.settings.trialAdFreeInterval = secondsIn7Days
+```
+
+
 ***
->  🔗 **Done! What’s Next?**  
-> 
->  - Explore and configure [Targeting options](Targeting-options)
->  - Follow the instructions below to Test the integration:
->    - [Enabling test ads](Enabling-test-ads)
->  - Learn about [Privacy Regulations](Privacy-Regulations)
+> 🔗 **Next**  
+>  [Privacy Regulations](Privacy-Regulations)

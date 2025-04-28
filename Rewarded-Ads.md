@@ -1,232 +1,139 @@
-> :zap: Before you start  
-> Make sure you have correctly [configure user consent flow](User-Consent-Flow).
-
-- [Load an ad](#load-an-ad)
-- [Check the ad availability](#check-the-ad-availability)
-- [Ad Callback](#ad-callback)
-- [Show the ad](#show-the-ad)
-- [Muted Ad sounds](#muted-ad-sounds)
-- [Allow Interstitial ads](#allow-interstitial-ads)
-***
+Rewarded ad units enable users to play games, take surveys, or watch videos to earn in-app rewards, such as coins, extra lives, or points. 
 
 This guide explains how to integrate rewarded video ads into an iOS app.  
 
-## Load an ad
-> [!NOTE]  
-> By default, the **auto-load ads mode is used** and a load method does not need to be called.
-> Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
 
-Manual load Rewarded ads.  
-<details open><summary>Swift</summary>
+```mermaid
+flowchart TD
+
+A[isAutoloadEnabled] -->|auto| L((loadAd))
+L -->|success| R([didLoadContent])
+L -->|fail| F([didFailToLoadWithError])
+F -->|delay| A
+R --> RL[isAdLoaded]
+S((present)) --> RL
+RL -->|success| SR([willPresentContent])
+RL -->|fail| SF([didFailToPresentWithError])
+SR --> I([didRecordImpression])
+SR --> C([didClickContent])
+I --> UR([userDidEarnRewardHandler])
+UR --> D([didDismissContent])
+D --> A
+SF --> A
+```
+
+
+
+## Create Ad instance
+Ad instance can be initialized along with the UIViewController before `viewDidLoad`.
+```swift
+import CleverAdsSolutions
+
+class MyViewController: UIViewController, CASScreenContentDelegate {
+
+    let rewardedAd = CASRewarded(casID: MyAppDelegate.casID)
+
+```
+
+The SDK provides the capability to create and precache multiple ad instances, enabling uninterrupted sequential ad display. CAS SDK will load mediation ads in order for each created instance.
+
+## Receive Ad events
+The `CASScreenContentDelegate` handles events related to displaying your `CASInterstitial`. Callbacks are called on the main thread. Before showing ad, make sure to set `delegate`.
 
 ```swift
-manager.loadRewardedAd()
-```
-</details>
+func screenAdDidLoadContent(_ ad: any CASScreenContent) {
+    // Called when the ad content has been successfully loaded.
+}
 
-<details><summary>Objective-C</summary>
+func screenAd(_ ad: any CASScreenContent, didFailToLoadWithError error: AdError) {
+    // Called when the ad content fails to load.
+}
 
-```objc
-[manager loadRewardedAd];
-```
-</details>
+func screenAd(_ ad: any CASScreenContent, didFailToPresentWithError error: AdError) {
+    // Called when the ad content fails to present.
+}
 
-You can get a callback for the successful loading of the ads:  
-<details open><summary>Swift</summary>
+func screenAdWillPresentContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is successfully shown.
+}
 
-```swift
-class AnyViewController: UIViewController, CASLoadDelegate{
-    
-    override func viewDidLoad() {    
-        super.viewDidLoad()
-        manager.adLoadDelegate = self
-    }
-    
-    func onAdLoaded(_ adType: CASType){
-        if (adType == .rewarded){
-            // Interstitial loaded
-        }
-    }
-    
-    func onAdFailedToLoad(_ adType: CASType, withError error: String?){
-        if (adType == .rewarded){
-            // Interstitial failed to load with error 
-        }
-    }
+func screenAdDidClickContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is clicked by the user.
+}
+
+func screenAdDidDismissContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is dismissed.
 }
 ```
-</details>
-
- <details><summary>Objective-C</summary>
- 
-```objc
-@interface ViewController : UIViewController>CASLoadDelegate>
-@end
-
-@implementation ViewController
-- (void)viewDidLoad {  
-  [super viewDidLoad];
-  manager.adLoadDelegate = self; // Weak reference
-}
-
-- (void)onAdLoaded:(enum CASType)adType {
-    if (adType == CASTypeRewarded) {
-        // Interstitial loaded
-    }
-}
-- (void)onAdFailedToLoad:(enum CASType) adType withError:(NSString *)error {
-   if (adType == CASTypeRewarded) {
-        // Interstitial failed to load with error
-    }
-}
-@end
-```
-</details>
-
-## Check the ad availability
-You can ask for the ad availability directly by calling the following function:
-<details open><summary>Swift</summary>
-
-```swift
-let adLoaded = manager.isRewardedAdReady
-```
-</details>
-
-<details><summary>Objective-C</summary>
- 
- ```objc
-BOOL adLoaded = manager.isRewardedAdReady;
-```
-</details>
-
-## Ad Callback
-The `CASCallback` handles events related to displaying your Interstitial ad.
-<details open><summary>Swift</summary>
-
-```swift
-class AnyViewController: UIViewController, CASCallback {
-
-    func willShown(ad adStatus: CASStatusHandler){
-        // Ad will present content
-    }
-
-    func didShowAdFailed(error: String){
-      // Ad did fail to present content.
-    }
- 
-    func didClickedAd(){
-      // Ad did click content
-    }
-
-    func didCompletedAd(){
-      // Ad did complete content
-    }
-
-    func didClosedAd(){
-      // Ad did dismiss content.
-    }
-}
-```
-</details>
-
-
-<details><summary>Objective-C</summary>
-
-```objc
-- (void)willShownWithAd:(id>CASStatusHandler>)adStatus {
-    // Ad will present content
-}
-
-- (void)didShowAdFailedWithError:(_NSString_ *)error {
-    // Ad did fail to present content.
-}
-
-- (void)didClickedAd {
-    // Ad did click content
-}
-
-- (void)didCompletedAd {
-    // Ad did complete content
-}
-
-- (void)didClosedAd {
-    // Ad did dismiss content.
-}
-```
-</details>
-
-> [!WARNING]  
-> When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
-`didClosedAd()` in this case will not be executed, since the impression is not considered successful.
 
 > [!NOTE]  
-> Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Imression-Level-Data).
+> - Attempting to load a new ad from the `didFailToLoadWithError` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+> - When an error occurs during ad impression, executed the `didFailToPresentWithError` only.  In this case the `didDismissContent` will not be executed, since the impression is not considered successful.
 
-## Show the ad
-Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience. 
+## Load Ad
+The next step is to fill out the `loadAd()` method and handle the ad load callbacks.
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
 
-The `presentRewardedAd()` method requires `UIViewController` and [CASCallback](Ad-Content-Callback) instances as arguments. 
-- `controller` The controller from which the Rewarded ad should be shown.  
-- `callback` The callback for Rewarded ad events. The reference to the `callback` is weak and may be removed from memory.  
+    let screenContentDelegate: CASScreenContentDelegate = self
+    rewardedAd.delegate = screenContentDelegate
+    rewardedAd.loadAd();
+}
+```
 
-When presenting your ad, you must provide a `CASCallback` object to handle the reward for the user `didCompletedAd`.
-<details open><summary>Swift</summary>
+You can use ad load calls to build up a cache of preloaded ads before you intend to show them, so that ads can be shown with zero latency when needed. Since ads expire after an hour, you should clear this cache and reload with new ads every hour.
+
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 
 ```swift
-manager.presentRewardedAd(fromRootViewController: self, callback: self)
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    let screenContentDelegate: CASScreenContentDelegate = self
+    rewardedAd.delegate = screenContentDelegate
+    rewardedAd.isAutoloadEnabled = true
+}
 ```
-</details>
+By default autoload disabled.
 
-<details><summary>Objective-C</summary>
+## Show Ad
+When you present a rewarded ad, you will use an `userDidEarnRewardHandler` to handle reward  for the user.
 
-```objc
-[manager presentRewardedAdFromRootViewController:self callback:self];
+```swift
+rewardedAd.present(from: self, userDidEarnRewardHandler: { (info: AdContentInfo) in
+    // Called when a user earns a reward from the ad.
+    // TODO: Reward the user
+})
 ```
-</details>
 
-## Muted Ad sounds
+The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
+
+## Extra fill Interstitial Ad
+Controls whether interstitial ads are shown as a fallback when a rewarded video ad has no available fill. Interstitial ads do not require the user to watch the entire ad to completion. However, the `userDidEarnRewardHandler` will still be triggered as if the user completed the rewarded video.
+This option is enabled by default. You can disable extra fill by following line:
+```java
+rewardedAd.isExtraFillInterstitialAdEnabled = false
+```
+
+## Mute Ad sounds
 Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
-Use this method only if your application has its own volume controls.
-<details open><summary>Swift</summary>
-
+Use this method only if your application has its own volume controls.  
 ```swift
-CAS.settings.setMuteAdSounds(to: false)
+CAS.settings.mutedAdSounds = true
 ```
-</details>
 
-<details><summary>Objective-C</summary>
-
-```objc
-[[CAS settings] setMuteAdSoundsTo:NO];
-```
-</details>
-
-## Allow Interstitial ads
-Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.  
-Interstitial Ads does not require to watch the video to the end, but the `CASCallback.didCompletedAd()` event will be invoked in any case.  
-Enabled by default.
-<details open><summary>Swift</summary>
-
+## Release ad resource
+It is important to `destroy()` loaded but not displayed ads.
 ```swift
-CAS.settings.setInterstitialAdsWhenVideoCostAreLower(allow:true)
+deinit {  
+    rewardedAd.destroy();
+}
 ```
-</details>
-
-<details><summary>Objective-C</summary>
-
-```objc
-[[CAS settings] setInterstitialAdsWhenVideoCostAreLowerWithAllow:YES];
-```
-</details>
-
-## Some best practices
-- All the rootViewController parameters in Ad APIs must be provided to process ad redirects. In the SDK, all redirects use the present method. Therefore, make sure that the passed `rootViewController` parameters are not null and do not have other present controllers. Otherwise the present will fail because `presentedViewController` already exists.
 
 ***
->  🔗 **Done! What’s Next?**  
->  
-> - Try another ad format:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [App Open Ads](App-Open-Ads)
-> - Read more about [Impression level data](Impression-Level-Data).
+> 🔗 **Next**  
+> [Native Ad](Load-Native-Ads)
+

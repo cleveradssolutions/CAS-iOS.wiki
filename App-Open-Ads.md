@@ -1,85 +1,126 @@
-- [Create an instance](#create-an-instance)
-- [Load an ad](#load-an-ad)
-- [Handle fullscreen callback events](#handle-fullscreen-callback-events)
-- [Check the ad availability](#check-the-ad-availability)
-- [Show the ad](#show-the-ad)
-- [Detect app foregrounding events](#detect-app-foregrounding-events)
-- [Cold starts and loading screens](#cold-starts-and-loading-screens)
-- [Best practices](#best-practices)
-***
-
-This guide is intended for publishers integrating app open ads using the CAS iOS SDK.  
-
 App open ads are a special ad format intended for publishers wishing to monetize their app load screens. App open ads can be closed at any time, and are designed to be shown when your users bring your app to the foreground.  
 
 App open ads automatically show a small branding area so users know they're in your app.  
 
-Pros compared to Interstitial ads:
-- Much faster ad loading.
-- End user-friendly interface.  
+This guide explains how to integrate app open ads into an iOS app.  
 
-Cons:
-- Only Google Ads (Admob) is supported.
+```mermaid
+flowchart TD
 
-## Create an instance
-You can use one of the following static methods to create App Open Ads:
-- A `managerId` is a unique ID number assigned to each of your ad placements when they're created in CAS. If you haven't created an CAS account and registered an app yet, now's a great time to do so at [cleveradssolutions.com](https://cleveradssolutions.com). In a real app, it is important that you use your actual CAS manager ID.
-```java
-appOpenAd = CASAppOpen.create(managerId:managerId)
+A[isAutoloadEnabled] -->|auto| L((loadAd))
+L -->|success| R([didLoadContent])
+L -->|fail| F([didFailToLoadWithError])
+F -->|delay| A
+R --> RL[isAdLoaded]
+S((present)) --> RL
+RL -->|success| SR([willPresentContent])
+RL -->|fail| SF([didFailToPresentWithError])
+SR --> I([didRecordImpression])
+SR --> C([didClickContent])
+I --> D([didDismissContent])
+D --> A
+SF --> A
 ```
-- A `manager` is an initialized [CASMediationManager](Initialize-CAS) instance.
-```java
-appOpenAd = CASAppOpen.create(manager:manager)
-```  
 
-## Load an ad
-To load an App Open ad, call the `CASAppOpen` object's `loadAd()` method. This method accepts parameter:
-- `CASAppOpenAdCompletionHandler completionHandler` An object that handles events for loading an app open ad.
+## Create Ad instance
 ```swift
-appOpenAd.loadAd { ad, error in
-    if let error = error {
-        // Called when an app open ad has failed to load.
-        return
-    }
-    // Called when an app open ad has loaded.
+import CleverAdsSolutions
+
+@main
+class MyAppDelegate: UIResponder, UIApplicationDelegate, CASScreenContentDelegate {
+
+    let appOpenAd = CASAppOpen(casID: MyAppDelegate.casID)
+
+```
+
+The SDK provides the capability to create and precache multiple ad instances, enabling uninterrupted sequential ad display. CAS SDK will load mediation ads in order for each created instance.
+
+## Receive Ad events
+The `CASScreenContentDelegate` handles events related to displaying your `CASAppOpen`. Callbacks are called on the main thread. Before showing ad, make sure to set `delegate`.
+
+```swift
+func screenAdDidLoadContent(_ ad: any CASScreenContent) {
+    // Called when the ad content has been successfully loaded.
+}
+
+func screenAd(_ ad: any CASScreenContent, didFailToLoadWithError error: AdError) {
+    // Called when the ad content fails to load.
+}
+
+func screenAd(_ ad: any CASScreenContent, didFailToPresentWithError error: AdError) {
+    // Called when the ad content fails to present.
+}
+
+func screenAdWillPresentContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is successfully shown.
+}
+
+func screenAdDidClickContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is clicked by the user.
+}
+
+func screenAdDidDismissContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is dismissed.
 }
 ```
 
-## Handle fullscreen callback events
-A `contentCallback` method passing in a `CASCallback` anonymous class to handle events such as when the ad is presented, fails to present, or when it is dismissed. If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
+> [!NOTE]  
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Imression-Level-Data).
+> - Attempting to load a new ad from the `didFailToLoadWithError` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+> - When an error occurs during ad impression, executed the `didFailToPresentWithError` only.  In this case the `didDismissContent` will not be executed, since the impression is not considered successful.
 
-```java
-appOpenAd.contentCallback = delegate
+## Load Ad
+The next step is to fill out the `loadAd()` method and handle the ad load callbacks.
+```swift
+func loadAppOpenAd() {
+    let screenContentDelegate: CASScreenContentDelegate = self
+    appOpenAd.delegate = screenContentDelegate
+    appOpenAd.loadAd()
+}
 ```
 
-## Check the ad availability
-You can ask for the ad availability directly by calling the following function:
-```java
-let adLoaded = appOpenAd.isAdAvailable()
+
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
+
+```swift
+func loadAppOpenAd() {
+    let screenContentDelegate: CASScreenContentDelegate = self
+    appOpenAd.delegate = screenContentDelegate
+    appOpenAd.isAutoloadEnabled = true
+}
+```
+By default autoload disabled.
+
+## Show Ad
+The most common app open implementation is to attempt to present an app open ad near app launch, start app content if the ad isn't ready, and preload another ad for the next app open opportunity.
+
+```swift
+func applicationDidBecomeActive(_ application: UIApplication) { 
+    if appOpenAd.isLoaded {  
+        appOpenAd.present(from: nil);  
+    } else {  
+        loadAppOpenAd();  
+    } 
+}
 ```
 
-## Show the ad
-In order to show the ad, you'll need an `UIViewController` context.
-```java
-appOpenAd.present(fromRootViewController: self);
-```
+If you use [Scenes](https://developer.apple.com/documentation/uikit/app_and_environment/scenes), implement the [`sceneDidBecomeActive:`](https://developer.apple.com/documentation/uikit/uiscenedelegate/3197915-scenedidbecomeactive) method in your `UISceneDelegate` instead.
 
-⚠️ Once you’ve successfully call `present()`, you will have shown your user an App Open Ad.  
+The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
+
+Once you’ve successfully call `preset()`, you will have shown your user an App Open Ad.  
 In the case you want to serve another App Open Ad, you must repeat `loadAd()` to request an additional ad.
 
-## Detect app foregrounding events
-When a user enters your app for the first time, it is unlikely you will have an ad reference ready to be used. Instead, you should rely on the `present()` method defined above which will either display an ad if one is available, or request a new one. This method should be called every time your app comes into the foreground. This can be done by overriding the `applicationDidBecomeActive:` method in your `AppDelegate`:
+> [!NOTE]  
+> If a user returns to your app after having left it by clicking on an app open ad, it makes sure they're not presented with another app open ad.
+
+### Autoshow mode
+Use the `isAutoshowEnabled` property to automatically show a loaded ad when the user returns to the app.
 ```swift
-func applicationDidBecomeActive(_ application: UIApplication) {
-  appOpenAd.present(fromRootViewController: controller)
-}
+appOpenAd.isAutoshowEnabled = true
 ```
-If you use Scenes, call `present` in the `sceneDidBecomeActive:` method of your `UISceneDelegate` instead.
-```swift
-func sceneDidBecomeActive(_ scene: UIScene) {
-  appOpenAd.present(fromRootViewController: controller)
-}
-```
+By default autoshow disabled.
 
 ## Cold starts and loading screens
 The documentation thus far assumes that you only show app open ads when users foreground your app when it is suspended in memory. "Cold starts" occur when your app is launched but was not previously suspended in memory.  
@@ -95,13 +136,8 @@ The preferred way to use app open ads on cold starts is to use a loading screen 
 App open ads help you monetize your app's loading screen, when the app first launches and during app switches, but it's important to keep best practices in mind so that your users enjoy using your app. It's best to:
 - Show your first app open ad after your users have used your app a few times.
 - Show app open ads during times when your users would otherwise be waiting for your app to load.
-- If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `didClosedAd()` method.
+- If you have a loading screen under the app open ad, and your loading screen completes loading before the ad is dismissed, you may want to dismiss your loading screen in the `didDismissContent()` and `didFailToPresentWithError()` methods.
 
 ***
-> 🔗 **Done! What’s Next?**  
-> 
-> - Try another ad format:
->   - [Banner Ads](Banner-Ads)
->   - [Interstitial Ads](Interstitial-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
-> - See the [User Privacy Settings](User-Privacy) for ensuring your application is compliant with privacy regulations.
+> 🔗 **Next**  
+> - [Banner Ads](Banner-Ads)

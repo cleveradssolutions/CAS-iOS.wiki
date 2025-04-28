@@ -16,19 +16,6 @@ manager.lastPageAdContent = CASLastPageAdContent(
     iconURL: iconURL     // The direct URL of the icon or logo (Small square picture).
 )
 ```
-<details><summary>Objective-C</summary>
-
-```objc
-self.manager.lastPageAdContent =
-  [[CASLastPageAdContent alloc]
-   initWithHeadline:title // The message that you want users to see.
-             adText:txt   // A description for the app being promoted.
-     destinationURL:url   // The URL that CAS will direct users to when they click the ad.
-           imageURL:img   // The direct URL of the image to be used as the ad file.
-            iconURL:icon  // The direct URL of the icon or logo (Small square picture).
-  ];
-```
-</details>
 
 > [!NOTE]  
 > `CASLastPageAdContent.destinationURL` is not visible in the ad and should always have a non-empty URL.

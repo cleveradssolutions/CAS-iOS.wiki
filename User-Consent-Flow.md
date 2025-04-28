@@ -1,111 +1,35 @@
-> :zap: Before you start  
-> Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
-- [Overview flow](#overview-flow)
-- [Add User Tracking usage description](#add-user-tracking-usage-description)
-- [Automatic consent flow](#automatic-consent-flow)
-- [Manual consent flow](#manual-consent-flow)
-- [Privacy options button](#privacy-options-button)
-- [Debug geography](#debug-geography)
-- [Custom Consent Logic](#custom-consent-logic)
-  - [Request App Tracking Transparency framework](#request-app-tracking-transparency-framework)
-  - [Consent in GDPR and Other regions](#consent-in-gdpr-and-other-regions)
-  - [Multi-State Consumer privacy laws](#multi-state-consumer-privacy-laws)
-***
-In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent.
+> [!NOTE]  
+> It is optional to use the CMP flow included with the CAS SDK. If you integrate your own CMP flow, make sure that flow completes before you initialize the CAS SDK.
 
 > [!NOTE]  
 > If you implement a CMP that is compliant with IAB TCF v2 ([Transparency & Consent Framework](https://iabeurope.eu/tcf-2-0/)) for your user consent flow, the CAS SDK supports sending the TCF v2 consent to networks. In this case, the CAS Consent Flow will not be shown to the user.
 
-> [!WARNING]  
-> If you integrate your own CMP flow, make sure the flow completes before you initialize the CAS SDK.
+In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent for use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
+
+
+<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
 
 ### 1. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 Any businesses established are required to comply with GDPR in Europe, CCPA in California, LGPD in Brazil, PIPEDA in Canada or risk facing heavy fines.
 
-> [!NOTE]  
-> Keep in mind that it’s best to contact qualified legal professionals, if you haven’t done so already, to get more information and be well-prepared for compliance.  
-> 
-> Read more about:
-> - GDPR - [General Data Protection Regulation](https://gdpr-info.eu)
-> - CCPA - [The California Consumer Privacy Act](https://theccpa.org)
-> - LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
-> - PIPEDA - [The Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
+Keep in mind that it’s best to contact qualified legal professionals, if you haven’t done so already, to get more information and be well-prepared for compliance.  
 
-### 1. Asking user permission to track them or access their device’s advertising identifier
-With iOS 14.5 and later, you need to receive the user’s permission through the `AppTrackingTransparency` framework in order to track them or access their device’s advertising identifier.  Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
-
-> [!WARNING]  
-> If an app does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
-
-## Add User Tracking usage description
-To display the App Tracking Transparency authorization request for accessing the IDFA, update your `Info.plist` to add the [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription) key with a custom message describing your usage. Below is an example description text:
-```xml
-<key>NSUserTrackingUsageDescription</key>
-<string>Your data will remain confidential and will only be used to provide you a better and personalised ad experience</string>
-```
-Some examples include:
-- Your data will remain confidential and will only be used to provide you a better and personalised ad experience
-- Your data will be used to provide you a better and personalised ad experience
-- Your data will be used to create a customized experience tailored to your interests
-- Allowing tracking will enable more personalized ads for you
-- We try to show ads for apps and products that will be most interesting to you based on the apps you use
-- This identifier will be used to deliver personalized ads to you
-- This only uses device info for more interesting and relevant ads
-
-> [!NOTE]  
-> Name in Xcode Property List Editor: Privacy - Tracking Usage Description
-
-### Localizing User Tracking usage description
-To optimize performance and to improve the user experience, you can localize the `NSUserTrackingUsageDescription` string. Please follow the [Documentation > Xcode > Localization](https://developer.apple.com/documentation/xcode/localization) instructions to learn how to localize your app.  
-The table below gives you a variety of localizations that you can use at your discretion. 
-
-| Locale | Description |
-| ----------- | ----------- |
-| English (en) | Your data will remain confidential and will only be used to provide you a better and personalised ad experience |
-| German (de) | Ihre Daten bleiben vertraulich und werden nur dazu verwendet, Ihnen ein besseres und personalisiertes Werbeerlebnis zu bieten |
-| French (fr) | Vos données resteront confidentielles et seront utilisées uniquement pour vous offrir une expérience publicitaire meilleure et personnalisée |
-| Spanish (es) | Sus datos permanecerán confidenciales y solo se utilizarán para brindarle una experiencia publicitaria mejor y personalizada |
-| Ukrainian (uk) | Ваші дані залишатимуться конфіденційними та використовуватимуться лише для надання вам кращої та персоналізованої реклами |
-| Russian (ru) | Ваши данные останутся конфиденциальными и будут использоваться только для предоставления вам более качественной и персонализированной рекламы |
-| Portuguese (pt) | Seus dados permanecerão confidenciais e serão usados apenas para lhe proporcionar uma experiência publicitária melhor e personalizada |
-| Japanese (ja) | お客様のデータは機密として保持され、より優れたパーソナライズされた広告エクスペリエンスを提供するためにのみ使用されます |
-
-## Automatic consent flow
-To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
-
-The user will see the consent flow when your app create CAS Manager. When the user completes the flow, the SDK calls your initialization-completion handler.
-```swift
-let builder = CAS.buildManager()
-builder.withCompletionHandler{ initialConfig in
-    // The user completes the flow here
-    
-    // App transparency tracking authorization can be checked via
-    // let status = ATTrackingManager.trackingAuthorizationStatus
-    
-    // Initialize other 3rd-party SDKs
-} 
-```
-
-CAS consent flow is enabled by default. You can disable the consent flow by creating CAS Manager `withConsentFlow()`:
-```swift
-builder.withConsentFlow(
-    CASConsentFlow(isEnabled: false)
-)
-```
-
-Don't forget to apply the configuration by calling the `builder.create(...)` function.
-
-> [!IMPORTANT]  
-> You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
-
-### Overview flow
-
-<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
+Read more about:
+- GDPR - [General Data Protection Regulation](https://gdpr-info.eu)
+- CCPA - [The California Consumer Privacy Act](https://theccpa.org)
+- LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
+- PIPEDA - [The Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
 
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
 - Users who are subject to COPPA restrictions.
+
+### 2. Asking user permission to track them or access their device’s advertising identifier
+With iOS 14.5 and later, you need to receive the user’s permission through the `AppTrackingTransparency` framework in order to track them or access their device’s advertising identifier.  Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
+
+> [!WARNING]  
+> If an app does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
 
 #### Users will not see the ATT request if at least one of the following is true
 - Users using iOS versions below 14.5
@@ -113,6 +37,10 @@ Don't forget to apply the configuration by calling the `builder.create(...)` fun
 - Users with child accounts, or who are under age 18, who are signed in via their Apple ID
 - Users who have already answered so far
 - The app does not have a usage tracking description in **Info.plist** under `NSUserTrackingUsageDescription` key
+
+
+## Automatic consent flow
+The automatic consent flow is enabled by default and described on the [CAS initialization page](Initialize-CAS).
 
 ## Manual consent flow
 Call `presentIfRequired()` on the `CASConsentFlow` class. If the consent is required, the SDK loads a form and immediately presents it . 
@@ -258,6 +186,5 @@ CAS.settings.userCCPAStatus = CASCCPAStatusOptOutSale;
 You do not need to set this flag for users who are outside California. If you do set this flag for such users, this will not impact how ads are served to them.
 
 ***
->  🔗 **Done! What’s Next?**  
-> 
-> - Improve ads targeting with [Targeting options](Targeting-options)
+> 🔗 **Next**  
+>  [Enabling Test ads](Enabling-test-ads)

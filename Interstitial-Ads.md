@@ -1,246 +1,166 @@
-> :zap: Before you start  
-> Make sure you have correctly [configure user consent flow](User-Consent-Flow). 
-
-- [Load an ad](#load-an-ad)
-- [Check the ad availability](#check-the-ad-availability)
-- [Ad Callback](#ad-callback)
-- [Show the ad](#show-the-ad)
-- [Muted Ad sounds](#muted-ad-sounds)
-- [Minimum interval between impressions](#minimum-interval-between-impressions)
-- [Some best practices](#some-best-practices)
-***
-
 Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as between activities or during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.  
 
-This guide explains how to integrate interstitial ads into an Android app.  
+This guide explains how to integrate interstitial ads into an iOS app.  
 
-## Load an ad
-> [!NOTE]  
-> By default, the **auto-load ads mode is used** and a load method does not need to be called.
-> Call manual load ad before each show if you use `CASLoadingManagerMode.manual` only.
+```mermaid
+flowchart TD
 
-Manual load Interstitial ads.  
-<details open><summary>Swift</summary>
+A[isAutoloadEnabled] -->|auto| L((loadAd))
+L -->|success| R([didLoadContent])
+L -->|fail| F([didFailToLoadWithError])
+F -->|delay| A
+R --> RL[isAdLoaded]
+S((present)) --> RL
+RL -->|success| SR([willPresentContent])
+RL -->|fail| SF([didFailToPresentWithError])
+SR --> I([didRecordImpression])
+SR --> C([didClickContent])
+I --> D([didDismissContent])
+D --> A
+SF --> A
+```
+
+
+## Create Ad instance
+Ad instance can be initialized along with the UIViewController before `viewDidLoad`.
+```swift
+import CleverAdsSolutions
+
+class MyViewController: UIViewController, CASScreenContentDelegate {
+
+    let interstitialAd = CASInterstitial(casID: MyAppDelegate.casID)
+
+```
+
+The SDK provides the capability to create and precache multiple ad instances, enabling uninterrupted sequential ad display. CAS SDK will load mediation ads in order for each created instance.
+## Receive Ad events
+The `CASScreenContentDelegate` handles events related to displaying your `CASInterstitial`. Callbacks are called on the main thread. Before showing ad, make sure to set `delegate`.
 
 ```swift
-manager.loadInterstitial()
-```
-</details>
+func screenAdDidLoadContent(_ ad: any CASScreenContent) {
+    // Called when the ad content has been successfully loaded.
+}
 
-<details><summary>Objective-C</summary>
+func screenAd(_ ad: any CASScreenContent, didFailToLoadWithError error: AdError) {
+    // Called when the ad content fails to load.
+}
 
-```objc
-[manager loadInterstitial];
-```
-</details>
+func screenAd(_ ad: any CASScreenContent, didFailToPresentWithError error: AdError) {
+    // Called when the ad content fails to present.
+}
 
-You can get a callback for the successful loading of the ads:  
-<details open><summary>Swift</summary>
+func screenAdWillPresentContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is successfully shown.
+}
 
-```swift
-class AnyViewController: UIViewController, CASLoadDelegate{
-    
-    override func viewDidLoad() {    
-        super.viewDidLoad()
-        manager.adLoadDelegate = self
-    }
-    
-    func onAdLoaded(_ adType: CASType){
-        if (adType == .interstitial){
-            // Interstitial loaded
-        }
-    }
-    
-    func onAdFailedToLoad(_ adType: CASType, withError error: String?){
-        if (adType == .interstitial){
-            // Interstitial failed to load with error 
-        }
-    }
+func screenAdDidClickContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is clicked by the user.
+}
+
+func screenAdDidDismissContent(_ ad: any CASScreenContent) {
+    // Called when the ad content is dismissed.
 }
 ```
-</details>
-
- <details><summary>Objective-C</summary>
- 
-```objc
-@interface ViewController : UIViewController>CASLoadDelegate>
-@end
-
-@implementation ViewController
-- (void)viewDidLoad {  
-  [super viewDidLoad];
-  manager.adLoadDelegate = self; // Weak reference
-}
-
-- (void)onAdLoaded:(enum CASType)adType {
-    if (adType == CASTypeInterstitial) {
-        // Interstitial loaded
-    }
-}
-- (void)onAdFailedToLoad:(enum CASType) adType withError:(NSString *)error {
-   if (adType == CASTypeInterstitial) {
-        // Interstitial failed to load with error
-    }
-}
-@end
-```
-</details>
-
-## Check the ad availability
-You can ask for the ad availability directly by calling the following function:
-<details open><summary>Swift</summary>
-
-```swift
-let adLoaded = manager.isInterstitialReady
-```
-</details>
-
-<details><summary>Objective-C</summary>
- 
- ```objc
-BOOL adLoaded = self.manager.isInterstitialReady;
-```
-</details>
-
-## Ad Callback
-The `CASCallback` handles events related to displaying your Interstitial ad.
-<details open><summary>Swift</summary>
-
-```swift
-class AnyViewController: UIViewController, CASCallback {
-
-    func willShown(ad adStatus: CASStatusHandler){
-        // Ad will present content
-    }
-
-    func didShowAdFailed(error: String){
-      // Ad did fail to present content.
-    }
- 
-    func didClickedAd(){
-      // Ad did click content
-    }
-
-    func didCompletedAd(){
-      // Ad did complete content
-    }
-
-    func didClosedAd(){
-      // Ad did dismiss content.
-    }
-}
-```
-</details>
-
-<details><summary>Objective-C</summary>
-
-```objc
-- (void)willShownWithAd:(id>CASStatusHandler>)adStatus {
-    // Ad will present content
-}
-
-- (void)didShowAdFailedWithError:(_NSString_ *)error {
-    // Ad did fail to present content.
-}
-
-- (void)didClickedAd {
-    // Ad did click content
-}
-
-- (void)didCompletedAd {
-    // Ad did complete content
-}
-
-- (void)didClosedAd {
-    // Ad did dismiss content.
-}
-```
-</details>
-
-> [!WARNING]  
-> When an error occurs during ad impression, executed the `didShowAdFailed(:)` only.  
-> `didClosedAd()` in this case will not be executed, since the impression is not considered successful.
 
 > [!NOTE]  
-> Read more about event `willShown(ad:)` with [Impression level data](Impression-Level-Data).
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Imression-Level-Data).
+> - Attempting to load a new ad from the `didFailToLoadWithError` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
+> - When an error occurs during ad impression, executed the `didFailToPresentWithError` only.  In this case the `didDismissContent` will not be executed, since the impression is not considered successful.
 
-## Show the ad
-The `presentInterstitial()` method requires `UIViewController` and `CASCallback` instances as arguments. 
-- `controller` The controller from which the Interstitial ad should be shown.
-- `callback` The callback for Interstitial ad events. The reference to the `callback` is weak and may be removed from memory.
+## Load Ad
+The next step is to fill out the `loadAd()` method and handle the ad load callbacks.
 ```swift
-manager.presentInterstitial(fromRootViewController: self, callback: self)
-```
-<details><summary>Objective-C</summary>
+override func viewDidLoad() {
+    super.viewDidLoad()
 
-```objc
-[manager presentInterstitialFromRootViewController:self callback:self];
+    let screenContentDelegate: CASScreenContentDelegate = self
+    interstitialAd.delegate = screenContentDelegate
+    interstitialAd.loadAd();
+}
 ```
-</details>
 
-## Muted Ad sounds
-Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
-Use this method only if your application has its own volume controls.
+You can use ad load calls to build up a cache of preloaded ads before you intend to show them, so that ads can be shown with zero latency when needed. Since ads expire after an hour, you should clear this cache and reload with new ads every hour.
+
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
+
 ```swift
-CAS.settings.muteAdSounds = false
-```
-<details><summary>Objective-C</summary>
+override func viewDidLoad() {
+    super.viewDidLoad()
 
-```objc
-CAS.settings.muteAdSounds = NO;
+    let screenContentDelegate: CASScreenContentDelegate = self
+    interstitialAd.delegate = screenContentDelegate
+    interstitialAd.isAutoloadEnabled = true;
+}
 ```
-</details>
+By default autoload disabled.
+
+## Show Ad
+Interstitial ads should be displayed during natural pauses in the flow of an app. Between levels of a game is a good example, or after the user completes a task. 
+
+```swift
+interstitialAd.present(from: self);
+```
+
+The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
+
+### Autoshow mode
+Use the `isAutoshowEnabled` property to automatically show a loaded ad when the user returns to the app.
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    ...
+    interstitialAd.isAutoshowEnabled = true
+}
+```
+By default autoshow disabled.
 
 ## Minimum interval between impressions
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.  
-That the interval starts only after the Interstitial Ad closes `CASCallback.didClosedAd()`. During interval after ad closed, display attempts will fire event `CASCallback.didShowAdFailed(error:)` with `CASError.intervalNotYetPassed`.  
-
-You can specify minimal interval **before** initialization to allow overrides settings by the web interface for a given session.
-<details open><summary>Swift</summary>
+That the interval starts only after the Interstitial `didDismissContent`.
+During interval after ad closed, display attempts will fire event `didFailToPresentWithError` with `AdErrorCode.notPassedInterval`.  
 
 ```swift
-CAS.settings.interstitialInterval = 0
+interstitialAd.minInterval = interval
 ```
-</details>
-
-<details><summary>Objective-C</summary>
-
-```objc
-CAS.settings.interstitialInterval = 0;
-```
-</details>
 
 If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until next Interstitial Ad impression then call the following method:
-<details open><summary>Swift</summary>
-
 ```swift
-CAS.settings.restartInterstitialInterval()
-```
-</details>
+interstitialAd.restartInterval();
+``` 
 
-<details><summary>Objective-C</summary>
+You can define a different interval for each ad instance. However, the countdown will always start from the moment any ad instance is closed within the session.
 
-```objc
-[CAS.settings restartInterstitialInterval];
+## Mute Ad sounds
+Indicates if the application’s audio is muted. Affects initial mute state for all ads.  
+Use this method only if your application has its own volume controls.  
+```swift
+CAS.settings.mutedAdSounds = true
 ```
-</details>
+
+## Release ad resource
+It is important to `destroy()` loaded but not displayed ads.
+```swift
+deinit {
+    appOpenAd.destroy()
+}
+```
 
 ## Some best practices
-- All the rootViewController parameters in Ad APIs must be provided to process ad redirects. In the SDK, all redirects use the present method. Therefore, make sure that the passed `rootViewController` parameters are not null and do not have other present controllers. Otherwise the present will fail because `presentedViewController` already exists.
-- Consider whether interstitial ads are the right type of ad for your app.  
+#### Consider whether interstitial ads are the right type of ad for your app.
 Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, like sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.
-- Remember to pause the action when displaying an interstitial ad.  
-There are a number of different types of interstitial ads: text, image, video, and more. It's important to make sure that when your app displays an interstitial ad, it also suspends its use of some resources to allow the ad to take advantage of them. For example, when you make the call to display an interstitial ad, be sure to pause any audio output being produced by your app.
-- Allow for adequate loading time.  
-Just as it's important to make sure you display interstitial ads at an appropriate time, it's also important to make sure the user doesn't have to wait for them to load. Loading the ad in advance by calling `loadInterstitial` before you intend to call `presentInterstitial` can ensure that your app has a fully loaded interstitial ad at the ready when the time comes to display one.
-- Don't flood the user with ads.  
+
+#### Remember to pause the action when displaying an interstitial ad.
+There are a number of different types of interstitial ads: text, image, video, and more. It's important to make sure that when your app displays an interstitial ad, it also suspends its use of some resources to allow the ad to take advantage of them. For example, when you make the call to display an interstitial ad, be sure to pause any audio output being produced by your app. You can resume playing sounds in the `didDismissContent` event handler, which will be invoked when the user has finished interacting with the ad. In addition, consider temporarily halting any intense computation tasks (such as a game loop) while the ad is being displayed. This will ensure that the user doesn't experience slow or unresponsive graphics or stuttered video.
+
+#### Allow for adequate loading time.
+Just as it's important to make sure you display interstitial ads at an appropriate time, it's also important to make sure the user doesn't have to wait for them to load. Loading the ad in advance before you intend to show can ensure that your app has a fully loaded interstitial ad at the ready when the time comes to display one.
+
+#### Don't flood the user with ads.
 While increasing the frequency of interstitial ads in your app might seem like a great way to increase revenue, it can also degrade the user experience and lower clickthrough rates. Make sure that users aren't so frequently interrupted that they're no longer able to enjoy the use of your app.
 
+
 ***
->  🔗 **Done! What’s Next?**  
->  
-> - Try another ad format:
->   - [Banner Ads](Banner-Ads)
->   - [Rewarded Ads](Rewarded-Ads)
->   - [App Open Ads](App-Open-Ads)
-> - Read more about [Impression level data](Impression-Level-Data).
+> 🔗 **Next**  
+> - [Rewarded Ad](Rewarded-Ads)
