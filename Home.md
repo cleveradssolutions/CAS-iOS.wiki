@@ -86,6 +86,11 @@ The `Podfile` is a specification that describes the dependencies of the targets 
 source 'https://github.com/cleveradssolutions/CAS-Specs.git'
 ```
 
+#### Use pods as frameworks
+```ruby
+use_frameworks!
+```
+
 ### Mediated Networks
 CAS.AI SDK offers three integration paths. Choose one based on your app’s target audience.
 If you're unsure which solution best fits your application, please contact your account manager.
@@ -99,14 +104,14 @@ Add one of the following lines of Clever Ads Solutions to your apps's target bui
 Recommended for **most applications** targeting a **general or mixed audience**. Includes a broad set of stable, high-performance networks:   
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo], CASExchange.  
 ```ruby
-pod 'CleverAdsSolutions-SDK/Optimal', '4.0.2'
+pod 'CleverAdsSolutions-SDK/Optimal', '4.0.2.1'
 ```
 
 #### A Families Ads Solution
 Required for applications **directed exclusively at children** and fully compatible with the [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy). Networks included:  
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
 ```ruby
-pod 'CleverAdsSolutions-SDK/Families', '4.0.2'
+pod 'CleverAdsSolutions-SDK/Families', '4.0.2.1'
 ```
 
 The families ads solution is NOT intended for apps in [Apple Kids Category](Apple-Kids-Category).
@@ -116,7 +121,7 @@ Advanced publishers who are familiar with ad network integrations can choose the
 
 When you are not using the solution pods, you must add a `CleverAdsSolutions-Base` pod for the CAS base framework. 
 ```ruby
-pod 'CleverAdsSolutions-Base', '4.0.2'
+pod 'CleverAdsSolutions-Base', '4.0.2.1'
 ```
 
 Follow the instructions on the [Mediated Networks](Mediated-Networks) page.

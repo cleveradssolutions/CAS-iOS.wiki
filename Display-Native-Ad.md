@@ -73,7 +73,7 @@ When you set the ad template size using `setAdTemplateSize(_:)`, the `CASNativ
 
 ## Manual display native ad
 
-#### Layout the views
+### Layout the views
 The first step is to lay out the `UIViews` that will display native ad assets. You can do this in the Interface Builder as you would when creating any other xib file. 
 
 The Custom Class value it's set to `CASNativeView`. This is the ad view class that is used to display a `NativeAdContent`.
@@ -83,6 +83,43 @@ The Custom Class value it's set to `CASNativeView`. This is the ad view class th
 You'll also need to set the custom class for the `CASMediaView`, which is used to display the video or image for the ad.
 
 <img width="262" alt="Image" src="https://github.com/user-attachments/assets/8530a12a-6b85-42bf-8a8d-9197202b8599" />
+
+### Register the asset views 
+Register the asset views lets the SDK know which `UIView` displays which asset. It's also important to remember that these outlets represent the views that are clickable in the ad.
+
+#### Register the asset views using view tags
+Assign unique tag IDs to the asset views. The example image below sets the ID to `100` for the Media View.
+
+<img width="298" alt="Image" src="https://github.com/user-attachments/assets/db237e6e-193d-4c52-8a06-372ac89affeb" />
+
+In your ViewController code, assign each created view using unique tag IDs for ad assets to the corresponding properties of `CASNativeView`.
+```swift
+@IBOutlet var adView: CASNativeView!
+    
+override func viewDidLoad() {
+    super.viewDidLoad()
+    loadNativeAds()
+
+    registerAdAsetViews()
+}
+
+func registerAdAsetViews() {
+    // You can also omit adChoicesView and it will be created automatically.
+    adView.registerAdChoicesView(tag: 99)
+
+    adView.registerMediaView(tag: 100)
+    adView.registerIconView(tag: 101)
+    adView.registerHeadlineView(tag: 102)
+    adView.registerAdLabelView(tag: 103)
+    adView.registerBodyView(tag: 104)
+    adView.registerCallToActionView(tag: 105)
+    adView.registerAdvertiserView(tag: 106)
+    adView.registerStoreView(tag: 107)
+    adView.registerPriceView(tag: 108)
+    adView.registerStarRatingView(tag: 109)
+    adView.registerReviewCountView(tag: 110)
+}
+```
 
 #### Register the asset views using outlets
 Once the views are in place and you've assigned the correct ad view class to the layout, link the ad view's asset outlets to your ViewController. Here's how you might link the ad view's asset outlets to the `UIViews` created for an ad:
@@ -131,7 +168,16 @@ func registerAdAsetViews() {
 }
 ```
 
-This lets the SDK know which `UIView` displays which asset. It's also important to remember that these outlets represent the views that are clickable in the ad.
+## Samples
+- SwiftUI:
+    -  [Native Ad View (manual)](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20SwiftUI/CASSwiftUIDemoApp/NativeAd/NativeAdView.swift)
+    -  [Native Ad Template View](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20SwiftUI/CASSwiftUIDemoApp/NativeAd/NativeAdTemplateView.swift)
+- Swift:
+    -  [Native Ad View (manual)](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Swift/CASSample/NativeAd/NativeVC.swift)
+    -  [Native Ad Template View](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Swift/CASSample/NativeAd/NativeTemplateVC.swift)
+- Objective-C:
+    -  [Native Ad View (manual)](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Objective-C/CASSample/NativeAd/NativeVC.m)
+    -  [Native Ad Template View](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Objective-C/CASSample/NativeAd/NativeTemplateVC.m)
 
 ***
 > 🔗 **Next**  

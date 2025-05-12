@@ -122,6 +122,11 @@ appOpenAd.isAutoshowEnabled = true
 ```
 By default autoshow disabled.
 
+## Samples
+- [SwiftUI AppOpen Ad ViewModel](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20SwiftUI/CASSwiftUIDemoApp/AppOpenAd/AppOpenAdModel.swift)
+- [Swift AppOpen Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Swift/CASSample/AppOpenAd/AppOpenVC.swift)
+- [Objective-C AppOpen Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Objective-C/CASSample/AppOpenAd/AppOpenVC.m)
+
 ## Cold starts and loading screens
 The documentation thus far assumes that you only show app open ads when users foreground your app when it is suspended in memory. "Cold starts" occur when your app is launched but was not previously suspended in memory.  
 

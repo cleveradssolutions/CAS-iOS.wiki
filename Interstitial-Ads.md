@@ -147,6 +147,11 @@ deinit {
 }
 ```
 
+## Samples
+- [SwiftUI Interstitial Ad ViewModel](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20SwiftUI/CASSwiftUIDemoApp/InterstitialAd/InterstitialAdModel.swift)
+- [Swift Interstitial Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Swift/CASSample/InterstitialAd/InterstitialVC.swift)
+- [Objective-C Interstitial Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Objective-C/CASSample/InterstitialAd/InterstitialVC.m)
+
 ## Some best practices
 #### Consider whether interstitial ads are the right type of ad for your app.
 Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, like sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.

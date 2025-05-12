@@ -1,4 +1,4 @@
-To begin, create a string constant with your `CAS_ID`. This constant will be needed when creating each ad format instance.
+To begin, create a string constant with your `casID`. This constant will be needed when creating each ad format instance.
 
 <details>
 <summary>What is CAS ID?</summary>
@@ -35,11 +35,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 ```
 
-For Objective-C use import module:
-```objc
-@import CleverAdsSolutions;
-```
-
 You can skip the manual call for ad initialization, and then the SDK will automatically perform the initialization before the first ad load. However, if it's important for you to change the configuration or listen to states of the Consent Flow, make sure to initialize it at least once before the first ad load.
 
 ```swift
@@ -67,6 +62,29 @@ The `withCompletionHandler` may be called with an error. In this case, the SDK
 > [!IMPORTANT]  
 > Do not initialize mediated advertising SDKs (CAS does that for you).  
 > Not following this step will result in noticeable integration issues.
+
+#### SwiftUI
+To handle app delegate callbacks in an app that uses the SwiftUI lifecycle, you must create an application delegate and attach it to your `App` struct using `UIApplicationDelegateAdaptor`.
+```swift
+@main
+struct YourApp: App {
+  @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
+  var body: some Scene {
+    WindowGroup {
+      NavigationView {
+        ContentView()
+      }
+    }
+  }
+}
+```
+
+#### Objective-C
+Use the CleverAdsSolutions module import. All classes have the `CAS` prefix and use the same names as in Swift.
+```objc
+@import CleverAdsSolutions;
+```
 
 ### Automatic user consent flow
 To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
