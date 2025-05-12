@@ -8,7 +8,22 @@
 In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent for use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 
 
-<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
+```mermaid
+flowchart TD
+
+I((Initialize CAS)) --> IG{{In GDPR region?}}
+IG -->|yes| IU{{Google UMP included?}}
+IU -->|yes| UMP(Google UMP flow)
+IU -->|no| CF(CAS Consent flow)
+CF -->|accept| AP(ATT promt)
+UMP -->|accept| ATT(ATT System dialog)
+IG -->|no| AP
+AP --> ATT
+ATT --> CFH([Consent Flow completion handler])
+UMP -->|decline|CFH
+CF -->|decline|CFH
+CFH --> CH([CAS Completion Handler])
+```
 
 ### 1. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 Any businesses established are required to comply with GDPR in Europe, CCPA in California, LGPD in Brazil, PIPEDA in Canada or risk facing heavy fines.
@@ -20,6 +35,10 @@ Read more about:
 - CCPA - [The California Consumer Privacy Act](https://theccpa.org)
 - LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
 - PIPEDA - [The Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
+
+
+<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
+
 
 #### Users will not see the Consent dialog if at least one of following is true
 - Users located in regions that are not covered by information protection
