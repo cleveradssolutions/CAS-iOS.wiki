@@ -18,7 +18,7 @@ The following ad pods are available for monetization to everyone:
   pod 'CASMediationDTExchange'
 ```
 
-  # The following ad pods do NOT provide monetization for users under COPPA restrictions.
+## The following ad pods do NOT provide monetization for users under COPPA restrictions.
 ```ruby
   pod 'CASMediationAppLovin'
   pod 'CASMediationYandexAds'
