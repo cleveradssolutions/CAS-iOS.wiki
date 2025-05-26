@@ -111,6 +111,16 @@ rewardedAd.present(from: self, userDidEarnRewardHandler: { (info: AdContentInfo)
 
 The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
 
+### Checking Ad Availability
+Use `isAdLoaded` to check whether an ad is currently loaded.
+```swift
+if rewardedAd.isAdLoaded {
+}
+```
+Even if `isAdLoaded` returns `true`, it does not guarantee that the ad will be shown successfully — various issues may still prevent it from being displayed. We strongly recommend handling potential display failures via `screenAd(_:didFailToPresentWithError:)` delegate to ensure a smoother user experience.
+
+By relying on these delegate, you ensure that your application can react appropriately to real-time conditions, rather than making assumptions based on ad load state at a single point in time.
+
 ## Extra fill Interstitial Ad
 Controls whether interstitial ads are shown as a fallback when a rewarded video ad has no available fill. Interstitial ads do not require the user to watch the entire ad to completion. However, the `userDidEarnRewardHandler` will still be triggered as if the user completed the rewarded video.
 This option is enabled by default. You can disable extra fill by following line:

@@ -180,6 +180,13 @@ The banner is a normal view so you can feel free to change the visibility with t
 bannerView.isHidden = true
 ```
 
+### Checking Ad Availability
+Use `isAdLoaded` to check whether an ad is currently loaded.
+```swift
+if bannerView.isAdLoaded {
+}
+```
+
 ## Release ad resource
 It is important to `destroy()` loaded ads.
 ```swift

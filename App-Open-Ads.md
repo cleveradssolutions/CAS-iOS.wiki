@@ -122,6 +122,16 @@ appOpenAd.isAutoshowEnabled = true
 ```
 By default autoshow disabled.
 
+### Checking Ad Availability
+Use `isAdLoaded` to check whether an ad is currently loaded.
+```swift
+if appOpenAd.isAdLoaded {
+}
+```
+Even if `isAdLoaded` returns `true`, it does not guarantee that the ad will be shown successfully — various issues may still prevent it from being displayed. We strongly recommend handling potential display failures via `screenAd(_:didFailToPresentWithError:)` delegate to ensure a smoother user experience.
+
+By relying on these delegate, you ensure that your application can react appropriately to real-time conditions, rather than making assumptions based on ad load state at a single point in time.
+
 ## Samples
 - [SwiftUI AppOpen Ad ViewModel](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20SwiftUI/CASSwiftUIDemoApp/AppOpenAd/AppOpenAdModel.swift)
 - [Swift AppOpen Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Swift/CASSample/AppOpenAd/AppOpenVC.swift)
