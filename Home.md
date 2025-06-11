@@ -70,12 +70,6 @@ The source code for the script can be found in the repository [here](https://git
 > [!TIP]  
 > Instead of using the `casconfig.rb` script, you can manually complete [additional steps to configure your project](Manually-configure-project). (Not recomended)
 
-#### Swift Package Manager
-The CAS framework are not yet available on Swift Package Manager.
-
-#### Manual download
-For projects where you cannot use CocoaPods during Xcode build, you need to manually collect all frameworks from the CAS Pod dependencies and add them to the project. Our script, which can be found in the repository [here](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20PodFrameworks), will assist you with this process.
-
 ## CocoaPods
 Follow these steps to integrate CAS.AI framework with [CocoaPods](http://guides.cocoapods.org/using/getting-started.html).  CocoaPods is a dependency manager for Objective-C and Swift; it automates and simplifies the SDK integration process. 
 #### Open your project's Podfile
@@ -104,14 +98,14 @@ Add one of the following lines of Clever Ads Solutions to your apps's target bui
 Recommended for **most applications** targeting a **general or mixed audience**. Includes a broad set of stable, high-performance networks:   
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo], CASExchange.  
 ```ruby
-pod 'CleverAdsSolutions-SDK/Optimal', '4.0.2.1'
+pod 'CleverAdsSolutions-SDK/Optimal', '4.1.0'
 ```
 
 #### A Families Ads Solution
 Required for applications **directed exclusively at children** and fully compatible with the [Children’s Online Privacy Protection Act (COPPA)](https://www.ftc.gov/tips-advice/business-center/privacy-and-security/children%27s-privacy). Networks included:  
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Chartboost], [DTExchange], [Kidoz], [SuperAwesome].
 ```ruby
-pod 'CleverAdsSolutions-SDK/Families', '4.0.2.1'
+pod 'CleverAdsSolutions-SDK/Families', '4.1.0'
 ```
 
 The families ads solution is NOT intended for apps in [Apple Kids Category](Apple-Kids-Category).
@@ -121,7 +115,7 @@ Advanced publishers who are familiar with ad network integrations can choose the
 
 When you are not using the solution pods, you must add a `CleverAdsSolutions-Base` pod for the CAS base framework. 
 ```ruby
-pod 'CleverAdsSolutions-Base', '4.0.2.1'
+pod 'CleverAdsSolutions-Base', '4.1.0'
 ```
 
 Follow the instructions on the [Mediated Networks](Mediated-Networks) page.
@@ -153,6 +147,28 @@ Make sure to always open the Xcode workspace instead of the project file when bu
 open <Project>.xcworkspace
 ```
 
+## Swift Package Manager
+The [Swift Package Manager](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) is a tool for managing the distribution of Swift code. It’s integrated with the Swift build system, automating the process of downloading, compiling, and linking dependencies.
+
+To add CAS as a package dependency to your Xcode project:
+1. Select **File > Add Package Dependency**
+2. Enter the CAS Git repository URL into the **Search or Enter Package URL** field:
+
+   ```
+   https://github.com/cleveradssolutions/CAS-iOS
+   ```
+3. Specify the desired CAS version.
+4. Click **Add Package**.
+5. Add each CAS adapter you want to use for monetization to your app target.
+6. Open the **Build Settings** for your app target.
+7. Locate the `OTHER_LDFLAGS` setting.
+8. Ensure that `$(inherited)` and the `-ObjC` flag are at the beginning of the list.
+
+> [!NOTE]  
+> Please note that SPM integration does not support certain adapters due to limitations of the ad frameworks. If you need to use these adapters, consider using the CocoaPods integration instead.
+
+## Manual download
+For projects where you cannot use CocoaPods during Xcode build, you need to manually collect all frameworks from the CAS Pod dependencies and add them to the project. Our script, which can be found in the repository [here](https://github.com/cleveradssolutions/CAS-iOS/tree/master/Script%20PodFrameworks), will assist you with this process.
 
 ## User Tracking usage description
 To display the App Tracking Transparency authorization request for accessing the IDFA, update your `Info.plist` to add the [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription) key with a custom message describing your usage. Below is an example description text:
