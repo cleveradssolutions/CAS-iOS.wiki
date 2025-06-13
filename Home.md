@@ -98,7 +98,7 @@ Add one of the following lines of Clever Ads Solutions to your apps's target bui
 Recommended for **most applications** targeting a **general or mixed audience**. Includes a broad set of stable, high-performance networks:   
 [Google Ads], [Unity Ads], [IronSource], [LiftoffMonetize], [InMobi], [Yandex Ads], [Mintegral], [Pangle], [Chartboost], [DTExchange], [AppLovin], [AudienceNetwork], [Bigo], CASExchange.  
 ```ruby
-pod 'CleverAdsSolutions-SDK/Optimal', '4.1.0'
+pod 'CleverAdsSolutions-SDK/Optimal', '4.1.0.1'
 ```
 
 #### A Families Ads Solution
