@@ -23,9 +23,9 @@
 
 ## Automatically configure project
 Your project requires additional configurations that can be performed automatically by a special script.
-1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/3.9.9/casconfig.rb)  
-3. Place the script in directory with the app `.xcodeproj` 
-4. Open the terminal window and run command:
+1. Download the [casconfig.rb](https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.1.0.1/casconfig.rb)  
+2. Place the script in directory with the app `.xcodeproj` 
+3. Open the terminal window and run command:
 ```
 cd into/your/project/folder
 ```
