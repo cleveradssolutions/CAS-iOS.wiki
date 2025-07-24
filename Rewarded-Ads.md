@@ -111,6 +111,9 @@ rewardedAd.present(from: self, userDidEarnRewardHandler: { (info: AdContentInfo)
 
 The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
 
+> [!IMPORTANT]  
+> The `present(from:userDidEarnRewardHandler:)` method must be called from the main (UI) thread.
+
 ### Checking Ad Availability
 Use `isAdLoaded` to check whether an ad is currently loaded.
 ```swift

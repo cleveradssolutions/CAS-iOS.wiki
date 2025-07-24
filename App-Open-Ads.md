@@ -105,11 +105,14 @@ func applicationDidBecomeActive(_ application: UIApplication) {
 }
 ```
 
+> [!IMPORTANT]  
+> The `present(from: UIViewController?)` method must be called from the main (UI) thread.
+
 If you use [Scenes](https://developer.apple.com/documentation/uikit/app_and_environment/scenes), implement the [`sceneDidBecomeActive:`](https://developer.apple.com/documentation/uikit/uiscenedelegate/3197915-scenedidbecomeactive) method in your `UISceneDelegate` instead.
 
 The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
 
-Once you’ve successfully call `preset()`, you will have shown your user an App Open Ad.  
+Once you’ve successfully call `preset(from:)`, you will have shown your user an App Open Ad.  
 In the case you want to serve another App Open Ad, you must repeat `loadAd()` to request an additional ad.
 
 > [!NOTE]  

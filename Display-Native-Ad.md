@@ -21,6 +21,9 @@ func registerNativeAdContent(_ nativeAd: NativeAdContent) {
 }
 ```
 
+> [!IMPORTANT]  
+> The `setNativeAd(NativeAdContent)` method must be called from the main (UI) thread.
+
 ## Validate Ad Content (Optional)
 Native ads can be preloaded and cached to reduce latency when displaying ads to users. However, these ads have a limited lifespan and may expire after a certain period. To ensure a seamless user experience, you should validate the ad content before displaying it.
 
@@ -56,7 +59,9 @@ override func viewDidLoad() {
 }
 ```
 > [!NOTE]  
-> Creating the layout may cause UI rendering to freeze briefly, so it is recommended to set the template size only once when initializing the view.
+> Creating the layout may cause UI rendering to freeze briefly, so it is recommended to set the template size only once when initializing the view.  
+> The `setAdTemplateSize(AdSize)` method must be called from the main (UI) thread.
+
 
 **Optional:** Customize the appearance of asset views after calling `setAdTemplateSize` by modifying properties from the `CASNativeView`.
 ```kotlin

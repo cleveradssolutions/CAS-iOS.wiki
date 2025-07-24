@@ -61,6 +61,9 @@ class MyViewController: UIViewController, CASBannerDelegate {
 ```
 This example doesn't give width or height constraints, as the provided ad size gives the banner an intrinsic content size to size the view.
 
+> [!NOTE]  
+> Banner ads view must be placed in the "[Safe Area](https://developer.apple.com/ios/human-interface-guidelines/visual-design/adaptivity-and-layout/#layout-guides-and-safe-area)" to avoid being obscured by rounded corners, sensor housing, and the Home indicator.
+
 ## Create Ad View in Interface Builder
 You can add the `CASBannerView` module to a storyboard or xib file. When using this method, be sure to only add position constraints on the banner. For example, when displaying an adaptive banner at the bottom of the screen, set the bottom of the banner view equal to the top of the Bottom Layout Guide, and set the `centerX` constraint equal to the `centerX`of the superview.
 
@@ -200,9 +203,6 @@ deinit {
 - [SwiftUI Adaptive Banner Ad Container View](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20SwiftUI/CASSwiftUIDemoApp/BannersAd/AdaptiveBannerContainerView.swift)
 - [Swift Banner Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Swift/CASSample/BannerAd/BannerVC.swift)
 - [Objective-C Banner Ad UIViewController](https://github.com/cleveradssolutions/CAS-iOS/blob/master/DemoApp%20Objective-C/CASSample/BannerAd/BannerVC.m)
-
-## Safe Area
-Banner ads must be placed in the "[Safe Area](https://developer.apple.com/ios/human-interface-guidelines/visual-design/adaptivity-and-layout/#layout-guides-and-safe-area)" to avoid being obscured by rounded corners, sensor housing, and the Home indicator.
 
 ***
 > 🔗 **Next**  

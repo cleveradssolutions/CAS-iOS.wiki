@@ -104,6 +104,9 @@ interstitialAd.present(from: self);
 
 The `UIViewController` parameter is an optional. The SDK uses the app’s main window to look up view controllers automatically when one is not provided.
 
+> [!IMPORTANT]  
+> The `present(from: UIViewController?)` method must be called from the main (UI) thread.
+
 ### Autoshow mode
 Use the `isAutoshowEnabled` property to automatically show a loaded ad when the user returns to the app.
 ```swift
