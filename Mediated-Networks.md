@@ -50,6 +50,7 @@ pod update
 
 ```ruby
   pod 'CASMediationPrado'
+  pod 'CASMediationMaticoo'
   pod 'CASMediationMadex'
   pod 'CASMediationSmaato'
 ```
