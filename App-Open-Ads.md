@@ -105,8 +105,7 @@ func applicationDidBecomeActive(_ application: UIApplication) {
 }
 ```
 
-> [!IMPORTANT]  
-> The `present(from: UIViewController?)` method must be called from the main (UI) thread.
+Starting with CAS SDK version 4.3.0, all ads functions can be safely called from any thread.
 
 If you use [Scenes](https://developer.apple.com/documentation/uikit/app_and_environment/scenes), implement the [`sceneDidBecomeActive:`](https://developer.apple.com/documentation/uikit/uiscenedelegate/3197915-scenedidbecomeactive) method in your `UISceneDelegate` instead.
 

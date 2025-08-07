@@ -75,6 +75,9 @@ CASConsentFlow()
     .presentIfRequired()
 ```
 
+> [!IMPORTANT]  
+> The `present()` and `presentIfRequired()` methods must be called from the main (UI) thread.
+
 
 | ConsentFlow.Status | Description                                                        |
 | ------------------ | ------------------------------------------------------------------ |
