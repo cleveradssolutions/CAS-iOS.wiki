@@ -67,7 +67,7 @@ func screenAdDidDismissContent(_ ad: any CASScreenContent) {
 ```
 
 > [!NOTE]  
-> - Read more about `AdContentInfo` structure in [Impression Level Data](Imression-Level-Data).
+> - Read more about `AdContentInfo` structure in [Impression Level Data](Impression-Level-Data).
 > - Attempting to load a new ad from the `didFailToLoadWithError` method is strongly discouraged. Limit ad load retries to avoid continuous failed ad requests in situations such as limited network connectivity.
 > - When an error occurs during ad impression, executed the `didFailToPresentWithError` only.  In this case the `didDismissContent` will not be executed, since the impression is not considered successful.
 
