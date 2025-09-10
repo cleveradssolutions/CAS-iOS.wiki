@@ -156,7 +156,7 @@ To add CAS as a package dependency to your Xcode project:
    ```
    https://github.com/cleveradssolutions/CAS-iOS
    ```
-3. Specify the desired CAS version.
+3. Specify the **Up to Next Minor version**: `4.3.0`.
 4. Click **Add Package**.
 5. Add each CAS adapter you want to use for monetization to your app target.
 6. Open the **Build Settings** for your app target.
